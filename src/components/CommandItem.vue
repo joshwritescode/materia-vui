@@ -1,0 +1,51 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { dataAttr } from '../composables/utils'
+import { injectCommand } from './command-context'
+
+export interface CommandItemProps {
+  value: string
+  disabled?: boolean
+  /** Optional right-aligned quantity or cost (e.g. ': 52'). Also available as the `quantity` slot. */
+  quantity?: string | number
+}
+
+const props = defineProps<CommandItemProps>()
+defineSlots<{ default?: () => unknown; icon?: () => unknown; quantity?: () => unknown }>()
+const ctx = injectCommand()
+
+const isSelected = computed(() => ctx.selected.value === props.value)
+const isHighlighted = computed(() => ctx.highlighted.value === props.value)
+
+function onClick() {
+  if (props.disabled) return
+  ctx.highlight(props.value)
+  ctx.select(props.value)
+}
+function onFocus() {
+  if (!props.disabled) ctx.highlight(props.value)
+}
+</script>
+
+<template>
+  <div
+    :id="ctx.idFor(value)"
+    role="option"
+    :data-value="value"
+    :tabindex="ctx.tabStop.value === value ? 0 : -1"
+    :aria-selected="isSelected"
+    :aria-disabled="disabled ? 'true' : undefined"
+    :data-disabled="dataAttr(disabled)"
+    :data-selected="dataAttr(isSelected)"
+    :data-highlighted="dataAttr(isHighlighted)"
+    class="mako-list-item"
+    @click="onClick"
+    @focus="onFocus"
+  >
+    <slot name="icon" />
+    <span><slot /></span>
+    <span v-if="quantity !== undefined || $slots.quantity" class="mako-list-item-qty">
+      <slot name="quantity">{{ quantity }}</slot>
+    </span>
+  </div>
+</template>

@@ -1,0 +1,89 @@
+/*
+ * materia-vui adapter styles.
+ * The shared materia-ui CSS leaves a few layout concerns to the headless layer
+ * (ui-sdk in the React package). These rules supply them for the Reka-based Vue port.
+ */
+
+/* ---------- Drawer: placement + slide ---------- */
+.mako-drawer-content {
+  position: fixed;
+  box-sizing: border-box;
+  margin: 0;
+  transition: transform 180ms var(--mako-ease), opacity 180ms var(--mako-ease);
+}
+.mako-drawer-content[data-side="right"] { top: 0; right: 0; bottom: 0; }
+.mako-drawer-content[data-side="left"] { top: 0; left: 0; bottom: 0; }
+.mako-drawer-content[data-side="top"] { top: 0; left: 0; right: 0; }
+.mako-drawer-content[data-side="bottom"] { bottom: 0; left: 0; right: 0; }
+
+.mako-drawer-content[data-side="right"]:is([data-starting-style], [data-ending-style]) { transform: translateX(100%); }
+.mako-drawer-content[data-side="left"]:is([data-starting-style], [data-ending-style]) { transform: translateX(-100%); }
+.mako-drawer-content[data-side="top"]:is([data-starting-style], [data-ending-style]) { transform: translateY(-100%); }
+.mako-drawer-content[data-side="bottom"]:is([data-starting-style], [data-ending-style]) { transform: translateY(100%); }
+
+.mako-drawer-backdrop { transition: opacity 180ms var(--mako-ease); }
+.mako-drawer-backdrop:is([data-starting-style], [data-ending-style]) { opacity: 0; }
+
+/* ---------- Slider: Reka's thumb is itself focusable ---------- */
+.mako-slider-thumb { outline: none; }
+.mako-slider-thumb:focus-visible {
+  outline: 1px solid var(--mako-ink-label);
+  outline-offset: 2px;
+}
+
+/* ---------- Input OTP: one real input overlaid on the visual slots ---------- */
+.mako-otp-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  font-size: 16px; /* prevent iOS zoom on focus */
+  cursor: text;
+}
+.mako-otp-input:disabled { cursor: not-allowed; }
+
+/* ---------- Popper content: keep the window chrome above the page ---------- */
+[data-reka-popper-content-wrapper] { z-index: 60; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mako-drawer-content,
+  .mako-drawer-backdrop { transition: none; }
+}
+
+/*
+ * True four-corner window color (bilinear), matching FF7's Window Color config.
+ * mako.css paints a single 153deg diagonal and averages --mako-win-tr/-bl into its
+ * midpoint, so those two corners never land in their corners. Here the element's
+ * own background is the bottom edge (bl -> br) and a pseudo-element paints the top
+ * edge (tl -> tr), faded out top-to-bottom with a mask:
+ *   color(x, y) = lerp(lerp(tl, tr, x), lerp(bl, br, x), y)
+ * Buttons already use ::before for the hand cursor, so they use ::after.
+ */
+.mako-window,
+.mako-badge,
+.mako-select-trigger,
+.mako-button:not(.mako-button--ghost) {
+  background: linear-gradient(to right, var(--mako-win-bl), var(--mako-win-br));
+  isolation: isolate;
+}
+:where(.mako-badge, .mako-select-trigger) {
+  position: relative;
+}
+.mako-window::before,
+.mako-badge::before,
+.mako-select-trigger::before,
+.mako-button:not(.mako-button--ghost)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(to right, var(--mako-win-tl), var(--mako-win-tr));
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
+  mask-image: linear-gradient(to bottom, #000, transparent);
+  pointer-events: none;
+}

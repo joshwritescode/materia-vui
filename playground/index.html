@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>materia-vui · Components</title>
+    <script>
+      // Apply saved window corners before first paint to avoid a flash of Classic Blue.
+      try {
+        var c = JSON.parse(localStorage.getItem('materia-vui:window-corners') || 'null')
+        if (c && c.tl && c.tr && c.bl && c.br) {
+          var hex = function (v) {
+            return '#' + [v.r, v.g, v.b].map(function (n) { return ('0' + Math.max(0, Math.min(255, n | 0)).toString(16)).slice(-2) }).join('')
+          }
+          var s = document.documentElement.style
+          s.setProperty('--mako-win-tl', hex(c.tl))
+          s.setProperty('--mako-win-tr', hex(c.tr))
+          s.setProperty('--mako-win-bl', hex(c.bl))
+          s.setProperty('--mako-win-br', hex(c.br))
+        }
+      } catch (e) {}
+    </script>
+    <style>
+      html, body { background: #000; color: #f0f0f4; margin: 0; }
+    </style>
+  </head>
+  <body class="mako-root">
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
