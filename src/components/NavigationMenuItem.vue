@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { provideNavItem } from './navmenu-context'
+import { provideNavItem } from './navmenu-context';
 
-const props = defineProps<{ value: string }>()
-provideNavItem(props.value)
+const props = defineProps<{ value: string }>();
+provideNavItem(props.value);
 </script>
 
 <template>

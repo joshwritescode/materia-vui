@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import { injectPopoverRootContext, PopoverContent, PopoverPortal } from 'reka-ui'
-import { MakoTransition } from '../composables/presence'
+import { injectPopoverRootContext, PopoverContent, PopoverPortal } from 'reka-ui';
+import { MakoTransition } from '../composables/presence';
 
 export interface PopoverContentProps {
-  side?: 'top' | 'right' | 'bottom' | 'left'
-  align?: 'start' | 'center' | 'end'
-  sideOffset?: number
+  side?: 'top' | 'right' | 'bottom' | 'left';
+  align?: 'start' | 'center' | 'end';
+  sideOffset?: number;
 }
 
-defineOptions({ inheritAttrs: false })
-withDefaults(defineProps<PopoverContentProps>(), { side: 'bottom', align: 'center', sideOffset: 8 })
-const ctx = injectPopoverRootContext()
+defineOptions({ inheritAttrs: false });
+withDefaults(defineProps<PopoverContentProps>(), { side: 'bottom', align: 'center', sideOffset: 8 });
+const ctx = injectPopoverRootContext();
 </script>
 
 <template>

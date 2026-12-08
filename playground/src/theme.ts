@@ -1,20 +1,20 @@
-export type CornerKey = 'tl' | 'tr' | 'bl' | 'br'
+export type CornerKey = 'tl' | 'tr' | 'bl' | 'br';
 
 export interface RgbColor {
-  r: number
-  g: number
-  b: number
+  r: number;
+  g: number;
+  b: number;
 }
 
-export type CornerColors = Record<CornerKey, RgbColor>
+export type CornerColors = Record<CornerKey, RgbColor>;
 
 export interface ThemePreset {
-  id: string
-  label: string
-  corners: CornerColors
+  id: string;
+  label: string;
+  corners: CornerColors;
 }
 
-export const STORAGE_KEY = 'materia-vui:window-corners'
+export const STORAGE_KEY = 'materia-vui:window-corners';
 
 export const THEME_PRESETS: readonly ThemePreset[] = [
   {
@@ -77,35 +77,35 @@ export const THEME_PRESETS: readonly ThemePreset[] = [
       br: { r: 30, g: 20, b: 2 },
     },
   },
-]
+];
 
 export function rgbToHex({ r, g, b }: RgbColor): string {
   const hex = (n: number) =>
     Math.max(0, Math.min(255, Math.round(n)))
       .toString(16)
-      .padStart(2, '0')
-  return `#${hex(r)}${hex(g)}${hex(b)}`
+      .padStart(2, '0');
+  return `#${hex(r)}${hex(g)}${hex(b)}`;
 }
 
 export function cornersToCss(corners: CornerColors): string {
-  return `:root {\n  --mako-win-tl: ${rgbToHex(corners.tl)};\n  --mako-win-tr: ${rgbToHex(corners.tr)};\n  --mako-win-bl: ${rgbToHex(corners.bl)};\n  --mako-win-br: ${rgbToHex(corners.br)};\n}`
+  return `:root {\n  --mako-win-tl: ${rgbToHex(corners.tl)};\n  --mako-win-tr: ${rgbToHex(corners.tr)};\n  --mako-win-bl: ${rgbToHex(corners.bl)};\n  --mako-win-br: ${rgbToHex(corners.br)};\n}`;
 }
 
 const sameCorners = (a: CornerColors, b: CornerColors) =>
-  (['tl', 'tr', 'bl', 'br'] as const).every((k) => rgbToHex(a[k]) === rgbToHex(b[k]))
+  (['tl', 'tr', 'bl', 'br'] as const).every((k) => rgbToHex(a[k]) === rgbToHex(b[k]));
 
 export function loadSavedCorners(): { themeId: string; corners: CornerColors } {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY)
+    const raw = window.localStorage.getItem(STORAGE_KEY);
     if (raw) {
-      const parsed = JSON.parse(raw) as CornerColors
+      const parsed = JSON.parse(raw) as CornerColors;
       if (parsed?.tl && parsed?.tr && parsed?.bl && parsed?.br) {
-        const matched = THEME_PRESETS.find((p) => sameCorners(p.corners, parsed))
-        return { themeId: matched ? matched.id : 'custom', corners: parsed }
+        const matched = THEME_PRESETS.find((p) => sameCorners(p.corners, parsed));
+        return { themeId: matched ? matched.id : 'custom', corners: parsed };
       }
     }
   } catch {
     // Ignore storage errors
   }
-  return { themeId: 'classic', corners: THEME_PRESETS[0].corners }
+  return { themeId: 'classic', corners: THEME_PRESETS[0].corners };
 }

@@ -1,12 +1,18 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@joshbrowndev/materia-vui'
+import { ref } from 'vue';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@joshbrowndev/materia-vui';
 
-const sort = ref('field')
+const sort = ref('field');
 const options = [
-  ['customize', 'Customize'], ['field', 'Field'], ['battle', 'Battle'], ['throw', 'Throw'],
-  ['type', 'Type'], ['name', 'Name'], ['most', 'Most'], ['least', 'Least'],
-] as const
+  ['customize', 'Customize'],
+  ['field', 'Field'],
+  ['battle', 'Battle'],
+  ['throw', 'Throw'],
+  ['type', 'Type'],
+  ['name', 'Name'],
+  ['most', 'Most'],
+  ['least', 'Least'],
+] as const;
 </script>
 
 <template>

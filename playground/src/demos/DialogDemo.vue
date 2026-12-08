@@ -1,5 +1,13 @@
 <script setup lang="ts">
-import { Dialog, DialogBox, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@joshbrowndev/materia-vui'
+import {
+  Dialog,
+  DialogBox,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from '@joshbrowndev/materia-vui';
 </script>
 
 <template>

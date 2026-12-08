@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, Window } from '@joshbrowndev/materia-vui'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, Window } from '@joshbrowndev/materia-vui';
 
 const rows = [
   ['Hi-Potion', 'Restores 500 HP', 52],
   ['Phoenix Down', 'Restores life', 7],
   ['Elixir', 'Full HP & MP', 6],
-] as const
+] as const;
 </script>
 
 <template>

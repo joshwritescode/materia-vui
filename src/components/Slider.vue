@@ -1,24 +1,24 @@
 <script setup lang="ts">
-import { SliderRange, SliderRoot, SliderThumb, SliderTrack } from 'reka-ui'
-import { computed } from 'vue'
-import { playSound } from '../composables/sound'
-import { useControllable } from '../composables/utils'
+import { SliderRange, SliderRoot, SliderThumb, SliderTrack } from 'reka-ui';
+import { computed } from 'vue';
+import { playSound } from '../composables/sound';
+import { useControllable } from '../composables/utils';
 
 export interface SliderProps {
   /** Controlled value (use with `v-model`). */
-  modelValue?: number
+  modelValue?: number;
   /** Uncontrolled initial value (default: 50). */
-  defaultValue?: number
-  min?: number
-  max?: number
-  step?: number
-  disabled?: boolean
+  defaultValue?: number;
+  min?: number;
+  max?: number;
+  step?: number;
+  disabled?: boolean;
   /** Accessible name for the slider thumb. */
-  ariaLabel?: string
+  ariaLabel?: string;
   /** Left endpoint label (e.g. 'Fast'). Also available as the `min` slot. */
-  minLabel?: string
+  minLabel?: string;
   /** Right endpoint label (e.g. 'Slow'). Also available as the `max` slot. */
-  maxLabel?: string
+  maxLabel?: string;
 }
 
 const props = withDefaults(defineProps<SliderProps>(), {
@@ -26,21 +26,21 @@ const props = withDefaults(defineProps<SliderProps>(), {
   min: 0,
   max: 100,
   step: 1,
-})
-const emit = defineEmits<{ 'update:modelValue': [value: number] }>()
+});
+const emit = defineEmits<{ 'update:modelValue': [value: number] }>();
 
 const value = useControllable(
   () => props.modelValue,
   props.defaultValue,
   (v) => emit('update:modelValue', v),
-)
-const rekaValue = computed(() => [value.value])
+);
+const rekaValue = computed(() => [value.value]);
 
 function onChange(next: number[] | undefined) {
-  const num = next?.[0]
+  const num = next?.[0];
   if (typeof num === 'number' && num !== value.value) {
-    playSound('cursor')
-    value.value = num
+    playSound('cursor');
+    value.value = num;
   }
 }
 </script>

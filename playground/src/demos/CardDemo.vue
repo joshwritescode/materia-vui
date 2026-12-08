@@ -1,11 +1,21 @@
 <script setup lang="ts">
-import { Badge, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Separator } from '@joshbrowndev/materia-vui'
+import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  Separator,
+} from '@joshbrowndev/materia-vui';
 
 const stock = [
   ['Potion', 50],
   ['Phoenix Down', 300],
   ['Tent', 500],
-] as const
+] as const;
 </script>
 
 <template>

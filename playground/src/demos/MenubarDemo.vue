@@ -1,8 +1,15 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarSeparator, MenubarTrigger } from '@joshbrowndev/materia-vui'
+import { ref } from 'vue';
+import {
+  Menubar,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarSeparator,
+  MenubarTrigger,
+} from '@joshbrowndev/materia-vui';
 
-const last = ref('Select a menu command')
+const last = ref('Select a menu command');
 </script>
 
 <template>

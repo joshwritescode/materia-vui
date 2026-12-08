@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { TooltipTrigger } from 'reka-ui'
+import { TooltipTrigger } from 'reka-ui';
 
-defineProps<{ asChild?: boolean }>()
+defineProps<{ asChild?: boolean }>();
 </script>
 
 <template>

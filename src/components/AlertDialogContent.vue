@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { AlertDialogContent, AlertDialogOverlay, AlertDialogPortal, injectDialogRootContext } from 'reka-ui'
-import { MakoTransition } from '../composables/presence'
+import { AlertDialogContent, AlertDialogOverlay, AlertDialogPortal, injectDialogRootContext } from 'reka-ui';
+import { MakoTransition } from '../composables/presence';
 
-defineOptions({ inheritAttrs: false })
+defineOptions({ inheritAttrs: false });
 // AlertDialogRoot provides the shared dialog context.
-const ctx = injectDialogRootContext()
+const ctx = injectDialogRootContext();
 </script>
 
 <template>

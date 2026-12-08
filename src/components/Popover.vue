@@ -1,19 +1,19 @@
 <script setup lang="ts">
-import { PopoverRoot } from 'reka-ui'
-import { playSound } from '../composables/sound'
+import { PopoverRoot } from 'reka-ui';
+import { playSound } from '../composables/sound';
 
 export interface PopoverProps {
   /** Controlled open state (use with `v-model:open`). */
-  open?: boolean
-  defaultOpen?: boolean
+  open?: boolean;
+  defaultOpen?: boolean;
 }
 
-const props = withDefaults(defineProps<PopoverProps>(), { open: undefined, defaultOpen: false })
-const emit = defineEmits<{ 'update:open': [open: boolean] }>()
+const props = withDefaults(defineProps<PopoverProps>(), { open: undefined, defaultOpen: false });
+const emit = defineEmits<{ 'update:open': [open: boolean] }>();
 
 function onOpen(next: boolean) {
-  playSound(next ? 'modalOpen' : 'cancel')
-  emit('update:open', next)
+  playSound(next ? 'modalOpen' : 'cancel');
+  emit('update:open', next);
 }
 </script>
 

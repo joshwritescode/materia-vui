@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { Calendar } from '@joshbrowndev/materia-vui'
+import { ref } from 'vue';
+import { Calendar } from '@joshbrowndev/materia-vui';
 
-const date = ref<Date | null>(new Date())
+const date = ref<Date | null>(new Date());
 </script>
 
 <template>
@@ -10,7 +10,11 @@ const date = ref<Date | null>(new Date())
     <Calendar v-model="date" />
     <span class="mako-muted">
       Selected:
-      {{ date ? date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }) : 'None' }}
+      {{
+        date
+          ? date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })
+          : 'None'
+      }}
     </span>
   </div>
 </template>

@@ -1,11 +1,11 @@
 <script setup lang="ts">
 export interface StatRow {
-  label: string
-  value: string | number
-  delta?: number
+  label: string;
+  value: string | number;
+  delta?: number;
 }
 
-defineProps<{ rows: readonly StatRow[] }>()
+defineProps<{ rows: readonly StatRow[] }>();
 </script>
 
 <template>

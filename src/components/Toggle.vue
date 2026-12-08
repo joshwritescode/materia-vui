@@ -1,39 +1,39 @@
 <script setup lang="ts">
-import { Toggle as RekaToggle, ToggleGroupItem } from 'reka-ui'
-import { computed } from 'vue'
-import { playSound } from '../composables/sound'
-import { dataAttr, useControllable } from '../composables/utils'
-import { injectToggleGroup } from './toggle-context'
+import { Toggle as RekaToggle, ToggleGroupItem } from 'reka-ui';
+import { computed } from 'vue';
+import { playSound } from '../composables/sound';
+import { dataAttr, useControllable } from '../composables/utils';
+import { injectToggleGroup } from './toggle-context';
 
 export interface ToggleProps {
   /** Item value when used inside a ToggleGroup. */
-  value?: string
+  value?: string;
   /** Controlled pressed state for a standalone toggle (use with `v-model`). */
-  modelValue?: boolean
+  modelValue?: boolean;
   /** Uncontrolled initial pressed state for a standalone toggle. */
-  defaultValue?: boolean
-  disabled?: boolean
+  defaultValue?: boolean;
+  disabled?: boolean;
 }
 
 const props = withDefaults(defineProps<ToggleProps>(), {
   modelValue: undefined,
   defaultValue: false,
-})
-const emit = defineEmits<{ 'update:modelValue': [pressed: boolean] }>()
+});
+const emit = defineEmits<{ 'update:modelValue': [pressed: boolean] }>();
 
-const group = injectToggleGroup()
+const group = injectToggleGroup();
 
 const pressed = useControllable(
   () => props.modelValue,
   props.defaultValue,
   (v) => emit('update:modelValue', v),
-)
+);
 
-const groupPressed = computed(() => (group && props.value != null ? group.isPressed(props.value) : false))
+const groupPressed = computed(() => (group && props.value != null ? group.isPressed(props.value) : false));
 
 function onChange(next: boolean) {
-  playSound(next ? 'toggleOn' : 'toggleOff')
-  pressed.value = next
+  playSound(next ? 'toggleOn' : 'toggleOff');
+  pressed.value = next;
 }
 </script>
 

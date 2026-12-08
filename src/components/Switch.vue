@@ -1,20 +1,20 @@
 <script setup lang="ts">
-import { SwitchRoot } from 'reka-ui'
-import { playSound } from '../composables/sound'
-import { dataAttr, useControllable } from '../composables/utils'
+import { SwitchRoot } from 'reka-ui';
+import { playSound } from '../composables/sound';
+import { dataAttr, useControllable } from '../composables/utils';
 
 export interface SwitchProps {
   /** Controlled checked state (use with `v-model`). */
-  modelValue?: boolean
+  modelValue?: boolean;
   /** Uncontrolled initial checked state. */
-  defaultValue?: boolean
-  disabled?: boolean
-  ariaLabel?: string
+  defaultValue?: boolean;
+  disabled?: boolean;
+  ariaLabel?: string;
   /** Label shown when unchecked (e.g. 'Mono'). Also available as the `off` slot. */
-  offLabel?: string
+  offLabel?: string;
   /** Label shown when checked (e.g. 'Stereo'). Also available as the `on` slot. */
-  onLabel?: string
-  name?: string
+  onLabel?: string;
+  name?: string;
 }
 
 const props = withDefaults(defineProps<SwitchProps>(), {
@@ -22,18 +22,18 @@ const props = withDefaults(defineProps<SwitchProps>(), {
   defaultValue: false,
   offLabel: 'Off',
   onLabel: 'On',
-})
-const emit = defineEmits<{ 'update:modelValue': [checked: boolean] }>()
+});
+const emit = defineEmits<{ 'update:modelValue': [checked: boolean] }>();
 
 const checked = useControllable(
   () => props.modelValue,
   props.defaultValue,
   (v) => emit('update:modelValue', v),
-)
+);
 
 function onChange(next: boolean) {
-  playSound(next ? 'toggleOn' : 'toggleOff')
-  checked.value = next
+  playSound(next ? 'toggleOn' : 'toggleOff');
+  checked.value = next;
 }
 </script>
 

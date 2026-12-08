@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { cx } from '../composables/utils'
+import { cx } from '../composables/utils';
 
-export type BadgeVariant = 'default' | 'cyan' | 'yellow' | 'destructive'
+export type BadgeVariant = 'default' | 'cyan' | 'yellow' | 'destructive';
 export interface BadgeProps {
-  variant?: BadgeVariant
+  variant?: BadgeVariant;
 }
 
-withDefaults(defineProps<BadgeProps>(), { variant: 'default' })
+withDefaults(defineProps<BadgeProps>(), { variant: 'default' });
 </script>
 
 <template>

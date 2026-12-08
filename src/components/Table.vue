@@ -1,3 +1,5 @@
 <template>
-  <table class="mako-table"><slot /></table>
+  <table class="mako-table">
+    <slot />
+  </table>
 </template>

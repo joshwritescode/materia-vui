@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { SelectValue } from 'reka-ui'
+import { SelectValue } from 'reka-ui';
 
-defineProps<{ placeholder?: string }>()
+defineProps<{ placeholder?: string }>();
 </script>
 
 <template>

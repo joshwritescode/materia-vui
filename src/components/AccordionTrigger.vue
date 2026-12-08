@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { AccordionHeader, AccordionTrigger, injectAccordionItemContext } from 'reka-ui'
-import { dataAttr } from '../composables/utils'
-import { DisclosureCaret } from './icons'
+import { AccordionHeader, AccordionTrigger, injectAccordionItemContext } from 'reka-ui';
+import { dataAttr } from '../composables/utils';
+import { DisclosureCaret } from './icons';
 
-const item = injectAccordionItemContext()
+const item = injectAccordionItemContext();
 </script>
 
 <template>

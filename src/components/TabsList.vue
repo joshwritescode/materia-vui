@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { TabsList as RekaTabsList } from 'reka-ui'
+import { TabsList as RekaTabsList } from 'reka-ui';
 </script>
 
 <template>

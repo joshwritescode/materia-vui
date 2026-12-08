@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { DropdownMenuContent, DropdownMenuPortal } from 'reka-ui'
+import { DropdownMenuContent, DropdownMenuPortal } from 'reka-ui';
 
 export interface DropdownMenuContentProps {
-  side?: 'top' | 'right' | 'bottom' | 'left'
-  align?: 'start' | 'center' | 'end'
-  sideOffset?: number
+  side?: 'top' | 'right' | 'bottom' | 'left';
+  align?: 'start' | 'center' | 'end';
+  sideOffset?: number;
 }
 
-defineOptions({ inheritAttrs: false })
-withDefaults(defineProps<DropdownMenuContentProps>(), { side: 'bottom', align: 'start', sideOffset: 6 })
+defineOptions({ inheritAttrs: false });
+withDefaults(defineProps<DropdownMenuContentProps>(), { side: 'bottom', align: 'start', sideOffset: 6 });
 </script>
 
 <template>

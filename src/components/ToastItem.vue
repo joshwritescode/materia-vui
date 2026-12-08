@@ -1,42 +1,42 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted } from 'vue'
-import { playSound } from '../composables/sound'
-import type { Toast, ToastContent } from '../composables/toaster'
+import { onBeforeUnmount, onMounted } from 'vue';
+import { playSound } from '../composables/sound';
+import type { Toast, ToastContent } from '../composables/toaster';
 
-const props = defineProps<{ toast: Toast<unknown> }>()
-const emit = defineEmits<{ dismiss: [] }>()
+const props = defineProps<{ toast: Toast<unknown> }>();
+const emit = defineEmits<{ dismiss: [] }>();
 
-let timer: ReturnType<typeof setTimeout> | undefined
-let remaining = Number.isFinite(props.toast.duration) ? props.toast.duration : Infinity
-let startedAt = 0
+let timer: ReturnType<typeof setTimeout> | undefined;
+let remaining = Number.isFinite(props.toast.duration) ? props.toast.duration : Infinity;
+let startedAt = 0;
 
 function start() {
-  if (!Number.isFinite(remaining)) return
-  startedAt = Date.now()
-  timer = setTimeout(() => emit('dismiss'), remaining)
+  if (!Number.isFinite(remaining)) return;
+  startedAt = Date.now();
+  timer = setTimeout(() => emit('dismiss'), remaining);
 }
 function pause() {
-  if (timer === undefined) return
-  clearTimeout(timer)
-  timer = undefined
-  remaining -= Date.now() - startedAt
+  if (timer === undefined) return;
+  clearTimeout(timer);
+  timer = undefined;
+  remaining -= Date.now() - startedAt;
 }
 
 onMounted(() => {
-  playSound('toast')
-  start()
-})
-onBeforeUnmount(() => clearTimeout(timer))
+  playSound('toast');
+  start();
+});
+onBeforeUnmount(() => clearTimeout(timer));
 
 function onAction(event: MouseEvent) {
-  props.toast.action?.onAction?.(event)
-  if (props.toast.action?.dismiss !== false) emit('dismiss')
+  props.toast.action?.onAction?.(event);
+  if (props.toast.action?.dismiss !== false) emit('dismiss');
 }
 
 // Render string / VNode / render-function content.
 const Content = (p: { value: ToastContent | unknown }) =>
-  (typeof p.value === 'function' ? (p.value as () => unknown)() : p.value) as never
-Content.props = ['value']
+  (typeof p.value === 'function' ? (p.value as () => unknown)() : p.value) as never;
+Content.props = ['value'];
 </script>
 
 <template>

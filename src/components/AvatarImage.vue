@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { AvatarImage as RekaAvatarImage } from 'reka-ui'
+import { AvatarImage as RekaAvatarImage } from 'reka-ui';
 
-defineProps<{ src: string; alt?: string }>()
+defineProps<{ src: string; alt?: string }>();
 </script>
 
 <template>

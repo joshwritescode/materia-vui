@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Spinner, Window } from '@joshbrowndev/materia-vui'
+import { Button, Spinner, Window } from '@joshbrowndev/materia-vui';
 </script>
 
 <template>

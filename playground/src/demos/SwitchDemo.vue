@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { Switch, Window } from '@joshbrowndev/materia-vui'
+import { ref } from 'vue';
+import { Switch, Window } from '@joshbrowndev/materia-vui';
 
-const stereo = ref(true)
-const memory = ref(false)
+const stereo = ref(true);
+const memory = ref(false);
 </script>
 
 <template>

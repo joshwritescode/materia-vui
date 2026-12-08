@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { RadioGroup, RadioGroupItem, Separator, Window } from '@joshbrowndev/materia-vui'
+import { ref } from 'vue';
+import { RadioGroup, RadioGroupItem, Separator, Window } from '@joshbrowndev/materia-vui';
 
-const atb = ref('recommended')
-const slot = ref('slot1')
+const atb = ref('recommended');
+const slot = ref('slot1');
 </script>
 
 <template>

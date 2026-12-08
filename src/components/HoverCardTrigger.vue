@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { HoverCardTrigger } from 'reka-ui'
+import { HoverCardTrigger } from 'reka-ui';
 
-defineProps<{ asChild?: boolean }>()
+defineProps<{ asChild?: boolean }>();
 </script>
 
 <template>

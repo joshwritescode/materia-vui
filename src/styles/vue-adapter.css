@@ -9,23 +9,55 @@
   position: fixed;
   box-sizing: border-box;
   margin: 0;
-  transition: transform 180ms var(--mako-ease), opacity 180ms var(--mako-ease);
+  transition:
+    transform 180ms var(--mako-ease),
+    opacity 180ms var(--mako-ease);
 }
-.mako-drawer-content[data-side="right"] { top: 0; right: 0; bottom: 0; }
-.mako-drawer-content[data-side="left"] { top: 0; left: 0; bottom: 0; }
-.mako-drawer-content[data-side="top"] { top: 0; left: 0; right: 0; }
-.mako-drawer-content[data-side="bottom"] { bottom: 0; left: 0; right: 0; }
+.mako-drawer-content[data-side='right'] {
+  top: 0;
+  right: 0;
+  bottom: 0;
+}
+.mako-drawer-content[data-side='left'] {
+  top: 0;
+  left: 0;
+  bottom: 0;
+}
+.mako-drawer-content[data-side='top'] {
+  top: 0;
+  left: 0;
+  right: 0;
+}
+.mako-drawer-content[data-side='bottom'] {
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
 
-.mako-drawer-content[data-side="right"]:is([data-starting-style], [data-ending-style]) { transform: translateX(100%); }
-.mako-drawer-content[data-side="left"]:is([data-starting-style], [data-ending-style]) { transform: translateX(-100%); }
-.mako-drawer-content[data-side="top"]:is([data-starting-style], [data-ending-style]) { transform: translateY(-100%); }
-.mako-drawer-content[data-side="bottom"]:is([data-starting-style], [data-ending-style]) { transform: translateY(100%); }
+.mako-drawer-content[data-side='right']:is([data-starting-style], [data-ending-style]) {
+  transform: translateX(100%);
+}
+.mako-drawer-content[data-side='left']:is([data-starting-style], [data-ending-style]) {
+  transform: translateX(-100%);
+}
+.mako-drawer-content[data-side='top']:is([data-starting-style], [data-ending-style]) {
+  transform: translateY(-100%);
+}
+.mako-drawer-content[data-side='bottom']:is([data-starting-style], [data-ending-style]) {
+  transform: translateY(100%);
+}
 
-.mako-drawer-backdrop { transition: opacity 180ms var(--mako-ease); }
-.mako-drawer-backdrop:is([data-starting-style], [data-ending-style]) { opacity: 0; }
+.mako-drawer-backdrop {
+  transition: opacity 180ms var(--mako-ease);
+}
+.mako-drawer-backdrop:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+}
 
 /* ---------- Slider: Reka's thumb is itself focusable ---------- */
-.mako-slider-thumb { outline: none; }
+.mako-slider-thumb {
+  outline: none;
+}
 .mako-slider-thumb:focus-visible {
   outline: 1px solid var(--mako-ink-label);
   outline-offset: 2px;
@@ -44,14 +76,20 @@
   font-size: 16px; /* prevent iOS zoom on focus */
   cursor: text;
 }
-.mako-otp-input:disabled { cursor: not-allowed; }
+.mako-otp-input:disabled {
+  cursor: not-allowed;
+}
 
 /* ---------- Popper content: keep the window chrome above the page ---------- */
-[data-reka-popper-content-wrapper] { z-index: 60; }
+[data-reka-popper-content-wrapper] {
+  z-index: 60;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .mako-drawer-content,
-  .mako-drawer-backdrop { transition: none; }
+  .mako-drawer-backdrop {
+    transition: none;
+  }
 }
 
 /*

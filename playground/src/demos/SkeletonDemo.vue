@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Skeleton, Window } from '@joshbrowndev/materia-vui'
+import { Skeleton, Window } from '@joshbrowndev/materia-vui';
 </script>
 
 <template>

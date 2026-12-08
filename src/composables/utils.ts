@@ -1,13 +1,13 @@
-import { computed, ref, type Ref, type WritableComputedRef } from 'vue'
+import { computed, ref, type Ref, type WritableComputedRef } from 'vue';
 
 /** Join truthy class names. */
 export function cx(...parts: Array<string | false | null | undefined>): string {
-  return parts.filter(Boolean).join(' ')
+  return parts.filter(Boolean).join(' ');
 }
 
 /** Returns '' when true so it renders as a bare data attribute, undefined otherwise. */
 export function dataAttr(on: boolean | undefined | null): '' | undefined {
-  return on ? '' : undefined
+  return on ? '' : undefined;
 }
 
 /**
@@ -20,15 +20,15 @@ export function useControllable<T>(
   initial: T,
   onChange: (value: T) => void,
 ): WritableComputedRef<T> {
-  const inner = ref(initial) as Ref<T>
+  const inner = ref(initial) as Ref<T>;
   return computed({
     get: () => {
-      const v = controlled()
-      return v !== undefined ? v : inner.value
+      const v = controlled();
+      return v !== undefined ? v : inner.value;
     },
     set: (next: T) => {
-      if (controlled() === undefined) inner.value = next
-      onChange(next)
+      if (controlled() === undefined) inner.value = next;
+      onChange(next);
     },
-  })
+  });
 }

@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { TabsContent } from 'reka-ui'
+import { TabsContent } from 'reka-ui';
 
 export interface TabsPanelProps {
-  value: string
+  value: string;
 }
 
-defineProps<TabsPanelProps>()
+defineProps<TabsPanelProps>();
 </script>
 
 <template>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { Button, ButtonGroup, Chart, type ChartDatum } from '@joshbrowndev/materia-vui'
+import { ref } from 'vue';
+import { Button, ButtonGroup, Chart, type ChartDatum } from '@joshbrowndev/materia-vui';
 
 const PARTY_CHART_DATA: ChartDatum[] = [
   { label: 'HP', value: 84, max: 100, variant: 'hp', valueText: '2345' },
@@ -8,16 +8,16 @@ const PARTY_CHART_DATA: ChartDatum[] = [
   { label: 'EXP', value: 76, max: 100, variant: 'exp', valueText: '76%' },
   { label: 'LIMIT', value: 100, max: 100, variant: 'limit', valueText: 'MAX' },
   { label: 'TIME', value: 92, max: 100, variant: 'atb', valueText: '92%' },
-]
+];
 const MATERIA_CHART_DATA: ChartDatum[] = [
   { label: 'Fire', value: 100, max: 100, variant: 'limit', valueText: 'MSTR' },
   { label: 'Ice', value: 64, max: 100, variant: 'hp', valueText: 'LV 2' },
   { label: 'Restore', value: 88, max: 100, variant: 'mp', valueText: 'LV 3' },
   { label: 'All', value: 45, max: 100, variant: 'exp', valueText: 'LV 2' },
   { label: 'Bolt', value: 78, max: 100, variant: 'atb', valueText: 'LV 3' },
-]
+];
 
-const mode = ref<'party' | 'materia'>('party')
+const mode = ref<'party' | 'materia'>('party');
 </script>
 
 <template>

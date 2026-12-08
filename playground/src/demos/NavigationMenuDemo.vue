@@ -1,10 +1,14 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref } from 'vue';
 import {
-  NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuTrigger,
-} from '@joshbrowndev/materia-vui'
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuTrigger,
+} from '@joshbrowndev/materia-vui';
 
-const dest = ref('Select a destination')
+const dest = ref('Select a destination');
 const MENUS = [
   {
     value: 'party',
@@ -22,7 +26,7 @@ const MENUS = [
       { href: '#gold-saucer', title: 'Gold Saucer', desc: 'Battle Square & Chocobo Racing' },
     ],
   },
-]
+];
 </script>
 
 <template>
@@ -36,7 +40,12 @@ const MENUS = [
               v-for="link in menu.links"
               :key="link.href"
               :href="link.href"
-              @click="(e: MouseEvent) => { e.preventDefault(); dest = `${menu.label} -> ${link.title}` }"
+              @click="
+                (e: MouseEvent) => {
+                  e.preventDefault();
+                  dest = `${menu.label} -> ${link.title}`;
+                }
+              "
             >
               <span>{{ link.title }}</span>
               <span class="mako-muted">{{ link.desc }}</span>

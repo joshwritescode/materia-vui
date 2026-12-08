@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { DropdownMenuSeparator } from 'reka-ui'
+import { DropdownMenuSeparator } from 'reka-ui';
 </script>
 
 <template>

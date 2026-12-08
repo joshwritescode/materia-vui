@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { MenubarRoot } from 'reka-ui'
+import { MenubarRoot } from 'reka-ui';
 
 export interface MenubarProps {
-  ariaLabel?: string
-  loop?: boolean
+  ariaLabel?: string;
+  loop?: boolean;
 }
 
-withDefaults(defineProps<MenubarProps>(), { ariaLabel: 'Menu bar', loop: true })
+withDefaults(defineProps<MenubarProps>(), { ariaLabel: 'Menu bar', loop: true });
 </script>
 
 <template>

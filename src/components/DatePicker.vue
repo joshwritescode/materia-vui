@@ -1,52 +1,51 @@
 <script setup lang="ts">
-import { PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger } from 'reka-ui'
-import { ref } from 'vue'
-import { MakoTransition } from '../composables/presence'
-import { playSound } from '../composables/sound'
-import { useControllable } from '../composables/utils'
-import Calendar from './Calendar.vue'
+import { PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger } from 'reka-ui';
+import { ref } from 'vue';
+import { MakoTransition } from '../composables/presence';
+import { playSound } from '../composables/sound';
+import { useControllable } from '../composables/utils';
+import Calendar from './Calendar.vue';
 
 export interface DatePickerProps {
   /** Controlled date (use with `v-model`). */
-  modelValue?: Date | null
+  modelValue?: Date | null;
   /** Uncontrolled initial date. */
-  defaultValue?: Date | null
-  placeholder?: string
-  formatDate?: (date: Date) => string
-  disabledDate?: (date: Date) => boolean
+  defaultValue?: Date | null;
+  placeholder?: string;
+  formatDate?: (date: Date) => string;
+  disabledDate?: (date: Date) => boolean;
 }
 
-const defaultFormat = (d: Date) =>
-  d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+const defaultFormat = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
 const props = withDefaults(defineProps<DatePickerProps>(), {
   modelValue: undefined,
   defaultValue: null,
   placeholder: 'Pick a date',
   formatDate: undefined,
-})
-const emit = defineEmits<{ 'update:modelValue': [date: Date] }>()
+});
+const emit = defineEmits<{ 'update:modelValue': [date: Date] }>();
 
-const open = ref(false)
+const open = ref(false);
 const selected = useControllable<Date | null>(
   () => props.modelValue,
   props.defaultValue,
   (v) => {
-    if (v) emit('update:modelValue', v)
+    if (v) emit('update:modelValue', v);
   },
-)
+);
 
 function onOpen(next: boolean) {
-  playSound(next ? 'cursor' : 'cancel')
-  open.value = next
+  playSound(next ? 'cursor' : 'cancel');
+  open.value = next;
 }
 
 function onSelect(date: Date) {
-  selected.value = date
-  open.value = false
+  selected.value = date;
+  open.value = false;
 }
 
-const format = (d: Date) => (props.formatDate ?? defaultFormat)(d)
+const format = (d: Date) => (props.formatDate ?? defaultFormat)(d);
 </script>
 
 <template>

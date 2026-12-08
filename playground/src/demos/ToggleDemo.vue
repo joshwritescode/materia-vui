@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { Toggle, ToggleGroup, Window } from '@joshbrowndev/materia-vui'
+import { ref } from 'vue';
+import { Toggle, ToggleGroup, Window } from '@joshbrowndev/materia-vui';
 
-const modes = ref(['restore'])
+const modes = ref(['restore']);
 </script>
 
 <template>

@@ -1,28 +1,28 @@
 <script setup lang="ts">
-import { SelectRoot } from 'reka-ui'
-import { playSound } from '../composables/sound'
+import { SelectRoot } from 'reka-ui';
+import { playSound } from '../composables/sound';
 
 export interface SelectProps {
   /** Controlled value (use with `v-model`). */
-  modelValue?: string
+  modelValue?: string;
   /** Uncontrolled initial value. */
-  defaultValue?: string
-  disabled?: boolean
-  name?: string
+  defaultValue?: string;
+  disabled?: boolean;
+  name?: string;
 }
 
-const props = defineProps<SelectProps>()
-const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
+const props = defineProps<SelectProps>();
+const emit = defineEmits<{ 'update:modelValue': [value: string] }>();
 
 function onChange(next: unknown) {
   if (next != null && !Array.isArray(next)) {
-    playSound('confirm')
-    emit('update:modelValue', String(next))
+    playSound('confirm');
+    emit('update:modelValue', String(next));
   }
 }
 
 function onOpen(next: boolean) {
-  if (!next) playSound('cancel')
+  if (!next) playSound('cancel');
 }
 </script>
 

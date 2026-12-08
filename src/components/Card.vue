@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import Window, { type WindowProps } from './Window.vue'
+import Window, { type WindowProps } from './Window.vue';
 
-const props = defineProps<WindowProps>()
+const props = defineProps<WindowProps>();
 </script>
 
 <template>

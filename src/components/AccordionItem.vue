@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { AccordionItem } from 'reka-ui'
+import { AccordionItem } from 'reka-ui';
 
-defineProps<{ value: string; disabled?: boolean }>()
+defineProps<{ value: string; disabled?: boolean }>();
 </script>
 
 <template>

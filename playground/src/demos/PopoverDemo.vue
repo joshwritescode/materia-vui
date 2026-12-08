@@ -1,5 +1,12 @@
 <script setup lang="ts">
-import { Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from '@joshbrowndev/materia-vui'
+import {
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+  PopoverTrigger,
+} from '@joshbrowndev/materia-vui';
 </script>
 
 <template>

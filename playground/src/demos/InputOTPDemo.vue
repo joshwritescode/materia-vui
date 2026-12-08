@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot, Window } from '@joshbrowndev/materia-vui'
+import { ref } from 'vue';
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot, Window } from '@joshbrowndev/materia-vui';
 
-const code = ref('777')
-const status = ref('Enter 6-digit Shinra code')
+const code = ref('777');
+const status = ref('Enter 6-digit Shinra code');
 
 function onChange(next: string) {
-  code.value = next
-  if (next.length < 6) status.value = `Entered: ${next || '-'}`
+  code.value = next;
+  if (next.length < 6) status.value = `Entered: ${next || '-'}`;
 }
 </script>
 
@@ -24,9 +24,13 @@ function onChange(next: string) {
           @update:model-value="onChange"
           @complete="status = `Override accepted: ${$event}`"
         >
-          <InputOTPGroup><InputOTPSlot :index="0" /><InputOTPSlot :index="1" /><InputOTPSlot :index="2" /></InputOTPGroup>
+          <InputOTPGroup
+            ><InputOTPSlot :index="0" /><InputOTPSlot :index="1" /><InputOTPSlot :index="2"
+          /></InputOTPGroup>
           <InputOTPSeparator />
-          <InputOTPGroup><InputOTPSlot :index="3" /><InputOTPSlot :index="4" /><InputOTPSlot :index="5" /></InputOTPGroup>
+          <InputOTPGroup
+            ><InputOTPSlot :index="3" /><InputOTPSlot :index="4" /><InputOTPSlot :index="5"
+          /></InputOTPGroup>
         </InputOTP>
       </div>
     </Window>

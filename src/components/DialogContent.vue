@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { DialogContent, DialogOverlay, DialogPortal, injectDialogRootContext } from 'reka-ui'
-import { MakoTransition } from '../composables/presence'
+import { DialogContent, DialogOverlay, DialogPortal, injectDialogRootContext } from 'reka-ui';
+import { MakoTransition } from '../composables/presence';
 
 export interface DialogContentProps {
-  showBackdrop?: boolean
+  showBackdrop?: boolean;
 }
 
-defineOptions({ inheritAttrs: false })
-withDefaults(defineProps<DialogContentProps>(), { showBackdrop: true })
-const ctx = injectDialogRootContext()
+defineOptions({ inheritAttrs: false });
+withDefaults(defineProps<DialogContentProps>(), { showBackdrop: true });
+const ctx = injectDialogRootContext();
 </script>
 
 <template>

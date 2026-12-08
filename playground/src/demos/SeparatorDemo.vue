@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Separator, Window } from '@joshbrowndev/materia-vui'
+import { Separator, Window } from '@joshbrowndev/materia-vui';
 </script>
 
 <template>

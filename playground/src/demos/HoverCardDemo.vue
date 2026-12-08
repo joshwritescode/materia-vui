@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { HoverCard, HoverCardContent, HoverCardTrigger, Window } from '@joshbrowndev/materia-vui'
+import { HoverCard, HoverCardContent, HoverCardTrigger, Window } from '@joshbrowndev/materia-vui';
 </script>
 
 <template>

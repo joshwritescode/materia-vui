@@ -1,29 +1,29 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { dataAttr } from '../composables/utils'
-import { injectCommand } from './command-context'
+import { computed } from 'vue';
+import { dataAttr } from '../composables/utils';
+import { injectCommand } from './command-context';
 
 export interface CommandItemProps {
-  value: string
-  disabled?: boolean
+  value: string;
+  disabled?: boolean;
   /** Optional right-aligned quantity or cost (e.g. ': 52'). Also available as the `quantity` slot. */
-  quantity?: string | number
+  quantity?: string | number;
 }
 
-const props = defineProps<CommandItemProps>()
-defineSlots<{ default?: () => unknown; icon?: () => unknown; quantity?: () => unknown }>()
-const ctx = injectCommand()
+const props = defineProps<CommandItemProps>();
+defineSlots<{ default?: () => unknown; icon?: () => unknown; quantity?: () => unknown }>();
+const ctx = injectCommand();
 
-const isSelected = computed(() => ctx.selected.value === props.value)
-const isHighlighted = computed(() => ctx.highlighted.value === props.value)
+const isSelected = computed(() => ctx.selected.value === props.value);
+const isHighlighted = computed(() => ctx.highlighted.value === props.value);
 
 function onClick() {
-  if (props.disabled) return
-  ctx.highlight(props.value)
-  ctx.select(props.value)
+  if (props.disabled) return;
+  ctx.highlight(props.value);
+  ctx.select(props.value);
 }
 function onFocus() {
-  if (!props.disabled) ctx.highlight(props.value)
+  if (!props.disabled) ctx.highlight(props.value);
 }
 </script>
 

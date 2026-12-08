@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { Checkbox, Window } from '@joshbrowndev/materia-vui'
+import { ref } from 'vue';
+import { Checkbox, Window } from '@joshbrowndev/materia-vui';
 
-const allLinked = ref(true)
-const autoSave = ref(false)
+const allLinked = ref(true);
+const autoSave = ref(false);
 </script>
 
 <template>

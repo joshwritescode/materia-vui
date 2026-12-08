@@ -1,31 +1,41 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { Button, Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, Slider, Window, useSound } from '@joshbrowndev/materia-vui'
-import { cornersToCss, rgbToHex, type CornerColors, type CornerKey, type RgbColor } from './theme'
+import { computed, ref } from 'vue';
+import {
+  Button,
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  Slider,
+  Window,
+  useSound,
+} from '@joshbrowndev/materia-vui';
+import { cornersToCss, rgbToHex, type CornerColors, type CornerKey, type RgbColor } from './theme';
 
-const props = defineProps<{ open: boolean; corners: CornerColors }>()
+const props = defineProps<{ open: boolean; corners: CornerColors }>();
 const emit = defineEmits<{
-  'update:open': [open: boolean]
-  change: [corners: CornerColors]
-  reset: []
-  copyCss: [css: string]
-}>()
+  'update:open': [open: boolean];
+  change: [corners: CornerColors];
+  reset: [];
+  copyCss: [css: string];
+}>();
 
 const CORNER_LABELS: Record<CornerKey, string> = {
   tl: 'Top-Left',
   tr: 'Top-Right',
   bl: 'Bottom-Left',
   br: 'Bottom-Right',
-}
+};
 const CHANNELS = [
   { key: 'r', label: 'R', color: '#ff5c6c', name: 'Red' },
   { key: 'g', label: 'G', color: '#5ce46c', name: 'Green' },
   { key: 'b', label: 'B', color: '#60a0ff', name: 'Blue' },
-] as const
+] as const;
 
-const sound = useSound()
-const activeCorner = ref<CornerKey>('tl')
-const current = computed(() => props.corners[activeCorner.value])
+const sound = useSound();
+const activeCorner = ref<CornerKey>('tl');
+const current = computed(() => props.corners[activeCorner.value]);
 const previewCorners = computed(
   () =>
     [
@@ -34,15 +44,15 @@ const previewCorners = computed(
       rgbToHex(props.corners.bl),
       rgbToHex(props.corners.br),
     ] as const,
-)
+);
 
 function pickCorner(key: CornerKey) {
-  sound.play('cursor')
-  activeCorner.value = key
+  sound.play('cursor');
+  activeCorner.value = key;
 }
 
 function updateChannel(channel: keyof RgbColor, val: number) {
-  emit('change', { ...props.corners, [activeCorner.value]: { ...current.value, [channel]: val } })
+  emit('change', { ...props.corners, [activeCorner.value]: { ...current.value, [channel]: val } });
 }
 </script>
 
@@ -58,7 +68,7 @@ function updateChannel(channel: keyof RgbColor, val: number) {
         <div class="docs-color-preview-wrap">
           <Window class="docs-color-preview" :corners="previewCorners">
             <button
-              v-for="key in (['tl', 'tr', 'bl', 'br'] as const)"
+              v-for="key in ['tl', 'tr', 'bl', 'br'] as const"
               :key="key"
               type="button"
               :class="`docs-corner-btn docs-corner-btn--${key}`"

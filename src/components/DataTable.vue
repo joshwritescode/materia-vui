@@ -1,89 +1,91 @@
 <script setup lang="ts" generic="T extends Record<string, unknown>">
-import { computed, ref, watch, type VNodeChild } from 'vue'
-import { playSound } from '../composables/sound'
-import { SmallCaret } from './icons'
-import Input from './Input.vue'
-import Pagination from './Pagination.vue'
-import Table from './Table.vue'
-import TableBody from './TableBody.vue'
-import TableCell from './TableCell.vue'
-import TableHead from './TableHead.vue'
-import TableHeader from './TableHeader.vue'
-import TableRow from './TableRow.vue'
-import Window from './Window.vue'
+import { computed, ref, watch, type VNodeChild } from 'vue';
+import { playSound } from '../composables/sound';
+import { SmallCaret } from './icons';
+import Input from './Input.vue';
+import Pagination from './Pagination.vue';
+import Table from './Table.vue';
+import TableBody from './TableBody.vue';
+import TableCell from './TableCell.vue';
+import TableHead from './TableHead.vue';
+import TableHeader from './TableHeader.vue';
+import TableRow from './TableRow.vue';
+import Window from './Window.vue';
 
 export interface DataTableColumn<Row> {
-  key: keyof Row & string
-  header: string
-  sortable?: boolean
-  align?: 'left' | 'right'
+  key: keyof Row & string;
+  header: string;
+  sortable?: boolean;
+  align?: 'left' | 'right';
   /** Custom cell renderer. Alternatively use the `cell-<key>` scoped slot. */
-  render?: (row: Row) => VNodeChild
+  render?: (row: Row) => VNodeChild;
 }
 
 const props = withDefaults(
   defineProps<{
-    columns: readonly DataTableColumn<T>[]
-    data: readonly T[]
+    columns: readonly DataTableColumn<T>[];
+    data: readonly T[];
     /** Key used for search filtering (defaults to the first column). */
-    filterKey?: keyof T & string
-    filterPlaceholder?: string
-    pageSize?: number
+    filterKey?: keyof T & string;
+    filterPlaceholder?: string;
+    pageSize?: number;
   }>(),
   { filterPlaceholder: 'Filter...', pageSize: 5 },
-)
+);
 
-defineSlots<Record<`cell-${string}`, (props: { row: T; value: unknown }) => unknown>>()
+defineSlots<Record<`cell-${string}`, (props: { row: T; value: unknown }) => unknown>>();
 
-const query = ref('')
-const sortKey = ref<(keyof T & string) | null>(null)
-const sortDir = ref<'asc' | 'desc'>('asc')
-const page = ref(1)
+const query = ref('');
+const sortKey = ref<(keyof T & string) | null>(null);
+const sortDir = ref<'asc' | 'desc'>('asc');
+const page = ref(1);
 
-const searchField = computed(() => props.filterKey ?? props.columns[0]?.key)
+const searchField = computed(() => props.filterKey ?? props.columns[0]?.key);
 
 const filtered = computed(() => {
-  const q = query.value.trim().toLowerCase()
-  const field = searchField.value
-  if (!q || !field) return [...props.data]
-  return props.data.filter((row) => String(row[field] ?? '').toLowerCase().includes(q))
-})
+  const q = query.value.trim().toLowerCase();
+  const field = searchField.value;
+  if (!q || !field) return [...props.data];
+  return props.data.filter((row) =>
+    String(row[field] ?? '')
+      .toLowerCase()
+      .includes(q),
+  );
+});
 
 const sorted = computed(() => {
-  const key = sortKey.value
-  if (!key) return filtered.value
+  const key = sortKey.value;
+  if (!key) return filtered.value;
   return [...filtered.value].sort((a, b) => {
-    const av = a[key]
-    const bv = b[key]
+    const av = a[key];
+    const bv = b[key];
     if (typeof av === 'number' && typeof bv === 'number') {
-      return sortDir.value === 'asc' ? av - bv : bv - av
+      return sortDir.value === 'asc' ? av - bv : bv - av;
     }
-    const cmp = String(av ?? '').localeCompare(String(bv ?? ''))
-    return sortDir.value === 'asc' ? cmp : -cmp
-  })
-})
+    const cmp = String(av ?? '').localeCompare(String(bv ?? ''));
+    return sortDir.value === 'asc' ? cmp : -cmp;
+  });
+});
 
-const pageCount = computed(() => Math.max(1, Math.ceil(sorted.value.length / props.pageSize)))
-const safePage = computed(() => Math.min(page.value, pageCount.value))
-const rows = computed(() =>
-  sorted.value.slice((safePage.value - 1) * props.pageSize, safePage.value * props.pageSize),
-)
+const pageCount = computed(() => Math.max(1, Math.ceil(sorted.value.length / props.pageSize)));
+const safePage = computed(() => Math.min(page.value, pageCount.value));
+const rows = computed(() => sorted.value.slice((safePage.value - 1) * props.pageSize, safePage.value * props.pageSize));
 
-watch(query, () => (page.value = 1))
+watch(query, () => (page.value = 1));
 
 function toggleSort(key: keyof T & string) {
-  playSound('cursor')
+  playSound('cursor');
   if (sortKey.value === key) {
-    sortDir.value = sortDir.value === 'asc' ? 'desc' : 'asc'
+    sortDir.value = sortDir.value === 'asc' ? 'desc' : 'asc';
   } else {
-    sortKey.value = key
-    sortDir.value = 'asc'
+    sortKey.value = key;
+    sortDir.value = 'asc';
   }
 }
 
 // Lets `render` return strings or VNodes in the template.
-const RenderCell = (p: { content: VNodeChild }) => p.content
-RenderCell.props = ['content']
+const RenderCell = (p: { content: VNodeChild }) => p.content;
+RenderCell.props = ['content'];
 </script>
 
 <template>

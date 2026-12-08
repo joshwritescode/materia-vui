@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { AvatarFallback as RekaAvatarFallback } from 'reka-ui'
+import { AvatarFallback as RekaAvatarFallback } from 'reka-ui';
 
-defineProps<{ delayMs?: number }>()
+defineProps<{ delayMs?: number }>();
 </script>
 
 <template>

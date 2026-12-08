@@ -1,15 +1,15 @@
 <script setup lang="ts">
-import { MakoTransitionGroup } from '../composables/presence'
-import type { ToasterInstance } from '../composables/toaster'
-import ToastItem from './ToastItem.vue'
+import { MakoTransitionGroup } from '../composables/presence';
+import type { ToasterInstance } from '../composables/toaster';
+import ToastItem from './ToastItem.vue';
 
 export interface ToasterProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  toaster: ToasterInstance<any>
-  ariaLabel?: string
+  toaster: ToasterInstance<any>;
+  ariaLabel?: string;
 }
 
-withDefaults(defineProps<ToasterProps>(), { ariaLabel: 'Notifications' })
+withDefaults(defineProps<ToasterProps>(), { ariaLabel: 'Notifications' });
 </script>
 
 <template>

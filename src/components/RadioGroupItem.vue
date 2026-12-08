@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { RadioGroupIndicator, RadioGroupItem } from 'reka-ui'
+import { RadioGroupIndicator, RadioGroupItem } from 'reka-ui';
 
 export interface RadioGroupItemProps {
-  value: string
-  disabled?: boolean
+  value: string;
+  disabled?: boolean;
 }
 
-defineProps<RadioGroupItemProps>()
+defineProps<RadioGroupItemProps>();
 </script>
 
 <template>

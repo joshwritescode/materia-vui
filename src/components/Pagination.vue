@@ -6,38 +6,38 @@ import {
   PaginationNext,
   PaginationPrev,
   PaginationRoot,
-} from 'reka-ui'
-import { playSound } from '../composables/sound'
-import { dataAttr, useControllable } from '../composables/utils'
-import { ArrowLeft, ArrowRight } from './icons'
+} from 'reka-ui';
+import { playSound } from '../composables/sound';
+import { dataAttr, useControllable } from '../composables/utils';
+import { ArrowLeft, ArrowRight } from './icons';
 
 export interface PaginationProps {
-  pageCount: number
+  pageCount: number;
   /** Controlled current page, 1-based (use with `v-model:page`). */
-  page?: number
+  page?: number;
   /** Uncontrolled initial page (default: 1). */
-  defaultPage?: number
-  siblingCount?: number
-  ariaLabel?: string
+  defaultPage?: number;
+  siblingCount?: number;
+  ariaLabel?: string;
 }
 
 const props = withDefaults(defineProps<PaginationProps>(), {
   defaultPage: 1,
   siblingCount: 1,
   ariaLabel: 'Pagination',
-})
-const emit = defineEmits<{ 'update:page': [page: number] }>()
+});
+const emit = defineEmits<{ 'update:page': [page: number] }>();
 
 const page = useControllable(
   () => props.page,
   props.defaultPage,
   (v) => emit('update:page', v),
-)
+);
 
 function onPage(next: number) {
-  if (next === page.value) return
-  playSound('confirm')
-  page.value = next
+  if (next === page.value) return;
+  playSound('confirm');
+  page.value = next;
 }
 </script>
 

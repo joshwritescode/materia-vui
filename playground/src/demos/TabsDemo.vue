@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Tab, Tabs, TabsList, TabsPanel } from '@joshbrowndev/materia-vui'
+import { Tab, Tabs, TabsList, TabsPanel } from '@joshbrowndev/materia-vui';
 </script>
 
 <template>

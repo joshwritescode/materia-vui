@@ -1,22 +1,22 @@
 <script setup lang="ts">
-import { TabsRoot } from 'reka-ui'
-import { playSound } from '../composables/sound'
+import { TabsRoot } from 'reka-ui';
+import { playSound } from '../composables/sound';
 
 export interface TabsProps {
   /** Controlled active tab (use with `v-model`). */
-  modelValue?: string
+  modelValue?: string;
   /** Uncontrolled initial active tab. */
-  defaultValue?: string
-  orientation?: 'horizontal' | 'vertical'
+  defaultValue?: string;
+  orientation?: 'horizontal' | 'vertical';
 }
 
-const props = withDefaults(defineProps<TabsProps>(), { orientation: 'horizontal' })
-const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
+const props = withDefaults(defineProps<TabsProps>(), { orientation: 'horizontal' });
+const emit = defineEmits<{ 'update:modelValue': [value: string] }>();
 
 function onChange(next: string | number) {
   if (next != null) {
-    playSound('cursor')
-    emit('update:modelValue', String(next))
+    playSound('cursor');
+    emit('update:modelValue', String(next));
   }
 }
 </script>

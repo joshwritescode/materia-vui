@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { Pagination } from '@joshbrowndev/materia-vui'
+import { ref } from 'vue';
+import { Pagination } from '@joshbrowndev/materia-vui';
 
-const page = ref(1)
+const page = ref(1);
 </script>
 
 <template>

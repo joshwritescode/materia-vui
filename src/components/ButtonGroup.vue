@@ -1,9 +1,9 @@
 <script setup lang="ts">
 export interface ButtonGroupProps {
-  orientation?: 'horizontal' | 'vertical'
+  orientation?: 'horizontal' | 'vertical';
 }
 
-withDefaults(defineProps<ButtonGroupProps>(), { orientation: 'horizontal' })
+withDefaults(defineProps<ButtonGroupProps>(), { orientation: 'horizontal' });
 </script>
 
 <template>

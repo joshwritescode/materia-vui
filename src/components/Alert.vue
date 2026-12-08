@@ -1,20 +1,20 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { cx } from '../composables/utils'
-import Window, { type WindowProps } from './Window.vue'
+import { computed } from 'vue';
+import { cx } from '../composables/utils';
+import Window, { type WindowProps } from './Window.vue';
 
-export type AlertVariant = 'default' | 'warning' | 'destructive'
+export type AlertVariant = 'default' | 'warning' | 'destructive';
 export interface AlertProps extends WindowProps {
-  variant?: AlertVariant
+  variant?: AlertVariant;
 }
 
-const props = withDefaults(defineProps<AlertProps>(), { variant: 'default' })
+const props = withDefaults(defineProps<AlertProps>(), { variant: 'default' });
 const windowProps = computed<WindowProps>(() => ({
   corners: props.corners,
   compact: props.compact,
   flush: props.flush,
   badge: props.badge,
-}))
+}));
 </script>
 
 <template>

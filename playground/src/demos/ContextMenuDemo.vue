@@ -1,8 +1,15 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger, Window } from '@joshbrowndev/materia-vui'
+import { ref } from 'vue';
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuSeparator,
+  ContextMenuTrigger,
+  Window,
+} from '@joshbrowndev/materia-vui';
 
-const action = ref('Right-click the panel above')
+const action = ref('Right-click the panel above');
 </script>
 
 <template>

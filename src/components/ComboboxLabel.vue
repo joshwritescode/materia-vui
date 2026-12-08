@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { Label } from 'reka-ui'
-import { injectComboboxInputId } from './combobox-context'
+import { Label } from 'reka-ui';
+import { injectComboboxInputId } from './combobox-context';
 
-const inputId = injectComboboxInputId()
+const inputId = injectComboboxInputId();
 </script>
 
 <template>

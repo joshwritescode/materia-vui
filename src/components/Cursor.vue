@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { cx } from '../composables/utils'
+import { cx } from '../composables/utils';
 
 export interface CursorProps {
   /** Subtle stepped horizontal bob. */
-  animated?: boolean
+  animated?: boolean;
 }
 
-withDefaults(defineProps<CursorProps>(), { animated: true })
+withDefaults(defineProps<CursorProps>(), { animated: true });
 </script>
 
 <template>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { DropdownMenuTrigger } from 'reka-ui'
+import { DropdownMenuTrigger } from 'reka-ui';
 
-defineProps<{ asChild?: boolean }>()
+defineProps<{ asChild?: boolean }>();
 </script>
 
 <template>

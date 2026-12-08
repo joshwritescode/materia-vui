@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { ComboboxContent, ComboboxEmpty, ComboboxPortal, ComboboxViewport } from 'reka-ui'
+import { ComboboxContent, ComboboxEmpty, ComboboxPortal, ComboboxViewport } from 'reka-ui';
 
 export interface ComboboxContentProps {
-  sideOffset?: number
+  sideOffset?: number;
   /** Text shown when the filter matches nothing. Also available as the `empty` slot. */
-  emptyText?: string
+  emptyText?: string;
 }
 
-defineOptions({ inheritAttrs: false })
-withDefaults(defineProps<ComboboxContentProps>(), { sideOffset: 6, emptyText: 'No matches.' })
+defineOptions({ inheritAttrs: false });
+withDefaults(defineProps<ComboboxContentProps>(), { sideOffset: 6, emptyText: 'No matches.' });
 </script>
 
 <template>

@@ -1,24 +1,24 @@
 <script setup lang="ts">
-import { RadioGroupRoot } from 'reka-ui'
-import { playSound } from '../composables/sound'
+import { RadioGroupRoot } from 'reka-ui';
+import { playSound } from '../composables/sound';
 
 export interface RadioGroupProps {
   /** Controlled value (use with `v-model`). */
-  modelValue?: string
+  modelValue?: string;
   /** Uncontrolled initial value. */
-  defaultValue?: string
-  orientation?: 'vertical' | 'horizontal'
-  disabled?: boolean
-  name?: string
+  defaultValue?: string;
+  orientation?: 'vertical' | 'horizontal';
+  disabled?: boolean;
+  name?: string;
 }
 
-const props = withDefaults(defineProps<RadioGroupProps>(), { orientation: 'vertical' })
-const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
+const props = withDefaults(defineProps<RadioGroupProps>(), { orientation: 'vertical' });
+const emit = defineEmits<{ 'update:modelValue': [value: string] }>();
 
 function onChange(next: unknown) {
   if (next != null) {
-    playSound('confirm')
-    emit('update:modelValue', String(next))
+    playSound('confirm');
+    emit('update:modelValue', String(next));
   }
 }
 </script>

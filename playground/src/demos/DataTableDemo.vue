@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { DataTable, type DataTableColumn } from '@joshbrowndev/materia-vui'
+import { DataTable, type DataTableColumn } from '@joshbrowndev/materia-vui';
 
 interface InventoryItem extends Record<string, unknown> {
-  name: string
-  category: string
-  price: number
-  qty: number
+  name: string;
+  category: string;
+  price: number;
+  qty: number;
 }
 
 const rows: InventoryItem[] = [
@@ -17,14 +17,14 @@ const rows: InventoryItem[] = [
   { name: 'Phoenix Down', category: 'Item', price: 300, qty: 18 },
   { name: 'Ether', category: 'Item', price: 1500, qty: 12 },
   { name: 'Elixir', category: 'Item', price: 9999, qty: 4 },
-]
+];
 
 const columns: DataTableColumn<InventoryItem>[] = [
   { key: 'name', header: 'Item', sortable: true },
   { key: 'category', header: 'Type', sortable: true },
   { key: 'price', header: 'Gil', sortable: true, align: 'right' },
   { key: 'qty', header: 'Qty', sortable: true, align: 'right' },
-]
+];
 </script>
 
 <template>

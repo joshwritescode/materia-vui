@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { PopoverTrigger } from 'reka-ui'
+import { PopoverTrigger } from 'reka-ui';
 
-defineProps<{ asChild?: boolean }>()
+defineProps<{ asChild?: boolean }>();
 </script>
 
 <template>

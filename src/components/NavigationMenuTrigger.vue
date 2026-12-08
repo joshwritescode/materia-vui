@@ -1,17 +1,17 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { playSound } from '../composables/sound'
-import { dataAttr } from '../composables/utils'
-import { SmallCaret } from './icons'
-import { injectNav, injectNavItem } from './navmenu-context'
+import { computed } from 'vue';
+import { playSound } from '../composables/sound';
+import { dataAttr } from '../composables/utils';
+import { SmallCaret } from './icons';
+import { injectNav, injectNavItem } from './navmenu-context';
 
-const nav = injectNav()
-const itemId = injectNavItem()
-const isOpen = computed(() => nav.openId.value === itemId)
+const nav = injectNav();
+const itemId = injectNavItem();
+const isOpen = computed(() => nav.openId.value === itemId);
 
 function toggle() {
-  playSound(isOpen.value ? 'cancel' : 'confirm')
-  nav.openId.value = isOpen.value ? null : itemId
+  playSound(isOpen.value ? 'cancel' : 'confirm');
+  nav.openId.value = isOpen.value ? null : itemId;
 }
 </script>
 

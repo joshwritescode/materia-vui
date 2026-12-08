@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { PopoverClose } from 'reka-ui'
+import { PopoverClose } from 'reka-ui';
 
-defineProps<{ asChild?: boolean }>()
+defineProps<{ asChild?: boolean }>();
 </script>
 
 <template>

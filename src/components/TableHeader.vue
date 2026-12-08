@@ -1,3 +1,5 @@
 <template>
-  <thead><slot /></thead>
+  <thead>
+    <slot />
+  </thead>
 </template>

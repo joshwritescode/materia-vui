@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { DialogTitle } from 'reka-ui'
+import { DialogTitle } from 'reka-ui';
 </script>
 
 <template>

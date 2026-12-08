@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { injectNav, injectNavItem } from './navmenu-context'
+import { injectNav, injectNavItem } from './navmenu-context';
 
-const nav = injectNav()
-const itemId = injectNavItem()
+const nav = injectNav();
+const itemId = injectNavItem();
 </script>
 
 <template>

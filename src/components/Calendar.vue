@@ -1,31 +1,31 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { playSound } from '../composables/sound'
-import { dataAttr, useControllable } from '../composables/utils'
-import { ArrowLeft, ArrowRight } from './icons'
+import { computed, ref } from 'vue';
+import { playSound } from '../composables/sound';
+import { dataAttr, useControllable } from '../composables/utils';
+import { ArrowLeft, ArrowRight } from './icons';
 
 export interface CalendarProps {
   /** Controlled selected date (use with `v-model`). */
-  modelValue?: Date | null
+  modelValue?: Date | null;
   /** Uncontrolled initial selected date. */
-  defaultValue?: Date | null
+  defaultValue?: Date | null;
   /** Initial visible month (defaults to the selected date or today). */
-  defaultMonth?: Date
+  defaultMonth?: Date;
   /** Predicate to disable specific dates. */
-  disabledDate?: (date: Date) => boolean
+  disabledDate?: (date: Date) => boolean;
 }
 
 const props = withDefaults(defineProps<CalendarProps>(), {
   modelValue: undefined,
   defaultValue: null,
-})
+});
 const emit = defineEmits<{
-  'update:modelValue': [date: Date]
+  'update:modelValue': [date: Date];
   /** Fires when a day is chosen. */
-  select: [date: Date]
-}>()
+  select: [date: Date];
+}>();
 
-const WEEKDAYS = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'] as const
+const WEEKDAYS = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'] as const;
 const MONTHS = [
   'January',
   'February',
@@ -39,57 +39,52 @@ const MONTHS = [
   'October',
   'November',
   'December',
-] as const
+] as const;
 
 function isSameDay(a: Date | null | undefined, b: Date): boolean {
-  return (
-    !!a &&
-    a.getFullYear() === b.getFullYear() &&
-    a.getMonth() === b.getMonth() &&
-    a.getDate() === b.getDate()
-  )
+  return !!a && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 }
 
-const today = new Date()
+const today = new Date();
 const selected = useControllable<Date | null>(
   () => props.modelValue,
   props.defaultValue,
   (v) => {
-    if (v) emit('update:modelValue', v)
+    if (v) emit('update:modelValue', v);
   },
-)
+);
 
-const anchor = props.defaultMonth ?? selected.value ?? today
-const viewYear = ref(anchor.getFullYear())
-const viewMonth = ref(anchor.getMonth())
+const anchor = props.defaultMonth ?? selected.value ?? today;
+const viewYear = ref(anchor.getFullYear());
+const viewMonth = ref(anchor.getMonth());
 
 const days = computed(() => {
-  const startOffset = new Date(viewYear.value, viewMonth.value, 1).getDay()
+  const startOffset = new Date(viewYear.value, viewMonth.value, 1).getDay();
   return Array.from({ length: 42 }, (_, i) => {
-    const date = new Date(viewYear.value, viewMonth.value, 1 - startOffset + i)
-    return { date, outside: date.getMonth() !== viewMonth.value }
-  })
-})
+    const date = new Date(viewYear.value, viewMonth.value, 1 - startOffset + i);
+    return { date, outside: date.getMonth() !== viewMonth.value };
+  });
+});
 
 function stepMonth(delta: number) {
-  playSound('cursor')
-  const next = new Date(viewYear.value, viewMonth.value + delta, 1)
-  viewYear.value = next.getFullYear()
-  viewMonth.value = next.getMonth()
+  playSound('cursor');
+  const next = new Date(viewYear.value, viewMonth.value + delta, 1);
+  viewYear.value = next.getFullYear();
+  viewMonth.value = next.getMonth();
 }
 
 function pickDate(date: Date) {
   if (props.disabledDate?.(date)) {
-    playSound('error')
-    return
+    playSound('error');
+    return;
   }
-  playSound('confirm')
-  selected.value = date
+  playSound('confirm');
+  selected.value = date;
   if (date.getMonth() !== viewMonth.value || date.getFullYear() !== viewYear.value) {
-    viewYear.value = date.getFullYear()
-    viewMonth.value = date.getMonth()
+    viewYear.value = date.getFullYear();
+    viewMonth.value = date.getMonth();
   }
-  emit('select', date)
+  emit('select', date);
 }
 </script>
 

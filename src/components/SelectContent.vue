@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { SelectContent, SelectPortal, SelectViewport } from 'reka-ui'
+import { SelectContent, SelectPortal, SelectViewport } from 'reka-ui';
 
 export interface SelectContentProps {
-  sideOffset?: number
+  sideOffset?: number;
 }
 
-defineOptions({ inheritAttrs: false })
-withDefaults(defineProps<SelectContentProps>(), { sideOffset: 4 })
+defineOptions({ inheritAttrs: false });
+withDefaults(defineProps<SelectContentProps>(), { sideOffset: 4 });
 </script>
 
 <template>

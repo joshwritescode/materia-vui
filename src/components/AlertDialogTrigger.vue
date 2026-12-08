@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { AlertDialogTrigger } from 'reka-ui'
+import { AlertDialogTrigger } from 'reka-ui';
 
-defineProps<{ asChild?: boolean }>()
+defineProps<{ asChild?: boolean }>();
 </script>
 
 <template>

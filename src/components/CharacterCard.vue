@@ -1,23 +1,23 @@
 <script setup lang="ts">
-import Gauge from './Gauge.vue'
+import Gauge from './Gauge.vue';
 
 export interface CharacterCardProps {
-  name: string
-  level: number
-  hp: number
-  maxHp: number
-  mp: number
-  maxMp: number
+  name: string;
+  level: number;
+  hp: number;
+  maxHp: number;
+  mp: number;
+  maxMp: number;
   /** EXP progress 0..100 for the 'next level' bar. */
-  expPercent?: number
+  expPercent?: number;
   /** Limit gauge 0..100. */
-  limitPercent?: number
-  limitLevel?: number
+  limitPercent?: number;
+  limitLevel?: number;
   /** Portrait image URL. For custom markup use the `portrait` slot. */
-  portrait?: string
+  portrait?: string;
 }
 
-withDefaults(defineProps<CharacterCardProps>(), { limitLevel: 1 })
+withDefaults(defineProps<CharacterCardProps>(), { limitLevel: 1 });
 </script>
 
 <template>

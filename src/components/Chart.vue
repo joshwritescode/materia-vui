@@ -1,42 +1,40 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import type { GaugeVariant } from './Gauge.vue'
+import { computed } from 'vue';
+import type { GaugeVariant } from './Gauge.vue';
 
 export interface ChartDatum {
-  label: string
-  value: number
-  max?: number
-  variant?: GaugeVariant
-  valueText?: string
+  label: string;
+  value: number;
+  max?: number;
+  variant?: GaugeVariant;
+  valueText?: string;
 }
 
 export interface ChartProps {
-  title?: string
-  data: readonly ChartDatum[]
+  title?: string;
+  data: readonly ChartDatum[];
   /** Shared maximum scale across bars (defaults to the highest value in data). */
-  max?: number
+  max?: number;
   /** Height of the plot area in pixels (default: 180). */
-  height?: number
+  height?: number;
 }
 
-const props = withDefaults(defineProps<ChartProps>(), { height: 180 })
+const props = withDefaults(defineProps<ChartProps>(), { height: 180 });
 
-const computedMax = computed(
-  () => props.max ?? Math.max(1, ...props.data.map((d) => d.max ?? d.value)),
-)
+const computedMax = computed(() => props.max ?? Math.max(1, ...props.data.map((d) => d.max ?? d.value)));
 const bars = computed(() =>
   props.data.map((item) => {
-    const barMax = item.max ?? computedMax.value
-    const pct = Math.max(0, Math.min(100, (item.value / barMax) * 100))
+    const barMax = item.max ?? computedMax.value;
+    const pct = Math.max(0, Math.min(100, (item.value / barMax) * 100));
     return {
       item,
       barMax,
       variant: item.variant ?? 'hp',
       full: pct >= 100,
       height: `${Math.round((pct / 100) * (props.height - 34))}px`,
-    }
+    };
   }),
-)
+);
 </script>
 
 <template>

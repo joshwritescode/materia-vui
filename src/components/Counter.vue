@@ -1,17 +1,17 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import Window, { type WindowProps } from './Window.vue'
+import { computed } from 'vue';
+import Window, { type WindowProps } from './Window.vue';
 
 export interface CounterProps extends WindowProps {
-  items: ReadonlyArray<{ label: string; value: string | number }>
+  items: ReadonlyArray<{ label: string; value: string | number }>;
 }
 
-const props = defineProps<CounterProps>()
+const props = defineProps<CounterProps>();
 const windowProps = computed<WindowProps>(() => ({
   corners: props.corners,
   flush: props.flush,
   badge: props.badge,
-}))
+}));
 </script>
 
 <template>

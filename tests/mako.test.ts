@@ -1,29 +1,29 @@
-import { describe, expect, it, vi } from 'vitest'
-import { fireEvent, render, screen } from '@testing-library/vue'
-import userEvent from '@testing-library/user-event'
-import { defineComponent, nextTick } from 'vue'
-import * as Mako from '../src'
+import { describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/vue';
+import userEvent from '@testing-library/user-event';
+import { defineComponent, nextTick } from 'vue';
+import * as Mako from '../src';
 
 /** Render an inline template with every library component registered. */
 function mount(template: string, setup: () => Record<string, unknown> = () => ({})) {
-  const Harness = defineComponent({ components: { ...Mako } as never, setup, template })
-  return render(Harness)
+  const Harness = defineComponent({ components: { ...Mako } as never, setup, template });
+  return render(Harness);
 }
 
 describe('@joshbrowndev/materia-vui', () => {
   it('renders Window with custom 4-corner gradient CSS variables', () => {
     const { container } = mount(
       `<Window :corners="['#400080', '#200060', '#100040', '#000010']">Custom Corner Window</Window>`,
-    )
-    const win = container.firstElementChild as HTMLElement
-    expect(win.className).toContain('mako-window')
-    expect(win.style.getPropertyValue('--mako-win-tl')).toBe('#400080')
-    expect(win.style.getPropertyValue('--mako-win-br')).toBe('#000010')
-  })
+    );
+    const win = container.firstElementChild as HTMLElement;
+    expect(win.className).toContain('mako-window');
+    expect(win.style.getPropertyValue('--mako-win-tl')).toBe('#400080');
+    expect(win.style.getPropertyValue('--mako-win-br')).toBe('#000010');
+  });
 
   it('supports keyboard navigation and selection in CommandList', async () => {
-    const user = userEvent.setup()
-    const onSelect = vi.fn()
+    const user = userEvent.setup();
+    const onSelect = vi.fn();
     mount(
       `<CommandList aria-label="Main Menu" @update:model-value="onSelect">
         <CommandItem value="item">Item</CommandItem>
@@ -31,26 +31,26 @@ describe('@joshbrowndev/materia-vui', () => {
         <CommandItem value="save" disabled>Save</CommandItem>
       </CommandList>`,
       () => ({ onSelect }),
-    )
+    );
 
-    const itemOpt = screen.getByRole('option', { name: 'Item' })
-    const magicOpt = screen.getByRole('option', { name: 'Magic' })
-    const saveOpt = screen.getByRole('option', { name: 'Save' })
-    expect(saveOpt.getAttribute('aria-disabled')).toBe('true')
+    const itemOpt = screen.getByRole('option', { name: 'Item' });
+    const magicOpt = screen.getByRole('option', { name: 'Magic' });
+    const saveOpt = screen.getByRole('option', { name: 'Save' });
+    expect(saveOpt.getAttribute('aria-disabled')).toBe('true');
 
-    itemOpt.focus()
-    await user.keyboard('{ArrowDown}')
-    expect(document.activeElement).toBe(magicOpt)
-    await user.keyboard('{Enter}')
-    expect(onSelect).toHaveBeenCalledWith('magic')
+    itemOpt.focus();
+    await user.keyboard('{ArrowDown}');
+    expect(document.activeElement).toBe(magicOpt);
+    await user.keyboard('{Enter}');
+    expect(onSelect).toHaveBeenCalledWith('magic');
 
     // Loops past the disabled item back to the start.
-    await user.keyboard('{ArrowDown}')
-    expect(document.activeElement).toBe(itemOpt)
-  })
+    await user.keyboard('{ArrowDown}');
+    expect(document.activeElement).toBe(itemOpt);
+  });
 
   it('moves by rows in a multi-column CommandList grid', async () => {
-    const user = userEvent.setup()
+    const user = userEvent.setup();
     mount(
       `<CommandList aria-label="Magic" :columns="2">
         <CommandItem value="fire">Fire</CommandItem>
@@ -58,24 +58,24 @@ describe('@joshbrowndev/materia-vui', () => {
         <CommandItem value="bolt">Bolt</CommandItem>
         <CommandItem value="quake">Quake</CommandItem>
       </CommandList>`,
-    )
-    screen.getByRole('option', { name: 'Fire' }).focus()
-    await user.keyboard('{ArrowDown}')
-    expect(document.activeElement).toBe(screen.getByRole('option', { name: 'Bolt' }))
-    await user.keyboard('{ArrowRight}')
-    expect(document.activeElement).toBe(screen.getByRole('option', { name: 'Quake' }))
-  })
+    );
+    screen.getByRole('option', { name: 'Fire' }).focus();
+    await user.keyboard('{ArrowDown}');
+    expect(document.activeElement).toBe(screen.getByRole('option', { name: 'Bolt' }));
+    await user.keyboard('{ArrowRight}');
+    expect(document.activeElement).toBe(screen.getByRole('option', { name: 'Quake' }));
+  });
 
   it('renders Gauge with proper ARIA meter attributes and low-HP warning', () => {
-    mount(`<Gauge variant="hp" label="HP" :value="200" :max="2000" />`)
-    const meter = screen.getByRole('meter')
-    expect(meter.getAttribute('aria-valuenow')).toBe('200')
-    expect(meter.getAttribute('aria-valuemax')).toBe('2000')
-    expect(screen.getByText('200/2000').className).toContain('mako-yellow')
-  })
+    mount(`<Gauge variant="hp" label="HP" :value="200" :max="2000" />`);
+    const meter = screen.getByRole('meter');
+    expect(meter.getAttribute('aria-valuenow')).toBe('200');
+    expect(meter.getAttribute('aria-valuemax')).toBe('2000');
+    expect(screen.getByText('200/2000').className).toContain('mako-yellow');
+  });
 
   it('switches panels in Tabs with click and keyboard', async () => {
-    const user = userEvent.setup()
+    const user = userEvent.setup();
     mount(
       `<Tabs default-value="use">
         <TabsList aria-label="Item actions">
@@ -85,34 +85,34 @@ describe('@joshbrowndev/materia-vui', () => {
         <TabsPanel value="use">Potion x10</TabsPanel>
         <TabsPanel value="key">Lunar Harp</TabsPanel>
       </Tabs>`,
-    )
-    expect(screen.getByText('Potion x10')).toBeTruthy()
-    const keyTab = screen.getByRole('tab', { name: 'Key Items' })
-    await user.click(keyTab)
-    expect(screen.getByText('Lunar Harp')).toBeTruthy()
-    expect(keyTab.hasAttribute('data-selected')).toBe(true)
-  })
+    );
+    expect(screen.getByText('Potion x10')).toBeTruthy();
+    const keyTab = screen.getByRole('tab', { name: 'Key Items' });
+    await user.click(keyTab);
+    expect(screen.getByText('Lunar Harp')).toBeTruthy();
+    expect(keyTab.hasAttribute('data-selected')).toBe(true);
+  });
 
   it('toggles Switch and adjusts Slider', async () => {
-    const user = userEvent.setup()
-    const onChecked = vi.fn()
+    const user = userEvent.setup();
+    const onChecked = vi.fn();
     mount(
       `<Switch aria-label="Sound" off-label="Mono" on-label="Stereo" :default-value="true" @update:model-value="onChecked" />
        <Slider aria-label="Battle speed" min-label="Fast" max-label="Slow" :default-value="50" />`,
       () => ({ onChecked }),
-    )
-    const sw = screen.getByRole('switch', { name: 'Sound' })
-    expect(sw.getAttribute('aria-checked')).toBe('true')
-    expect(sw.hasAttribute('data-checked')).toBe(true)
-    await user.click(sw)
-    expect(onChecked).toHaveBeenCalledWith(false)
-    expect(sw.hasAttribute('data-unchecked')).toBe(true)
+    );
+    const sw = screen.getByRole('switch', { name: 'Sound' });
+    expect(sw.getAttribute('aria-checked')).toBe('true');
+    expect(sw.hasAttribute('data-checked')).toBe(true);
+    await user.click(sw);
+    expect(onChecked).toHaveBeenCalledWith(false);
+    expect(sw.hasAttribute('data-unchecked')).toBe(true);
 
-    expect(screen.getByRole('slider', { name: 'Battle speed' })).toBeTruthy()
-  })
+    expect(screen.getByRole('slider', { name: 'Battle speed' })).toBeTruthy();
+  });
 
   it('renders Button, DialogBox, CharacterCard, StatTable, Counter, Banner', async () => {
-    const onClick = vi.fn()
+    const onClick = vi.fn();
     mount(
       `<Button @click="onClick">Confirm</Button>
        <DialogBox speaker="Keeper" text="Welcome. It's 100 credits a night." />
@@ -122,20 +122,20 @@ describe('@joshbrowndev/materia-vui', () => {
        <Counter :items="[{ label: 'Time', value: '30:30:46' }]" />
        <Banner>Received "Sniper CR" !</Banner>`,
       () => ({ onClick }),
-    )
-    await fireEvent.click(screen.getByRole('button', { name: 'Confirm' }))
-    expect(onClick).toHaveBeenCalledTimes(1)
-    expect(screen.getByText('Keeper')).toBeTruthy()
-    expect(screen.getByText('Aether')).toBeTruthy()
-    expect(screen.getByText('+2')).toBeTruthy()
-    expect(screen.getByText('30:30:46')).toBeTruthy()
-    expect(screen.getByRole('status').textContent).toContain('Sniper CR')
-  })
+    );
+    await fireEvent.click(screen.getByRole('button', { name: 'Confirm' }));
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(screen.getByText('Keeper')).toBeTruthy();
+    expect(screen.getByText('Aether')).toBeTruthy();
+    expect(screen.getByText('+2')).toBeTruthy();
+    expect(screen.getByText('30:30:46')).toBeTruthy();
+    expect(screen.getByRole('status').textContent).toContain('Sniper CR');
+  });
 
   it('renders and interacts with the core form components', async () => {
-    const user = userEvent.setup()
-    const onCheck = vi.fn()
-    const onRadio = vi.fn()
+    const user = userEvent.setup();
+    const onCheck = vi.fn();
+    const onRadio = vi.fn();
     mount(
       `<Card>
         <CardHeader><CardTitle>Store</CardTitle><Badge variant="cyan">47957 G</Badge></CardHeader>
@@ -160,22 +160,22 @@ describe('@joshbrowndev/materia-vui', () => {
         </CardContent>
       </Card>`,
       () => ({ onCheck, onRadio }),
-    )
-    expect(screen.getByRole('alert')).toBeTruthy()
-    expect(screen.getByRole('progressbar')).toBeTruthy()
-    expect(screen.getByRole('separator')).toBeTruthy()
-    expect((screen.getByLabelText('Name') as HTMLInputElement).value).toBe('Cloud')
+    );
+    expect(screen.getByRole('alert')).toBeTruthy();
+    expect(screen.getByRole('progressbar')).toBeTruthy();
+    expect(screen.getByRole('separator')).toBeTruthy();
+    expect((screen.getByLabelText('Name') as HTMLInputElement).value).toBe('Cloud');
 
-    await user.click(screen.getByRole('checkbox', { name: 'Link All' }))
-    expect(onCheck).toHaveBeenCalledWith(true)
+    await user.click(screen.getByRole('checkbox', { name: 'Link All' }));
+    expect(onCheck).toHaveBeenCalledWith(true);
 
-    await user.click(screen.getByRole('radio', { name: 'SLOT 2' }))
-    expect(onRadio).toHaveBeenCalledWith('s2')
-  })
+    await user.click(screen.getByRole('radio', { name: 'SLOT 2' }));
+    expect(onRadio).toHaveBeenCalledWith('s2');
+  });
 
   it('renders Accordion, Avatar, Breadcrumb, Table, Textarea, Toggle', async () => {
-    const user = userEvent.setup()
-    const onToggle = vi.fn()
+    const user = userEvent.setup();
+    const onToggle = vi.fn();
     mount(
       `<Accordion :default-value="['wep']">
         <AccordionItem value="wep">
@@ -194,23 +194,23 @@ describe('@joshbrowndev/materia-vui', () => {
         <Toggle value="attack">attack</Toggle>
       </ToggleGroup>`,
       () => ({ onToggle }),
-    )
-    expect(screen.getByText('Buster Sword')).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Weapons' }).hasAttribute('data-open')).toBe(true)
-    expect(screen.getByText('CL')).toBeTruthy()
-    expect(screen.getByText('Equip')).toBeTruthy()
-    expect(screen.getByText('Potion')).toBeTruthy()
-    expect(screen.getByLabelText('Note')).toBeTruthy()
+    );
+    expect(screen.getByText('Buster Sword')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Weapons' }).hasAttribute('data-open')).toBe(true);
+    expect(screen.getByText('CL')).toBeTruthy();
+    expect(screen.getByText('Equip')).toBeTruthy();
+    expect(screen.getByText('Potion')).toBeTruthy();
+    expect(screen.getByLabelText('Note')).toBeTruthy();
 
-    const attack = screen.getByRole('button', { name: 'attack' })
-    await user.click(attack)
-    expect(onToggle).toHaveBeenCalledWith(['attack'])
-    expect(attack.hasAttribute('data-pressed')).toBe(true)
-  })
+    const attack = screen.getByRole('button', { name: 'attack' });
+    await user.click(attack);
+    expect(onToggle).toHaveBeenCalledWith(['attack']);
+    expect(attack.hasAttribute('data-pressed')).toBe(true);
+  });
 
   it('opens DropdownMenu with DropdownMenuLabel and fires action', async () => {
-    const user = userEvent.setup()
-    const onAction = vi.fn()
+    const user = userEvent.setup();
+    const onAction = vi.fn();
     mount(
       `<DropdownMenu @action="onAction">
         <DropdownMenuTrigger>Arrange</DropdownMenuTrigger>
@@ -220,20 +220,20 @@ describe('@joshbrowndev/materia-vui', () => {
         </DropdownMenuContent>
       </DropdownMenu>`,
       () => ({ onAction }),
-    )
+    );
     // Reka opens dropdowns on pointerdown/keyboard.
-    screen.getByRole('button', { name: 'Arrange' }).focus()
-    await user.keyboard('{Enter}')
-    expect(await screen.findByText('Sort By')).toBeTruthy()
-    await user.click(screen.getByRole('menuitem', { name: 'Field' }))
-    expect(onAction).toHaveBeenCalledWith('Field')
-  })
+    screen.getByRole('button', { name: 'Arrange' }).focus();
+    await user.keyboard('{Enter}');
+    expect(await screen.findByText('Sort By')).toBeTruthy();
+    await user.click(screen.getByRole('menuitem', { name: 'Field' }));
+    expect(onAction).toHaveBeenCalledWith('Field');
+  });
 
   it('renders Collapsible, Combobox, ContextMenu, Drawer, HoverCard, InputOTP, Menubar, Pagination, Skeleton, Spinner', async () => {
-    const user = userEvent.setup()
-    const onPageChange = vi.fn()
-    const onMenuAction = vi.fn()
-    const onContextAction = vi.fn()
+    const user = userEvent.setup();
+    const onPageChange = vi.fn();
+    const onMenuAction = vi.fn();
+    const onContextAction = vi.fn();
     mount(
       `<Collapsible>
         <CollapsibleTrigger>Equipment Details</CollapsibleTrigger>
@@ -289,54 +289,54 @@ describe('@joshbrowndev/materia-vui', () => {
       <Skeleton :width="80" :height="20" data-testid="skel" />
       <Spinner label="Loading save" />`,
       () => ({ onPageChange, onMenuAction, onContextAction }),
-    )
+    );
 
     // Collapsible toggles open
-    await user.click(screen.getByRole('button', { name: 'Equipment Details' }))
-    expect(screen.getByText('Buster Sword')).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Equipment Details' }).hasAttribute('data-open')).toBe(true)
+    await user.click(screen.getByRole('button', { name: 'Equipment Details' }));
+    expect(screen.getByText('Buster Sword')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Equipment Details' }).hasAttribute('data-open')).toBe(true);
 
     // Combobox input is labelled and shows the selected value
-    expect((screen.getByLabelText('Equip Materia') as HTMLInputElement).value).toBe('Fire')
+    expect((screen.getByLabelText('Equip Materia') as HTMLInputElement).value).toBe('Fire');
 
     // ContextMenu opens on right-click and fires action
-    await fireEvent.contextMenu(screen.getByText('Weapon Target'))
-    await user.click(await screen.findByRole('menuitem', { name: 'Equip' }))
-    expect(onContextAction).toHaveBeenCalledWith('Equip')
+    await fireEvent.contextMenu(screen.getByText('Weapon Target'));
+    await user.click(await screen.findByRole('menuitem', { name: 'Equip' }));
+    expect(onContextAction).toHaveBeenCalledWith('Equip');
 
     // Drawer opens and displays title
-    await user.click(screen.getByRole('button', { name: 'Open Drawer' }))
-    expect(await screen.findByText('Active Party')).toBeTruthy()
-    expect(screen.getByRole('dialog').getAttribute('data-side')).toBe('right')
-    await user.click(screen.getByRole('button', { name: 'Close' }))
+    await user.click(screen.getByRole('button', { name: 'Open Drawer' }));
+    expect(await screen.findByText('Active Party')).toBeTruthy();
+    expect(screen.getByRole('dialog').getAttribute('data-side')).toBe('right');
+    await user.click(screen.getByRole('button', { name: 'Close' }));
 
     // HoverCard trigger present
-    expect(screen.getByText('Buster Link')).toBeTruthy()
+    expect(screen.getByText('Buster Link')).toBeTruthy();
 
     // InputOTP renders an accessible input and shows the default digits
-    const otp = screen.getByLabelText('Reactor Code') as HTMLInputElement
-    expect(otp.value).toBe('77')
-    expect(document.querySelectorAll('.mako-otp-slot')[1].textContent).toBe('7')
+    const otp = screen.getByLabelText('Reactor Code') as HTMLInputElement;
+    expect(otp.value).toBe('77');
+    expect(document.querySelectorAll('.mako-otp-slot')[1].textContent).toBe('7');
 
     // Menubar opens menu and fires action
-    const menubarTrigger = screen.getByRole('menuitem', { name: 'Item' })
-    menubarTrigger.focus()
-    await user.keyboard('{Enter}')
-    await user.click(await screen.findByRole('menuitem', { name: 'Use' }))
-    expect(onMenuAction).toHaveBeenCalledWith('Use')
+    const menubarTrigger = screen.getByRole('menuitem', { name: 'Item' });
+    menubarTrigger.focus();
+    await user.keyboard('{Enter}');
+    await user.click(await screen.findByRole('menuitem', { name: 'Use' }));
+    expect(onMenuAction).toHaveBeenCalledWith('Use');
 
     // Pagination advances page
-    await user.click(screen.getByRole('button', { name: /Next/i }))
-    expect(onPageChange).toHaveBeenCalledWith(2)
+    await user.click(screen.getByRole('button', { name: /Next/i }));
+    expect(onPageChange).toHaveBeenCalledWith(2);
 
     // Skeleton and Spinner render
-    expect(screen.getByTestId('skel')).toBeTruthy()
-    expect(screen.getByRole('status', { name: 'Loading save' })).toBeTruthy()
-  })
+    expect(screen.getByTestId('skel')).toBeTruthy();
+    expect(screen.getByRole('status', { name: 'Loading save' })).toBeTruthy();
+  });
 
   it('filters OTP input to digits and fires complete', async () => {
-    const user = userEvent.setup()
-    const onComplete = vi.fn()
+    const user = userEvent.setup();
+    const onComplete = vi.fn();
     mount(
       `<InputOTP :max-length="4" aria-label="PIN" @complete="onComplete">
         <InputOTPGroup>
@@ -344,15 +344,15 @@ describe('@joshbrowndev/materia-vui', () => {
         </InputOTPGroup>
       </InputOTP>`,
       () => ({ onComplete }),
-    )
-    const input = screen.getByLabelText('PIN') as HTMLInputElement
-    await user.type(input, '1a2b34')
-    expect(input.value).toBe('1234')
-    expect(onComplete).toHaveBeenCalledWith('1234')
-  })
+    );
+    const input = screen.getByLabelText('PIN') as HTMLInputElement;
+    await user.type(input, '1a2b34');
+    expect(input.value).toBe('1234');
+    expect(onComplete).toHaveBeenCalledWith('1234');
+  });
 
   it('toggles SoundProvider state and safely invokes play() in headless environments', async () => {
-    const user = userEvent.setup()
+    const user = userEvent.setup();
     const SoundHarness = defineComponent({
       setup: () => ({ sfx: Mako.useSound() }),
       template: `<div>
@@ -360,22 +360,22 @@ describe('@joshbrowndev/materia-vui', () => {
         <button type="button" @click="sfx.setEnabled(!sfx.enabled)">Toggle SFX</button>
         <button type="button" @click="sfx.play('confirm')">Play Confirm</button>
       </div>`,
-    })
+    });
     render(
       defineComponent({
         components: { SoundProvider: Mako.SoundProvider, SoundHarness },
         template: `<SoundProvider :default-enabled="true"><SoundHarness /></SoundProvider>`,
       }),
-    )
-    expect(screen.getByTestId('sfx-state').textContent).toBe('on')
-    await user.click(screen.getByRole('button', { name: 'Play Confirm' }))
-    await user.click(screen.getByRole('button', { name: 'Toggle SFX' }))
-    expect(screen.getByTestId('sfx-state').textContent).toBe('off')
-  })
+    );
+    expect(screen.getByTestId('sfx-state').textContent).toBe('on');
+    await user.click(screen.getByRole('button', { name: 'Play Confirm' }));
+    await user.click(screen.getByRole('button', { name: 'Toggle SFX' }));
+    expect(screen.getByTestId('sfx-state').textContent).toBe('off');
+  });
 
   it('renders ButtonGroup, Calendar, Chart, DataTable, DatePicker, Field, InputGroup, NavigationMenu, Resizable', async () => {
-    const user = userEvent.setup()
-    const onSelectDate = vi.fn()
+    const user = userEvent.setup();
+    const onSelectDate = vi.fn();
     mount(
       `<ButtonGroup><Button>Attack</Button><Button>Magic</Button></ButtonGroup>
 
@@ -413,68 +413,74 @@ describe('@joshbrowndev/materia-vui', () => {
         <div>Right Pane</div>
       </ResizablePanelGroup>`,
       () => ({ onSelectDate }),
-    )
+    );
 
-    expect(screen.getByRole('group')).toBeTruthy()
+    expect(screen.getByRole('group')).toBeTruthy();
 
-    await user.click(screen.getByRole('button', { name: /Jan 31 1997/i }))
-    expect(onSelectDate).toHaveBeenCalledTimes(1)
+    await user.click(screen.getByRole('button', { name: /Jan 31 1997/i }));
+    expect(onSelectDate).toHaveBeenCalledTimes(1);
 
-    expect(screen.getByRole('meter', { name: 'HP' })).toBeTruthy()
-    expect(screen.getByRole('meter', { name: 'LIMIT' })).toBeTruthy()
+    expect(screen.getByRole('meter', { name: 'HP' })).toBeTruthy();
+    expect(screen.getByRole('meter', { name: 'LIMIT' })).toBeTruthy();
 
-    await user.type(screen.getByLabelText('Search bag...'), 'Elixir')
-    expect(screen.getByText('Elixir')).toBeTruthy()
-    expect(screen.queryByText('Potion')).toBeNull()
+    await user.type(screen.getByLabelText('Search bag...'), 'Elixir');
+    expect(screen.getByText('Elixir')).toBeTruthy();
+    expect(screen.queryByText('Potion')).toBeNull();
 
     // Sorting by price desc then asc
-    await user.clear(screen.getByLabelText('Search bag...'))
-    await user.click(screen.getByRole('button', { name: 'Gil' }))
-    await user.click(screen.getByRole('button', { name: 'Gil' }))
-    const firstCell = document.querySelector('.mako-datatable tbody tr td')
-    expect(firstCell?.textContent).toBe('Elixir')
+    await user.clear(screen.getByLabelText('Search bag...'));
+    await user.click(screen.getByRole('button', { name: 'Gil' }));
+    await user.click(screen.getByRole('button', { name: 'Gil' }));
+    const firstCell = document.querySelector('.mako-datatable tbody tr td');
+    expect(firstCell?.textContent).toBe('Elixir');
 
-    expect(screen.getByRole('button', { name: 'Mission date' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Mission date' })).toBeTruthy();
 
-    expect(screen.getByLabelText('Hero')).toBeTruthy()
-    expect(screen.getByText('Max level reached')).toBeTruthy()
+    expect(screen.getByLabelText('Hero')).toBeTruthy();
+    expect(screen.getByText('Max level reached')).toBeTruthy();
 
-    await user.click(screen.getByRole('button', { name: 'Party' }))
-    expect(screen.getByText('Status')).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: 'Party' }));
+    expect(screen.getByText('Status')).toBeTruthy();
 
-    const handle = screen.getByRole('separator', { name: 'Resize panels' })
-    expect(handle.getAttribute('aria-valuenow')).toBe('40')
-    expect(screen.getByText('Left Pane')).toBeTruthy()
-    expect(screen.getByText('Right Pane')).toBeTruthy()
-    handle.focus()
-    await user.keyboard('{ArrowRight}')
-    expect(handle.getAttribute('aria-valuenow')).toBe('45')
-  })
+    const handle = screen.getByRole('separator', { name: 'Resize panels' });
+    expect(handle.getAttribute('aria-valuenow')).toBe('40');
+    expect(screen.getByText('Left Pane')).toBeTruthy();
+    expect(screen.getByText('Right Pane')).toBeTruthy();
+    handle.focus();
+    await user.keyboard('{ArrowRight}');
+    expect(handle.getAttribute('aria-valuenow')).toBe('45');
+  });
 
   it('shows, actions, and dismisses toasts via createToaster', async () => {
-    const user = userEvent.setup()
-    const toaster = Mako.createToaster()
-    const onAction = vi.fn()
-    render(defineComponent({ components: { Toaster: Mako.Toaster }, setup: () => ({ toaster }), template: `<Toaster :toaster="toaster" />` }))
+    const user = userEvent.setup();
+    const toaster = Mako.createToaster();
+    const onAction = vi.fn();
+    render(
+      defineComponent({
+        components: { Toaster: Mako.Toaster },
+        setup: () => ({ toaster }),
+        template: `<Toaster :toaster="toaster" />`,
+      }),
+    );
 
-    toaster('Saved to FILE 01', { description: 'Rocket Launch Pad Area', action: { label: 'OK', onAction } })
-    await nextTick()
-    expect(screen.getByText('Saved to FILE 01')).toBeTruthy()
-    await user.click(screen.getByRole('button', { name: 'OK' }))
-    expect(onAction).toHaveBeenCalledTimes(1)
-    expect(toaster.toasts).toHaveLength(0)
+    toaster('Saved to FILE 01', { description: 'Rocket Launch Pad Area', action: { label: 'OK', onAction } });
+    await nextTick();
+    expect(screen.getByText('Saved to FILE 01')).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: 'OK' }));
+    expect(onAction).toHaveBeenCalledTimes(1);
+    expect(toaster.toasts).toHaveLength(0);
 
-    const id = toaster.loading('Saving...')
-    toaster.update(id, { title: 'Saved!' })
-    await nextTick()
-    expect(screen.getByText('Saved!')).toBeTruthy()
-    toaster.dismiss()
-    expect(toaster.toasts).toHaveLength(0)
-  })
+    const id = toaster.loading('Saving...');
+    toaster.update(id, { title: 'Saved!' });
+    await nextTick();
+    expect(screen.getByText('Saved!')).toBeTruthy();
+    toaster.dismiss();
+    expect(toaster.toasts).toHaveLength(0);
+  });
 
   it('opens Dialog, plays through Popover and AlertDialog', async () => {
-    const user = userEvent.setup()
-    const onOpen = vi.fn()
+    const user = userEvent.setup();
+    const onOpen = vi.fn();
     mount(
       `<Dialog @update:open="onOpen">
         <DialogTrigger>Open Save</DialogTrigger>
@@ -498,18 +504,18 @@ describe('@joshbrowndev/materia-vui', () => {
         <PopoverContent><PopoverTitle>Materia</PopoverTitle><PopoverDescription>Level 2</PopoverDescription></PopoverContent>
       </Popover>`,
       () => ({ onOpen }),
-    )
-    await user.click(screen.getByRole('button', { name: 'Open Save' }))
-    expect(await screen.findByText('Overwrite FILE 01?')).toBeTruthy()
-    expect(onOpen).toHaveBeenCalledWith(true)
-    await user.click(screen.getByRole('button', { name: 'Cancel' }))
-    expect(onOpen).toHaveBeenCalledWith(false)
+    );
+    await user.click(screen.getByRole('button', { name: 'Open Save' }));
+    expect(await screen.findByText('Overwrite FILE 01?')).toBeTruthy();
+    expect(onOpen).toHaveBeenCalledWith(true);
+    await user.click(screen.getByRole('button', { name: 'Cancel' }));
+    expect(onOpen).toHaveBeenCalledWith(false);
 
-    await user.click(screen.getByRole('button', { name: 'Quit' }))
-    expect(await screen.findByRole('alertdialog')).toBeTruthy()
-    await user.click(screen.getByRole('button', { name: 'No' }))
+    await user.click(screen.getByRole('button', { name: 'Quit' }));
+    expect(await screen.findByRole('alertdialog')).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: 'No' }));
 
-    await user.click(screen.getByRole('button', { name: 'Info' }))
-    expect(await screen.findByText('Level 2')).toBeTruthy()
-  })
-})
+    await user.click(screen.getByRole('button', { name: 'Info' }));
+    expect(await screen.findByText('Level 2')).toBeTruthy();
+  });
+});

@@ -1,6 +1,6 @@
 # materia-vui
 
-A Vue 3 port of [materia-ui](https://github.com/bruceblay/materia-ui): a component library that recreates the 1997 PlayStation *Final Fantasy VII* menu system, rebuilt with Vue 3, the Composition API (`<script setup>`), TypeScript and Vite.
+A Vue 3 port of [materia-ui](https://github.com/bruceblay/materia-ui): a component library that recreates the 1997 PlayStation _Final Fantasy VII_ menu system, rebuilt with Vue 3, the Composition API (`<script setup>`), TypeScript and Vite.
 
 ## Install
 
@@ -14,19 +14,19 @@ npm install @joshbrowndev/materia-vui
 
 ```ts
 // main.ts
-import { createApp } from 'vue'
-import '@joshbrowndev/materia-vui/styles.css'
-import App from './App.vue'
+import { createApp } from 'vue';
+import '@joshbrowndev/materia-vui/styles.css';
+import App from './App.vue';
 
-createApp(App).mount('#app')
+createApp(App).mount('#app');
 ```
 
 ```vue
 <script setup lang="ts">
-import { ref } from 'vue'
-import { SoundProvider, Window, Button, Command, CommandItem } from '@joshbrowndev/materia-vui'
+import { ref } from 'vue';
+import { SoundProvider, Window, Button, Command, CommandItem } from '@joshbrowndev/materia-vui';
 
-const choice = ref<string | null>('item')
+const choice = ref<string | null>('item');
 </script>
 
 <template>
@@ -52,12 +52,12 @@ Add `class="mako-root"` to `<body>` (or a wrapper element) to apply the base fon
 ## Toasts
 
 ```ts
-import { createToaster } from '@joshbrowndev/materia-vui'
+import { createToaster } from '@joshbrowndev/materia-vui';
 
-const toaster = createToaster()
-toaster('Received "Sniper CR" !', { description: 'Added to inventory.' })
-toaster('Saved to FILE 01', { action: { label: 'OK', onAction: () => {} } })
-toaster.promise(save(), { loading: 'Saving...', success: 'Saved!' })
+const toaster = createToaster();
+toaster('Received "Sniper CR" !', { description: 'Added to inventory.' });
+toaster('Saved to FILE 01', { action: { label: 'OK', onAction: () => {} } });
+toaster.promise(save(), { loading: 'Saving...', success: 'Saved!' });
 ```
 
 ```vue
@@ -82,7 +82,7 @@ Requires Node 26 (see `.nvmrc`).
 
 ## Disclaimer
 
-This is an unofficial, non-commercial fan project. *Final Fantasy VII* is a trademark of Square Enix Holdings Co., Ltd. It is not affiliated with or endorsed by Square Enix.
+This is an unofficial, non-commercial fan project. _Final Fantasy VII_ is a trademark of Square Enix Holdings Co., Ltd. It is not affiliated with or endorsed by Square Enix.
 
 ## License
 

@@ -1,22 +1,22 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, useId, watch, type CSSProperties } from 'vue'
-import { playSound } from '../composables/sound'
-import { cx, useControllable } from '../composables/utils'
-import { provideCommand } from './command-context'
+import { computed, onMounted, ref, useId, watch, type CSSProperties } from 'vue';
+import { playSound } from '../composables/sound';
+import { cx, useControllable } from '../composables/utils';
+import { provideCommand } from './command-context';
 
 export interface CommandListProps {
   /** Controlled selected command (use with `v-model`). */
-  modelValue?: string | null
+  modelValue?: string | null;
   /** Uncontrolled initial selected command. */
-  defaultValue?: string | null
+  defaultValue?: string | null;
   /** Arrow-key direction. */
-  orientation?: 'vertical' | 'horizontal'
+  orientation?: 'vertical' | 'horizontal';
   /** Render items in a multi-column grid (e.g. 2 for Items, 3 for Magic). */
-  columns?: number
+  columns?: number;
   /** Wrap around from last item to first (classic JRPG feel). */
-  loop?: boolean
+  loop?: boolean;
   /** 'manual' selects on Enter/Space/click; 'automatic' selects as the cursor moves. */
-  activation?: 'manual' | 'automatic'
+  activation?: 'manual' | 'automatic';
 }
 
 const props = withDefaults(defineProps<CommandListProps>(), {
@@ -25,135 +25,135 @@ const props = withDefaults(defineProps<CommandListProps>(), {
   orientation: 'vertical',
   loop: true,
   activation: 'manual',
-})
+});
 const emit = defineEmits<{
-  'update:modelValue': [value: string | null]
+  'update:modelValue': [value: string | null];
   /** Fires when the cursor moves to a command. */
-  highlight: [value: string | null]
-}>()
+  highlight: [value: string | null];
+}>();
 
-const root = ref<HTMLElement>()
-const baseId = useId()
+const root = ref<HTMLElement>();
+const baseId = useId();
 const selected = useControllable<string | null>(
   () => props.modelValue,
   props.defaultValue,
   (v) => emit('update:modelValue', v),
-)
-const highlighted = ref<string | null>(null)
+);
+const highlighted = ref<string | null>(null);
 
-const isGrid = computed(() => (props.columns ?? 1) > 1)
+const isGrid = computed(() => (props.columns ?? 1) > 1);
 
 function options(): HTMLElement[] {
-  return root.value ? Array.from(root.value.querySelectorAll<HTMLElement>('[role="option"]')) : []
+  return root.value ? Array.from(root.value.querySelectorAll<HTMLElement>('[role="option"]')) : [];
 }
 function enabledOptions(): HTMLElement[] {
-  return options().filter((el) => el.getAttribute('aria-disabled') !== 'true')
+  return options().filter((el) => el.getAttribute('aria-disabled') !== 'true');
 }
 
 // The roving tab stop: highlighted, else selected, else first enabled item.
-const firstEnabled = ref<string | null>(null)
-const tabStop = computed(() => highlighted.value ?? selected.value ?? firstEnabled.value)
+const firstEnabled = ref<string | null>(null);
+const tabStop = computed(() => highlighted.value ?? selected.value ?? firstEnabled.value);
 function refreshFirst() {
-  firstEnabled.value = enabledOptions()[0]?.dataset.value ?? null
+  firstEnabled.value = enabledOptions()[0]?.dataset.value ?? null;
 }
-onMounted(refreshFirst)
-watch(selected, refreshFirst, { flush: 'post' })
+onMounted(refreshFirst);
+watch(selected, refreshFirst, { flush: 'post' });
 
 function highlight(value: string, focus = false) {
   if (highlighted.value !== value) {
-    highlighted.value = value
-    playSound('cursor')
-    emit('highlight', value)
-    if (props.activation === 'automatic') selected.value = value
+    highlighted.value = value;
+    playSound('cursor');
+    emit('highlight', value);
+    if (props.activation === 'automatic') selected.value = value;
   }
   if (focus) {
-    const el = options().find((o) => o.dataset.value === value)
-    el?.focus()
+    const el = options().find((o) => o.dataset.value === value);
+    el?.focus();
   }
 }
 
 function select(value: string) {
-  playSound('confirm')
-  selected.value = value
+  playSound('confirm');
+  selected.value = value;
 }
 
 function move(delta: number) {
-  const items = enabledOptions()
-  if (!items.length) return
-  const all = options()
-  const current = highlighted.value ?? selected.value
-  const curIdx = all.findIndex((o) => o.dataset.value === current)
-  let idx = curIdx
+  const items = enabledOptions();
+  if (!items.length) return;
+  const all = options();
+  const current = highlighted.value ?? selected.value;
+  const curIdx = all.findIndex((o) => o.dataset.value === current);
+  let idx = curIdx;
   // Step through all options (including disabled for correct grid geometry), skipping disabled ones.
   for (let guard = 0; guard < all.length; guard++) {
-    let next = idx + delta
-    if (idx === -1) next = delta > 0 ? 0 : all.length - 1
+    let next = idx + delta;
+    if (idx === -1) next = delta > 0 ? 0 : all.length - 1;
     if (next < 0 || next >= all.length) {
-      if (!props.loop) return
-      next = ((next % all.length) + all.length) % all.length
+      if (!props.loop) return;
+      next = ((next % all.length) + all.length) % all.length;
     }
-    idx = next
-    if (all[idx].getAttribute('aria-disabled') !== 'true') break
+    idx = next;
+    if (all[idx].getAttribute('aria-disabled') !== 'true') break;
   }
-  const value = all[idx]?.dataset.value
-  if (value != null) highlight(value, true)
+  const value = all[idx]?.dataset.value;
+  if (value != null) highlight(value, true);
 }
 
 function edge(first: boolean) {
-  const items = enabledOptions()
-  const el = first ? items[0] : items[items.length - 1]
-  if (el?.dataset.value != null) highlight(el.dataset.value, true)
+  const items = enabledOptions();
+  const el = first ? items[0] : items[items.length - 1];
+  if (el?.dataset.value != null) highlight(el.dataset.value, true);
 }
 
 function onKeydown(e: KeyboardEvent) {
-  const cols = props.columns ?? 1
-  const horizontal = props.orientation === 'horizontal'
-  let handled = true
+  const cols = props.columns ?? 1;
+  const horizontal = props.orientation === 'horizontal';
+  let handled = true;
   switch (e.key) {
     case 'ArrowDown':
-      if (isGrid.value) move(cols)
-      else if (!horizontal) move(1)
-      else handled = false
-      break
+      if (isGrid.value) move(cols);
+      else if (!horizontal) move(1);
+      else handled = false;
+      break;
     case 'ArrowUp':
-      if (isGrid.value) move(-cols)
-      else if (!horizontal) move(-1)
-      else handled = false
-      break
+      if (isGrid.value) move(-cols);
+      else if (!horizontal) move(-1);
+      else handled = false;
+      break;
     case 'ArrowRight':
-      if (isGrid.value || horizontal) move(1)
-      else handled = false
-      break
+      if (isGrid.value || horizontal) move(1);
+      else handled = false;
+      break;
     case 'ArrowLeft':
-      if (isGrid.value || horizontal) move(-1)
-      else handled = false
-      break
+      if (isGrid.value || horizontal) move(-1);
+      else handled = false;
+      break;
     case 'Home':
-      edge(true)
-      break
+      edge(true);
+      break;
     case 'End':
-      edge(false)
-      break
+      edge(false);
+      break;
     case 'Enter':
     case ' ': {
-      const value = highlighted.value
-      const el = options().find((o) => o.dataset.value === value)
-      if (value != null && el?.getAttribute('aria-disabled') !== 'true') select(value)
-      break
+      const value = highlighted.value;
+      const el = options().find((o) => o.dataset.value === value);
+      if (value != null && el?.getAttribute('aria-disabled') !== 'true') select(value);
+      break;
     }
     default:
-      handled = false
+      handled = false;
   }
-  if (handled) e.preventDefault()
+  if (handled) e.preventDefault();
 }
 
 function onFocusOut(e: FocusEvent) {
-  if (!root.value?.contains(e.relatedTarget as Node | null)) highlighted.value = null
+  if (!root.value?.contains(e.relatedTarget as Node | null)) highlighted.value = null;
 }
 
 const gridStyle = computed<CSSProperties | undefined>(() =>
   isGrid.value ? ({ '--mako-cols': props.columns } as CSSProperties) : undefined,
-)
+);
 
 provideCommand({
   selected,
@@ -162,7 +162,7 @@ provideCommand({
   idFor: (value) => `${baseId}-opt-${value}`,
   highlight,
   select,
-})
+});
 </script>
 
 <template>

@@ -1,24 +1,24 @@
 <script setup lang="ts">
-import { computed, useId } from 'vue'
-import { cx } from '../composables/utils'
+import { computed, useId } from 'vue';
+import { cx } from '../composables/utils';
 
-export type GaugeVariant = 'hp' | 'mp' | 'exp' | 'limit' | 'atb'
+export type GaugeVariant = 'hp' | 'mp' | 'exp' | 'limit' | 'atb';
 
 export interface GaugeProps {
-  variant: GaugeVariant
-  value: number
-  max?: number
-  min?: number
+  variant: GaugeVariant;
+  value: number;
+  max?: number;
+  min?: number;
   /** Visible label (e.g. 'HP', 'next level'). Also available as the `label` slot. */
-  label?: string
+  label?: string;
   /** Accessible label when no visible label is given. */
-  ariaLabel?: string
+  ariaLabel?: string;
   /** Show a numeric readout like `2067/2345`. Defaults to true for hp/mp. */
-  showValues?: boolean
+  showValues?: boolean;
   /** Custom value text override. */
-  valueText?: string
+  valueText?: string;
   /** Highlight full state (Limit shimmer or ATB ready). Auto-detected when value >= max. */
-  full?: boolean
+  full?: boolean;
 }
 
 const props = withDefaults(defineProps<GaugeProps>(), {
@@ -26,25 +26,25 @@ const props = withDefaults(defineProps<GaugeProps>(), {
   min: 0,
   showValues: undefined,
   full: undefined,
-})
-const slots = defineSlots<{ label?: () => unknown }>()
-const labelId = useId()
+});
+const slots = defineSlots<{ label?: () => unknown }>();
+const labelId = useId();
 
-const hasLabel = computed(() => Boolean(props.label || slots.label))
-const isThin = computed(() => props.variant === 'hp' || props.variant === 'mp')
-const showValues = computed(() => props.showValues ?? isThin.value)
-const showReadout = computed(() => props.valueText !== undefined || showValues.value)
-const isFull = computed(() => props.full ?? props.value >= props.max)
+const hasLabel = computed(() => Boolean(props.label || slots.label));
+const isThin = computed(() => props.variant === 'hp' || props.variant === 'mp');
+const showValues = computed(() => props.showValues ?? isThin.value);
+const showReadout = computed(() => props.valueText !== undefined || showValues.value);
+const isFull = computed(() => props.full ?? props.value >= props.max);
 const isLowHp = computed(
   () => props.variant === 'hp' && props.max > 0 && props.value / props.max <= 0.25 && props.value > 0,
-)
-const isKo = computed(() => props.variant === 'hp' && props.value <= 0)
-const valueClass = computed(() => cx('mako-num', isKo.value && 'mako-red', isLowHp.value && 'mako-yellow'))
-const readout = computed(() => props.valueText ?? `${props.value}/${props.max}`)
+);
+const isKo = computed(() => props.variant === 'hp' && props.value <= 0);
+const valueClass = computed(() => cx('mako-num', isKo.value && 'mako-red', isLowHp.value && 'mako-yellow'));
+const readout = computed(() => props.valueText ?? `${props.value}/${props.max}`);
 const pct = computed(() => {
-  const range = props.max - props.min
-  return range > 0 ? Math.max(0, Math.min(100, ((props.value - props.min) / range) * 100)) : 0
-})
+  const range = props.max - props.min;
+  return range > 0 ? Math.max(0, Math.min(100, ((props.value - props.min) / range) * 100)) : 0;
+});
 const meterAttrs = computed(() => ({
   role: 'meter',
   'aria-valuenow': props.value,
@@ -52,7 +52,7 @@ const meterAttrs = computed(() => ({
   'aria-valuemax': props.max,
   'aria-label': hasLabel.value ? undefined : (props.ariaLabel ?? props.variant.toUpperCase()),
   'aria-labelledby': hasLabel.value ? labelId : undefined,
-}))
+}));
 </script>
 
 <template>

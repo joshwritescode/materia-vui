@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { MenubarContent, MenubarPortal } from 'reka-ui'
+import { MenubarContent, MenubarPortal } from 'reka-ui';
 
 export interface MenubarContentProps {
-  align?: 'start' | 'center' | 'end'
-  sideOffset?: number
+  align?: 'start' | 'center' | 'end';
+  sideOffset?: number;
 }
 
-defineOptions({ inheritAttrs: false })
-withDefaults(defineProps<MenubarContentProps>(), { align: 'start', sideOffset: 6 })
+defineOptions({ inheritAttrs: false });
+withDefaults(defineProps<MenubarContentProps>(), { align: 'start', sideOffset: 6 });
 </script>
 
 <template>

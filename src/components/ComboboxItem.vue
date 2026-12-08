@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import { ComboboxItem, injectComboboxRootContext } from 'reka-ui'
-import { computed } from 'vue'
-import { dataAttr } from '../composables/utils'
+import { ComboboxItem, injectComboboxRootContext } from 'reka-ui';
+import { computed } from 'vue';
+import { dataAttr } from '../composables/utils';
 
 export interface ComboboxItemProps {
-  value: string
-  disabled?: boolean
+  value: string;
+  disabled?: boolean;
 }
 
-const props = defineProps<ComboboxItemProps>()
-const ctx = injectComboboxRootContext()
-const selected = computed(() => ctx.modelValue.value === props.value)
+const props = defineProps<ComboboxItemProps>();
+const ctx = injectComboboxRootContext();
+const selected = computed(() => ctx.modelValue.value === props.value);
 </script>
 
 <template>

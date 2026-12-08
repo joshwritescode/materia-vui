@@ -1,26 +1,24 @@
 <script setup lang="ts">
-import { computed, useId } from 'vue'
+import { computed, useId } from 'vue';
 
-export type ProgressVariant = 'exp' | 'limit' | 'atb' | 'hp' | 'mp'
+export type ProgressVariant = 'exp' | 'limit' | 'atb' | 'hp' | 'mp';
 
 export interface ProgressProps {
-  value: number
-  max?: number
-  variant?: ProgressVariant
+  value: number;
+  max?: number;
+  variant?: ProgressVariant;
   /** Visible label. Also available as the `label` slot. */
-  label?: string
-  ariaLabel?: string
+  label?: string;
+  ariaLabel?: string;
 }
 
-const props = withDefaults(defineProps<ProgressProps>(), { max: 100, variant: 'exp' })
-const slots = defineSlots<{ label?: () => unknown }>()
-const labelId = useId()
+const props = withDefaults(defineProps<ProgressProps>(), { max: 100, variant: 'exp' });
+const slots = defineSlots<{ label?: () => unknown }>();
+const labelId = useId();
 
-const hasLabel = computed(() => Boolean(props.label || slots.label))
-const isThin = computed(() => props.variant === 'hp' || props.variant === 'mp')
-const pct = computed(() =>
-  props.max > 0 ? Math.max(0, Math.min(100, (props.value / props.max) * 100)) : 0,
-)
+const hasLabel = computed(() => Boolean(props.label || slots.label));
+const isThin = computed(() => props.variant === 'hp' || props.variant === 'mp');
+const pct = computed(() => (props.max > 0 ? Math.max(0, Math.min(100, (props.value / props.max) * 100)) : 0));
 </script>
 
 <template>

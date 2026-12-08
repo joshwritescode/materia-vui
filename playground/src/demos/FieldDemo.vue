@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { Field, FieldDescription, FieldError, FieldLabel, Input, Window } from '@joshbrowndev/materia-vui'
+import { computed, ref } from 'vue';
+import { Field, FieldDescription, FieldError, FieldLabel, Input, Window } from '@joshbrowndev/materia-vui';
 
-const name = ref('Cloud')
-const gil = ref('99999')
-const tooHigh = computed(() => Number(gil.value) > 47957)
+const name = ref('Cloud');
+const gil = ref('99999');
+const tooHigh = computed(() => Number(gil.value) > 47957);
 </script>
 
 <template>

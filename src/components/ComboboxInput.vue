@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { ComboboxAnchor, ComboboxInput } from 'reka-ui'
-import { injectComboboxInputId } from './combobox-context'
+import { ComboboxAnchor, ComboboxInput } from 'reka-ui';
+import { injectComboboxInputId } from './combobox-context';
 
-defineOptions({ inheritAttrs: false })
-defineProps<{ placeholder?: string }>()
-const inputId = injectComboboxInputId()
+defineOptions({ inheritAttrs: false });
+defineProps<{ placeholder?: string }>();
+const inputId = injectComboboxInputId();
 </script>
 
 <template>

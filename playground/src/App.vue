@@ -1,155 +1,190 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import {
-  Badge, Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator,
-  Button, Command, CommandItem, Dialog, DialogContent, DialogDescription, DialogTitle, Input, Select,
-  SelectContent, SelectItem, SelectTrigger, SelectValue, SoundProvider, Switch, Tab, Tabs, TabsList,
-  TabsPanel, Toaster, Window, createToaster, playSound,
-} from '@joshbrowndev/materia-vui'
-import CodeBlock from './CodeBlock.vue'
-import WindowColorDialog from './WindowColorDialog.vue'
-import { DOCS } from './registry'
-import {
-  STORAGE_KEY, THEME_PRESETS, loadSavedCorners, rgbToHex, type CornerColors,
-} from './theme'
+  Badge,
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+  Button,
+  Command,
+  CommandItem,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  Input,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  SoundProvider,
+  Switch,
+  Tab,
+  Tabs,
+  TabsList,
+  TabsPanel,
+  Toaster,
+  Window,
+  createToaster,
+  playSound,
+} from '@joshbrowndev/materia-vui';
+import CodeBlock from './CodeBlock.vue';
+import WindowColorDialog from './WindowColorDialog.vue';
+import { DOCS } from './registry';
+import { STORAGE_KEY, THEME_PRESETS, loadSavedCorners, rgbToHex, type CornerColors } from './theme';
 
-const INSTALL_CMD = 'npm install @joshbrowndev/materia-vui'
+const INSTALL_CMD = 'npm install @joshbrowndev/materia-vui';
 
 // ---- Active component (synced with ?c=) ----
 const initialId = (() => {
-  const c = new URLSearchParams(window.location.search).get('c')
-  return DOCS.some((d) => d.id === c) ? (c as string) : DOCS[0].id
-})()
-const activeId = ref(initialId)
-const tab = ref<'preview' | 'code' | 'getting-started'>('preview')
-const activeIndex = computed(() => Math.max(0, DOCS.findIndex((d) => d.id === activeId.value)))
-const active = computed(() => DOCS[activeIndex.value])
-const prev = computed(() => DOCS[activeIndex.value - 1])
-const next = computed(() => DOCS[activeIndex.value + 1])
+  const c = new URLSearchParams(window.location.search).get('c');
+  return DOCS.some((d) => d.id === c) ? (c as string) : DOCS[0].id;
+})();
+const activeId = ref(initialId);
+const tab = ref<'preview' | 'code' | 'getting-started'>('preview');
+const activeIndex = computed(() =>
+  Math.max(
+    0,
+    DOCS.findIndex((d) => d.id === activeId.value),
+  ),
+);
+const active = computed(() => DOCS[activeIndex.value]);
+const prev = computed(() => DOCS[activeIndex.value - 1]);
+const next = computed(() => DOCS[activeIndex.value + 1]);
 
 // Demo source for the Code tab, loaded the first time it's opened for each component.
-const sources = ref<Record<string, string>>({})
-const activeSource = computed(() => sources.value[active.value.id])
+const sources = ref<Record<string, string>>({});
+const activeSource = computed(() => sources.value[active.value.id]);
 watch(
   [tab, active],
   async ([t, doc]) => {
-    if (t !== 'code' || sources.value[doc.id] !== undefined) return
-    const text = await doc.loadSource()
-    sources.value = { ...sources.value, [doc.id]: text }
+    if (t !== 'code' || sources.value[doc.id] !== undefined) return;
+    const text = await doc.loadSource();
+    sources.value = { ...sources.value, [doc.id]: text };
   },
   { immediate: true },
-)
+);
 
-const mainEl = ref<HTMLElement | null>(null)
+const mainEl = ref<HTMLElement | null>(null);
 
 function selectEntry(id: string) {
-  if (id === activeId.value) return
-  playSound('confirm')
-  activeId.value = id
-  tab.value = 'preview'
-  const url = new URL(window.location.href)
-  url.searchParams.set('c', id)
-  window.history.replaceState(null, '', url)
-  mainEl.value?.scrollTo?.({ top: 0 })
+  if (id === activeId.value) return;
+  playSound('confirm');
+  activeId.value = id;
+  tab.value = 'preview';
+  const url = new URL(window.location.href);
+  url.searchParams.set('c', id);
+  window.history.replaceState(null, '', url);
+  mainEl.value?.scrollTo?.({ top: 0 });
 }
 
 // ---- Window color theme ----
-const saved = loadSavedCorners()
-const themeId = ref(saved.themeId)
-const corners = ref<CornerColors>(saved.corners)
-const colorOpen = ref(false)
+const saved = loadSavedCorners();
+const themeId = ref(saved.themeId);
+const corners = ref<CornerColors>(saved.corners);
+const colorOpen = ref(false);
 
 watch(
   corners,
   (c) => {
-    const root = document.documentElement
-    root.removeAttribute('data-mako-theme')
-    root.style.setProperty('--mako-win-tl', rgbToHex(c.tl))
-    root.style.setProperty('--mako-win-tr', rgbToHex(c.tr))
-    root.style.setProperty('--mako-win-bl', rgbToHex(c.bl))
-    root.style.setProperty('--mako-win-br', rgbToHex(c.br))
+    const root = document.documentElement;
+    root.removeAttribute('data-mako-theme');
+    root.style.setProperty('--mako-win-tl', rgbToHex(c.tl));
+    root.style.setProperty('--mako-win-tr', rgbToHex(c.tr));
+    root.style.setProperty('--mako-win-bl', rgbToHex(c.bl));
+    root.style.setProperty('--mako-win-br', rgbToHex(c.br));
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(c))
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(c));
     } catch {
       // Ignore storage errors
     }
   },
   { immediate: true, deep: true },
-)
+);
 
 function onThemeChange(id: string) {
   if (id === 'custom') {
-    themeId.value = 'custom'
-    colorOpen.value = true
-    return
+    themeId.value = 'custom';
+    colorOpen.value = true;
+    return;
   }
-  const preset = THEME_PRESETS.find((p) => p.id === id)
-  if (!preset) return
-  themeId.value = id
-  corners.value = preset.corners
+  const preset = THEME_PRESETS.find((p) => p.id === id);
+  if (!preset) return;
+  themeId.value = id;
+  corners.value = preset.corners;
 }
 
 function onCornersChange(next: CornerColors) {
-  themeId.value = 'custom'
-  corners.value = next
+  themeId.value = 'custom';
+  corners.value = next;
 }
 
 function resetCorners() {
-  onThemeChange('classic')
+  onThemeChange('classic');
 }
 
 // ---- Audio ----
-const sfxEnabled = ref(true)
+const sfxEnabled = ref(true);
 
 // ---- Toasts / clipboard ----
-const toaster = createToaster<string>()
+const toaster = createToaster<string>();
 async function copyText(text: string, message: string) {
   try {
-    await navigator.clipboard.writeText(text)
-    playSound('save')
-    toaster.success(message)
+    await navigator.clipboard.writeText(text);
+    playSound('save');
+    toaster.success(message);
   } catch {
-    toaster.error('Clipboard unavailable')
+    toaster.error('Clipboard unavailable');
   }
 }
 
 // ---- Search (Ctrl/Cmd+K) ----
-const searchOpen = ref(false)
-const searchQuery = ref('')
+const searchOpen = ref(false);
+const searchQuery = ref('');
 const searchResults = computed(() => {
-  const q = searchQuery.value.trim().toLowerCase()
-  if (!q) return DOCS
+  const q = searchQuery.value.trim().toLowerCase();
+  if (!q) return DOCS;
   // Name matches first, then description matches.
-  const byName = DOCS.filter((d) => d.name.toLowerCase().includes(q))
-  const byDesc = DOCS.filter((d) => !byName.includes(d) && d.description.toLowerCase().includes(q))
-  return [...byName, ...byDesc]
-})
+  const byName = DOCS.filter((d) => d.name.toLowerCase().includes(q));
+  const byDesc = DOCS.filter((d) => !byName.includes(d) && d.description.toLowerCase().includes(q));
+  return [...byName, ...byDesc];
+});
 watch(searchOpen, (open) => {
-  if (open) searchQuery.value = ''
-})
+  if (open) searchQuery.value = '';
+});
 function onSearchPick(id: string | null) {
-  if (!id) return
-  searchOpen.value = false
-  selectEntry(id)
+  if (!id) return;
+  searchOpen.value = false;
+  selectEntry(id);
 }
 function onSearchEnter() {
-  const first = searchResults.value[0]
-  if (first) onSearchPick(first.id)
+  const first = searchResults.value[0];
+  if (first) onSearchPick(first.id);
 }
 
 function onKeydown(e: KeyboardEvent) {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-    e.preventDefault()
-    searchOpen.value = !searchOpen.value
+    e.preventDefault();
+    searchOpen.value = !searchOpen.value;
   }
 }
-onMounted(() => window.addEventListener('keydown', onKeydown))
-onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
+onMounted(() => window.addEventListener('keydown', onKeydown));
+onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
 
-const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform)
+const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
 const swatchCorners = computed(
-  () => [rgbToHex(corners.value.tl), rgbToHex(corners.value.tr), rgbToHex(corners.value.bl), rgbToHex(corners.value.br)] as const,
-)
+  () =>
+    [
+      rgbToHex(corners.value.tl),
+      rgbToHex(corners.value.tr),
+      rgbToHex(corners.value.bl),
+      rgbToHex(corners.value.br),
+    ] as const,
+);
 </script>
 
 <template>
@@ -206,7 +241,8 @@ const swatchCorners = computed(
             href="https://github.com/joshwritescode/materia-vui"
             target="_blank"
             rel="noreferrer"
-          >GitHub</a>
+            >GitHub</a
+          >
         </div>
       </Window>
 
@@ -298,7 +334,13 @@ const swatchCorners = computed(
       <DialogContent style="width: min(480px, 92vw)">
         <DialogTitle>Search Documentation</DialogTitle>
         <DialogDescription class="mako-muted">Type to filter, then pick a component.</DialogDescription>
-        <Input v-model="searchQuery" autofocus placeholder="Component name..." aria-label="Search components" @keydown.enter.prevent="onSearchEnter" />
+        <Input
+          v-model="searchQuery"
+          autofocus
+          placeholder="Component name..."
+          aria-label="Search components"
+          @keydown.enter.prevent="onSearchEnter"
+        />
         <div class="docs-search-results">
           <Command
             v-if="searchResults.length"

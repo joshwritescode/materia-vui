@@ -1,29 +1,29 @@
-import { defineAsyncComponent, type Component } from 'vue'
+import { defineAsyncComponent, type Component } from 'vue';
 
 export interface DocEntry {
-  id: string
-  name: string
-  description: string
+  id: string;
+  name: string;
+  description: string;
   /** Minimal usage snippet shown on the Getting Started tab. */
-  gettingStarted: string
+  gettingStarted: string;
   /** The live demo shown on the Preview tab. */
-  Preview: Component
+  Preview: Component;
   /** File name of the demo component, e.g. 'SliderDemo.vue'. */
-  file: string
+  file: string;
   /** Loads the demo's .vue source, shown on the Code tab. */
-  loadSource: () => Promise<string>
+  loadSource: () => Promise<string>;
 }
 
 // Each demo (and its source text) is its own chunk, loaded when first needed.
-const demos = import.meta.glob<{ default: Component }>('./demos/*Demo.vue')
-const sources = import.meta.glob<string>('./demos/*Demo.vue', { query: '?raw', import: 'default' })
+const demos = import.meta.glob<{ default: Component }>('./demos/*Demo.vue');
+const sources = import.meta.glob<string>('./demos/*Demo.vue', { query: '?raw', import: 'default' });
 const demo = (name: string) => {
-  const path = `./demos/${name}.vue`
-  if (!demos[path] || !sources[path]) throw new Error(`Missing demo: ${path}`)
-  return { Preview: defineAsyncComponent(demos[path]), file: `${name}.vue`, loadSource: sources[path] }
-}
+  const path = `./demos/${name}.vue`;
+  if (!demos[path] || !sources[path]) throw new Error(`Missing demo: ${path}`);
+  return { Preview: defineAsyncComponent(demos[path]), file: `${name}.vue`, loadSource: sources[path] };
+};
 
-const PKG = '@joshbrowndev/materia-vui'
+const PKG = '@joshbrowndev/materia-vui';
 const sfc = (imports: string, template: string, script = '') =>
   `<script setup lang="ts">
 import { ${imports} } from '${PKG}'${script ? `\n${script}` : ''}
@@ -35,7 +35,7 @@ ${template
   .split('\n')
   .map((l) => `  ${l}`)
   .join('\n')}
-</template>`
+</template>`;
 
 const ENTRIES: DocEntry[] = [
   {
@@ -133,7 +133,8 @@ const ENTRIES: DocEntry[] = [
   {
     id: 'button',
     name: 'Button',
-    description: 'Framed bevel button and ghost command action with the pixel-extracted FF7 gloved cursor on hover and focus.',
+    description:
+      'Framed bevel button and ghost command action with the pixel-extracted FF7 gloved cursor on hover and focus.',
     ...demo('ButtonDemo'),
     gettingStarted: sfc(
       'Button',
@@ -160,9 +161,14 @@ const ENTRIES: DocEntry[] = [
   {
     id: 'calendar',
     name: 'Calendar',
-    description: 'FF7 month grid calendar with pixel-crisp month navigation, Silkscreen weekday headers, cyan today underline, and SFX.',
+    description:
+      'FF7 month grid calendar with pixel-crisp month navigation, Silkscreen weekday headers, cyan today underline, and SFX.',
     ...demo('CalendarDemo'),
-    gettingStarted: sfc('Calendar', `<Calendar v-model="date" />`, `import { ref } from 'vue'\n\nconst date = ref<Date | null>(new Date())`),
+    gettingStarted: sfc(
+      'Calendar',
+      `<Calendar v-model="date" />`,
+      `import { ref } from 'vue'\n\nconst date = ref<Date | null>(new Date())`,
+    ),
   },
   {
     id: 'card',
@@ -184,7 +190,8 @@ const ENTRIES: DocEntry[] = [
   {
     id: 'chart',
     name: 'Chart',
-    description: 'Vertical bar chart reusing FF7 metallic-bevel gauges (HP, MP, EXP, pulsing Limit, ATB) with tabular value readouts.',
+    description:
+      'Vertical bar chart reusing FF7 metallic-bevel gauges (HP, MP, EXP, pulsing Limit, ATB) with tabular value readouts.',
     ...demo('ChartDemo'),
     gettingStarted: sfc(
       'Chart',
@@ -201,9 +208,14 @@ const ENTRIES: DocEntry[] = [
   {
     id: 'checkbox',
     name: 'Checkbox',
-    description: 'Accessible checkbox rendered as a pixel-extracted empty Materia socket that slots in a glowing orb when checked.',
+    description:
+      'Accessible checkbox rendered as a pixel-extracted empty Materia socket that slots in a glowing orb when checked.',
     ...demo('CheckboxDemo'),
-    gettingStarted: sfc('Checkbox', `<Checkbox v-model="linked">Link All Materia</Checkbox>`, `import { ref } from 'vue'\n\nconst linked = ref(true)`),
+    gettingStarted: sfc(
+      'Checkbox',
+      `<Checkbox v-model="linked">Link All Materia</Checkbox>`,
+      `import { ref } from 'vue'\n\nconst linked = ref(true)`,
+    ),
   },
   {
     id: 'collapsible',
@@ -241,7 +253,8 @@ const ENTRIES: DocEntry[] = [
   {
     id: 'command',
     name: 'Command',
-    description: 'Keyboard-first command menu with overlapping gloved hand cursor, looping arrow keys, and grid layouts.',
+    description:
+      'Keyboard-first command menu with overlapping gloved hand cursor, looping arrow keys, and grid layouts.',
     ...demo('CommandDemo'),
     gettingStarted: sfc(
       'Window, Command, CommandItem',
@@ -299,7 +312,11 @@ const ENTRIES: DocEntry[] = [
     name: 'Date Picker',
     description: 'Popover date picker pairing an FF7 trigger button with the Calendar grid and sound effects.',
     ...demo('DatePickerDemo'),
-    gettingStarted: sfc('DatePicker', `<DatePicker v-model="date" />`, `import { ref } from 'vue'\n\nconst date = ref<Date | null>(null)`),
+    gettingStarted: sfc(
+      'DatePicker',
+      `<DatePicker v-model="date" />`,
+      `import { ref } from 'vue'\n\nconst date = ref<Date | null>(null)`,
+    ),
   },
   {
     id: 'dialog',
@@ -351,7 +368,8 @@ const ENTRIES: DocEntry[] = [
   {
     id: 'field',
     name: 'Field',
-    description: 'Accessible form field wrapper combining FieldLabel, control, FieldDescription, and FF7 red FieldError alerts.',
+    description:
+      'Accessible form field wrapper combining FieldLabel, control, FieldDescription, and FF7 red FieldError alerts.',
     ...demo('FieldDemo'),
     gettingStarted: sfc(
       'Field, FieldLabel, FieldDescription, FieldError, Input',
@@ -380,7 +398,8 @@ const ENTRIES: DocEntry[] = [
   {
     id: 'input',
     name: 'Input',
-    description: 'Mirrors FF7 Name Entry: transparent field directly on the window gradient with segmented periwinkle underline dashes.',
+    description:
+      'Mirrors FF7 Name Entry: transparent field directly on the window gradient with segmented periwinkle underline dashes.',
     ...demo('InputDemo'),
     gettingStarted: sfc(
       'Input, Label',
@@ -447,7 +466,8 @@ const ENTRIES: DocEntry[] = [
   {
     id: 'navigation-menu',
     name: 'Navigation Menu',
-    description: 'Top FF7 command navigation bar with rich dropdown panels, straddling pixel hand cursors, and Escape dismiss.',
+    description:
+      'Top FF7 command navigation bar with rich dropdown panels, straddling pixel hand cursors, and Escape dismiss.',
     ...demo('NavigationMenuDemo'),
     gettingStarted: sfc(
       'NavigationMenu, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink',
@@ -466,7 +486,11 @@ const ENTRIES: DocEntry[] = [
     name: 'Pagination',
     description: 'Page navigator with pixel-crisp Prev/Next arrows, ellipsis collapsing, and active cyan highlight.',
     ...demo('PaginationDemo'),
-    gettingStarted: sfc('Pagination', `<Pagination v-model:page="page" :page-count="10" />`, `import { ref } from 'vue'\n\nconst page = ref(1)`),
+    gettingStarted: sfc(
+      'Pagination',
+      `<Pagination v-model:page="page" :page-count="10" />`,
+      `import { ref } from 'vue'\n\nconst page = ref(1)`,
+    ),
   },
   {
     id: 'popover',
@@ -514,7 +538,8 @@ const ENTRIES: DocEntry[] = [
   {
     id: 'resizable',
     name: 'Resizable',
-    description: 'Flush two-pane FF7 window layout with a draggable 10px double-ridge metallic seam and keyboard arrow resizing.',
+    description:
+      'Flush two-pane FF7 window layout with a draggable 10px double-ridge metallic seam and keyboard arrow resizing.',
     ...demo('ResizableDemo'),
     gettingStarted: sfc(
       'ResizablePanelGroup',
@@ -553,7 +578,8 @@ const ENTRIES: DocEntry[] = [
   {
     id: 'skeleton',
     name: 'Skeleton',
-    description: 'Recessed blue-trough loading placeholder with subtle Mako shimmer for pending portraits, stats, and list rows.',
+    description:
+      'Recessed blue-trough loading placeholder with subtle Mako shimmer for pending portraits, stats, and list rows.',
     ...demo('SkeletonDemo'),
     gettingStarted: sfc(
       'Skeleton, Window',
@@ -582,7 +608,8 @@ const ENTRIES: DocEntry[] = [
   {
     id: 'spinner',
     name: 'Spinner',
-    description: 'Stepped 3-orb Materia loading indicator with accessible status role for pending actions and save operations.',
+    description:
+      'Stepped 3-orb Materia loading indicator with accessible status role for pending actions and save operations.',
     ...demo('SpinnerDemo'),
     gettingStarted: sfc('Spinner', `<Spinner label="Loading save data" />`),
   },
@@ -694,6 +721,6 @@ const ENTRIES: DocEntry[] = [
 </Tooltip>`,
     ),
   },
-]
+];
 
-export const DOCS: DocEntry[] = [...ENTRIES].sort((a, b) => a.name.localeCompare(b.name))
+export const DOCS: DocEntry[] = [...ENTRIES].sort((a, b) => a.name.localeCompare(b.name));

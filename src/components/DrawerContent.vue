@@ -1,18 +1,18 @@
 <script setup lang="ts">
-import { DialogContent, DialogOverlay, DialogPortal, injectDialogRootContext } from 'reka-ui'
-import { MakoTransition } from '../composables/presence'
-import { cx } from '../composables/utils'
-import { injectDrawerSide } from './drawer-context'
+import { DialogContent, DialogOverlay, DialogPortal, injectDialogRootContext } from 'reka-ui';
+import { MakoTransition } from '../composables/presence';
+import { cx } from '../composables/utils';
+import { injectDrawerSide } from './drawer-context';
 
 export interface DrawerContentProps {
   /** Drop the window chrome (useful for stacking your own Windows inside). */
-  frameless?: boolean
+  frameless?: boolean;
 }
 
-defineOptions({ inheritAttrs: false })
-withDefaults(defineProps<DrawerContentProps>(), { frameless: false })
-const ctx = injectDialogRootContext()
-const side = injectDrawerSide()
+defineOptions({ inheritAttrs: false });
+withDefaults(defineProps<DrawerContentProps>(), { frameless: false });
+const ctx = injectDialogRootContext();
+const side = injectDrawerSide();
 </script>
 
 <template>

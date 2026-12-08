@@ -1,15 +1,15 @@
 <script setup lang="ts">
-import { HoverCardContent, HoverCardPortal, injectHoverCardRootContext } from 'reka-ui'
-import { MakoTransition } from '../composables/presence'
+import { HoverCardContent, HoverCardPortal, injectHoverCardRootContext } from 'reka-ui';
+import { MakoTransition } from '../composables/presence';
 
 export interface HoverCardContentProps {
-  side?: 'top' | 'right' | 'bottom' | 'left'
-  sideOffset?: number
+  side?: 'top' | 'right' | 'bottom' | 'left';
+  sideOffset?: number;
 }
 
-defineOptions({ inheritAttrs: false })
-withDefaults(defineProps<HoverCardContentProps>(), { side: 'bottom', sideOffset: 8 })
-const ctx = injectHoverCardRootContext()
+defineOptions({ inheritAttrs: false });
+withDefaults(defineProps<HoverCardContentProps>(), { side: 'bottom', sideOffset: 8 });
+const ctx = injectHoverCardRootContext();
 </script>
 
 <template>

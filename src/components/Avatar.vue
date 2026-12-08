@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { AvatarRoot } from 'reka-ui'
-import { cx } from '../composables/utils'
+import { AvatarRoot } from 'reka-ui';
+import { cx } from '../composables/utils';
 
-export type AvatarSize = 'sm' | 'md' | 'lg'
+export type AvatarSize = 'sm' | 'md' | 'lg';
 export interface AvatarProps {
-  size?: AvatarSize
+  size?: AvatarSize;
 }
 
-withDefaults(defineProps<AvatarProps>(), { size: 'md' })
+withDefaults(defineProps<AvatarProps>(), { size: 'md' });
 </script>
 
 <template>

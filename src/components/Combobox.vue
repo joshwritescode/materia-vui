@@ -1,25 +1,25 @@
 <script setup lang="ts">
-import { ComboboxRoot } from 'reka-ui'
-import { useId } from 'vue'
-import { playSound } from '../composables/sound'
-import { provideComboboxInputId } from './combobox-context'
+import { ComboboxRoot } from 'reka-ui';
+import { useId } from 'vue';
+import { playSound } from '../composables/sound';
+import { provideComboboxInputId } from './combobox-context';
 
 export interface ComboboxProps {
   /** Controlled value (use with `v-model`). */
-  modelValue?: string
+  modelValue?: string;
   /** Uncontrolled initial value. */
-  defaultValue?: string
-  disabled?: boolean
+  defaultValue?: string;
+  disabled?: boolean;
 }
 
-const props = defineProps<ComboboxProps>()
-const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
-provideComboboxInputId(`mako-combobox-${useId()}`)
+const props = defineProps<ComboboxProps>();
+const emit = defineEmits<{ 'update:modelValue': [value: string] }>();
+provideComboboxInputId(`mako-combobox-${useId()}`);
 
 function onChange(next: unknown) {
   if (next != null && !Array.isArray(next)) {
-    playSound('confirm')
-    emit('update:modelValue', String(next))
+    playSound('confirm');
+    emit('update:modelValue', String(next));
   }
 }
 </script>

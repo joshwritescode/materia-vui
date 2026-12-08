@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { CollapsibleTrigger, injectCollapsibleRootContext } from 'reka-ui'
-import { dataAttr } from '../composables/utils'
-import { DisclosureCaret } from './icons'
+import { CollapsibleTrigger, injectCollapsibleRootContext } from 'reka-ui';
+import { dataAttr } from '../composables/utils';
+import { DisclosureCaret } from './icons';
 
-const ctx = injectCollapsibleRootContext()
+const ctx = injectCollapsibleRootContext();
 </script>
 
 <template>

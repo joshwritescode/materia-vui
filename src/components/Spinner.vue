@@ -1,9 +1,9 @@
 <script setup lang="ts">
 export interface SpinnerProps {
-  label?: string
+  label?: string;
 }
 
-withDefaults(defineProps<SpinnerProps>(), { label: 'Loading' })
+withDefaults(defineProps<SpinnerProps>(), { label: 'Loading' });
 </script>
 
 <template>

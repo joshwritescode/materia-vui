@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AlertDialogDescription } from 'reka-ui'
+import { AlertDialogDescription } from 'reka-ui';
 </script>
 
 <template>

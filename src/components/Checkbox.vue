@@ -1,30 +1,30 @@
 <script setup lang="ts">
-import { CheckboxIndicator, CheckboxRoot } from 'reka-ui'
-import { playSound } from '../composables/sound'
+import { CheckboxIndicator, CheckboxRoot } from 'reka-ui';
+import { playSound } from '../composables/sound';
 
 export interface CheckboxProps {
   /** Controlled checked state (use with `v-model`). */
-  modelValue?: boolean
+  modelValue?: boolean;
   /** Uncontrolled initial checked state. */
-  defaultValue?: boolean
-  disabled?: boolean
+  defaultValue?: boolean;
+  disabled?: boolean;
   /** Accessible name when no label slot is given. */
-  ariaLabel?: string
-  name?: string
-  value?: string
+  ariaLabel?: string;
+  name?: string;
+  value?: string;
 }
 
-defineOptions({ inheritAttrs: false })
+defineOptions({ inheritAttrs: false });
 const props = withDefaults(defineProps<CheckboxProps>(), {
   modelValue: undefined,
   defaultValue: undefined,
-})
-const emit = defineEmits<{ 'update:modelValue': [checked: boolean] }>()
+});
+const emit = defineEmits<{ 'update:modelValue': [checked: boolean] }>();
 
 function onChange(next: boolean | 'indeterminate') {
-  const checked = next === true
-  playSound(checked ? 'confirm' : 'cancel')
-  emit('update:modelValue', checked)
+  const checked = next === true;
+  playSound(checked ? 'confirm' : 'cancel');
+  emit('update:modelValue', checked);
 }
 </script>
 

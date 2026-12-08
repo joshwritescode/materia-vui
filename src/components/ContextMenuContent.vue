@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { ContextMenuContent, ContextMenuPortal } from 'reka-ui'
+import { ContextMenuContent, ContextMenuPortal } from 'reka-ui';
 
-defineOptions({ inheritAttrs: false })
+defineOptions({ inheritAttrs: false });
 </script>
 
 <template>

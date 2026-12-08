@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import { injectTabsRootContext, TabsTrigger } from 'reka-ui'
-import { computed } from 'vue'
-import { dataAttr } from '../composables/utils'
+import { injectTabsRootContext, TabsTrigger } from 'reka-ui';
+import { computed } from 'vue';
+import { dataAttr } from '../composables/utils';
 
 export interface TabProps {
-  value: string
-  disabled?: boolean
+  value: string;
+  disabled?: boolean;
 }
 
-const props = defineProps<TabProps>()
-const ctx = injectTabsRootContext()
-const selected = computed(() => ctx.modelValue.value === props.value)
+const props = defineProps<TabProps>();
+const ctx = injectTabsRootContext();
+const selected = computed(() => ctx.modelValue.value === props.value);
 </script>
 
 <template>
