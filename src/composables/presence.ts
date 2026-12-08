@@ -55,27 +55,39 @@ const nextFrame = (cb: () => void) => {
   else requestAnimationFrame(() => requestAnimationFrame(cb));
 };
 
+/**
+ * The element the CSS animates. Reka renders popper content (popovers, tooltips, hover
+ * cards) inside an unstyled positioning wrapper, which is what <Transition> sees as the
+ * root; the styled popup is its first child.
+ */
+function styled(el: Element): Element {
+  return el.hasAttribute('data-reka-popper-content-wrapper') ? (el.firstElementChild ?? el) : el;
+}
+
 export const presenceHooks = {
   css: false,
+  // Reka mounts portal content together with the portal, which Vue counts as a first
+  // render; without `appear` the enter animation would be skipped.
+  appear: true,
   onBeforeEnter(el: Element) {
-    el.setAttribute('data-starting-style', '');
+    styled(el).setAttribute('data-starting-style', '');
   },
   onEnter(el: Element, done: () => void) {
     nextFrame(() => {
-      el.removeAttribute('data-starting-style');
-      whenTransitionEnds(el, done);
+      styled(el).removeAttribute('data-starting-style');
+      whenTransitionEnds(styled(el), done);
     });
   },
   onEnterCancelled(el: Element) {
-    el.removeAttribute('data-starting-style');
+    styled(el).removeAttribute('data-starting-style');
   },
   onLeave(el: Element, done: () => void) {
-    el.removeAttribute('data-starting-style');
-    el.setAttribute('data-ending-style', '');
-    whenTransitionEnds(el, done);
+    styled(el).removeAttribute('data-starting-style');
+    styled(el).setAttribute('data-ending-style', '');
+    whenTransitionEnds(styled(el), done);
   },
   onAfterLeave(el: Element) {
-    el.removeAttribute('data-ending-style');
+    styled(el).removeAttribute('data-ending-style');
   },
 };
 

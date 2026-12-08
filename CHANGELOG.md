@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `Dialog`, `AlertDialog` and `Drawer` now animate in when opened. Previously only
+  their close animation ran.
+- `Popover`, `Tooltip`, `HoverCard` and `DatePicker` now animate in and out.
+  Previously they appeared and disappeared instantly.
+
 ## [0.1.0] - 2026-12-07
 
 ### Added
