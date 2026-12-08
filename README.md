@@ -78,7 +78,7 @@ npm run typecheck  # vue-tsc
 npm run build      # dist/index.js, .d.ts files, dist/styles.css + fonts
 ```
 
-Requires Node 20.17+.
+Requires Node 26 (see `.nvmrc`).
 
 ## Disclaimer
 

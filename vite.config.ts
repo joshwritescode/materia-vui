@@ -32,6 +32,9 @@ export default defineConfig({
     globals: true,
     setupFiles: ['./tests/setup.ts'],
     include: ['tests/**/*.test.ts'],
+    // Node 25+ ships its own localStorage global (undefined without --localstorage-file),
+    // which shadows jsdom's. Turn it off so tests get jsdom's storage.
+    execArgv: ['--no-experimental-webstorage'],
     // Tests use inline templates, which need Vue's runtime compiler build.
     alias: {
       vue: 'vue/dist/vue.esm-bundler.js',
