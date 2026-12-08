@@ -2,21 +2,35 @@
   "name": "@joshbrowndev/materia-vui",
   "version": "0.1.0",
   "description": "Fan-made Vue 3 component library recreating 1997 PlayStation Final Fantasy VII menus with accessible keyboard behavior and bundled SFX. A Vue port of @bruceblay/materia-ui.",
+  "keywords": [
+    "components",
+    "ff7",
+    "final-fantasy-vii",
+    "game-ui",
+    "jrpg",
+    "retro",
+    "ui",
+    "vue",
+    "vue3"
+  ],
+  "homepage": "https://github.com/joshwritescode/materia-vui#readme",
+  "bugs": {
+    "url": "https://github.com/joshwritescode/materia-vui/issues"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/joshwritescode/materia-vui.git"
   },
-  "homepage": "https://github.com/joshwritescode/materia-vui#readme",
-  "bugs": {
-    "url": "https://github.com/joshwritescode/materia-vui/issues"
-  },
-  "type": "module",
   "files": [
     "dist",
     "README.md",
     "LICENSE",
     "CHANGELOG.md"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "*.css"
   ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -29,30 +43,20 @@
     "./styles.css": "./dist/styles.css",
     "./package.json": "./package.json"
   },
-  "sideEffects": [
-    "*.css"
-  ],
-  "keywords": [
-    "vue",
-    "vue3",
-    "ui",
-    "retro",
-    "jrpg",
-    "final-fantasy-vii",
-    "ff7",
-    "game-ui",
-    "components"
-  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "dev": "vite --config playground/vite.config.ts",
     "build": "vite build && node scripts/build-css.mjs",
     "build:playground": "vite build --config playground/vite.config.ts",
     "test": "vitest run",
     "typecheck": "vue-tsc --noEmit -p tsconfig.json",
-    "prepublishOnly": "npm run typecheck && npm test && npm run build"
-  },
-  "peerDependencies": {
-    "vue": "^3.5.0"
+    "prepublishOnly": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
   },
   "dependencies": {
     "reka-ui": "^2.12.0"
@@ -65,6 +69,8 @@
     "@vitejs/plugin-vue": "^5.2.4",
     "@vue/test-utils": "^2.6.0",
     "jsdom": "^25.0.1",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
     "typescript": "^6.0.3",
     "vite": "^6.4.6",
     "vite-plugin-dts": "^5.1.2",
@@ -72,7 +78,7 @@
     "vue": "^3.5.47",
     "vue-tsc": "^3.4.1"
   },
-  "publishConfig": {
-    "access": "public"
+  "peerDependencies": {
+    "vue": "^3.5.0"
   }
 }

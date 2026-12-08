@@ -1,0 +1,21 @@
+{
+  // Format with oxfmt and apply oxlint fixes on save, using the project's .oxfmtrc.json and .oxlintrc.json.
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.oxc": "explicit"
+  },
+  // Language-specific settings always win over general ones, even from user settings,
+  // so each language used here is set explicitly.
+  "[javascript]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+  "[typescript]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+  "[vue]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+  "[json]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+  "[jsonc]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+  "[html]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+  "[css]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+  "[markdown]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+  // This project doesn't use Tailwind; plain CSS lets oxfmt format these files.
+  "files.associations": {
+    "*.css": "css"
+  }
+}
