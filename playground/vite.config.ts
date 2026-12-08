@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 
 export default defineConfig({
   root: fileURLToPath(new URL('.', import.meta.url)),
+  // Served from a subpath on GitHub Pages (/materia-vui/); the deploy workflow sets this.
+  base: process.env.PLAYGROUND_BASE ?? '/',
   plugins: [vue()],
   resolve: {
     alias: {

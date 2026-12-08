@@ -2,6 +2,8 @@
 
 A Vue 3 port of [materia-ui](https://github.com/bruceblay/materia-ui): a component library that recreates the 1997 PlayStation _Final Fantasy VII_ menu system, rebuilt with Vue 3, the Composition API (`<script setup>`), TypeScript and Vite.
 
+**[Try the playground](https://joshwritescode.github.io/materia-vui/)**: every component, live, with code samples.
+
 ## Install
 
 ```bash

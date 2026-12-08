@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { Input, Label, Window } from '@joshbrowndev/materia-vui';
+import { portrait } from '../portrait';
 
 const name = ref('Cloud');
 </script>
@@ -12,7 +13,7 @@ const name = ref('Cloud');
     </Window>
     <Window style="display: flex; align-items: center; gap: 22px; padding: 14px 20px">
       <div class="mako-portrait" style="width: 74px; height: 82px; flex-shrink: 0">
-        <img src="/portraits/cloud.png" alt="Cloud" />
+        <img :src="portrait('cloud')" alt="Cloud" />
       </div>
       <div style="flex: 1">
         <Input id="hero-name" v-model="name" placeholder="Enter name" />

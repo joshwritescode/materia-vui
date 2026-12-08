@@ -15,12 +15,13 @@ import {
   Gauge,
   Window,
 } from '@joshbrowndev/materia-vui';
+import { portrait } from '../portrait';
 
 const DRAWER_PARTY = [
   {
     name: 'Cloud',
     fallback: 'CL',
-    avatar: '/portraits/cloud.png',
+    avatar: portrait('cloud'),
     lv: 36,
     hp: 1756,
     maxHp: 1756,
@@ -31,7 +32,7 @@ const DRAWER_PARTY = [
   {
     name: 'Barret',
     fallback: 'BR',
-    avatar: '/portraits/barret.png',
+    avatar: portrait('barret'),
     lv: 34,
     hp: 1840,
     maxHp: 1960,
@@ -42,7 +43,7 @@ const DRAWER_PARTY = [
   {
     name: 'Cait Sith',
     fallback: 'CS',
-    avatar: '/portraits/cait-sith.png',
+    avatar: portrait('cait-sith'),
     lv: 31,
     hp: 1210,
     maxHp: 1620,
