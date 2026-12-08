@@ -87,3 +87,40 @@
   mask-image: linear-gradient(to bottom, #000, transparent);
   pointer-events: none;
 }
+
+/*
+ * Reka's Combobox/Select viewports set an inline overflow (for scrolling long
+ * lists), which clips the hand cursor that straddles the popup's left edge.
+ * The popup windows themselves are overflow: visible in mako.css, so match it.
+ */
+.mako-combobox-list[data-reka-combobox-viewport],
+.mako-select-content [data-reka-select-viewport] {
+  overflow: visible !important;
+}
+
+/*
+ * Windows are stacking contexts (isolation, above), so a raised z-index inside one
+ * only counts within it. The NavigationMenu panel is the one popup rendered in place
+ * rather than in a portal; while it's open, lift every window that contains it so the
+ * panel isn't painted over by windows that come later in the page.
+ */
+.mako-window:has(.mako-navmenu-panel) {
+  z-index: 60;
+}
+
+/*
+ * Textarea ruled lines (a repeating 36px background in mako.css):
+ * - shift them by the scroll offset the Textarea component exposes, so they move with
+ *   the text (a background otherwise stays put while a textarea scrolls, and Chrome
+ *   ignores background-attachment: local on textareas);
+ * - size the background to one 36px line, so it repeats seamlessly. Otherwise the
+ *   gradient image is as tall as the box (not a multiple of 36px) and its repeats,
+ *   which come into view once the lines are shifted, land between lines;
+ * - match line-height to the 36px rule spacing (mako.css uses 1.15 x 32px = 36.8px,
+ *   which drifts 0.8px further from its rule on every line).
+ */
+.mako-textarea {
+  background-position: 0 calc(-1 * var(--mako-textarea-scroll, 0px));
+  background-size: 100% 36px;
+  line-height: 36px;
+}
