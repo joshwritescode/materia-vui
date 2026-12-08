@@ -47,7 +47,8 @@
     "build": "vite build && node scripts/build-css.mjs",
     "build:playground": "vite build --config playground/vite.config.ts",
     "test": "vitest run",
-    "typecheck": "vue-tsc --noEmit -p tsconfig.json"
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
   "peerDependencies": {
     "vue": "^3.5.0"
