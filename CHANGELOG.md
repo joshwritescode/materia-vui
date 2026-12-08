@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   their close animation ran.
 - `Popover`, `Tooltip`, `HoverCard` and `DatePicker` now animate in and out.
   Previously they appeared and disappeared instantly.
+- `SelectValue` now renders its default slot, so custom content for the selected
+  value is no longer ignored.
 
 ## [0.1.0] - 2026-12-07
 
