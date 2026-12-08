@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, Gauge, Progress, Window } from 'materia-vui'
+import { Button, Gauge, Progress, Window } from '@joshbrowndev/materia-vui'
 
 const val = ref(68)
 </script>

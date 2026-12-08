@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Badge, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Separator } from 'materia-vui'
+import { Badge, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Separator } from '@joshbrowndev/materia-vui'
 
 const stock = [
   ['Potion', 50],

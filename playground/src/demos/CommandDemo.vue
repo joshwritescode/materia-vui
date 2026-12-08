@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Command, CommandItem, Window } from 'materia-vui'
+import { Command, CommandItem, Window } from '@joshbrowndev/materia-vui'
 
 const picked = ref<string | null>('item')
 </script>

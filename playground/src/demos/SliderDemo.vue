@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Slider, Window } from 'materia-vui'
+import { Slider, Window } from '@joshbrowndev/materia-vui'
 
 const battleSpeed = ref(52)
 const msgSpeed = ref(70)

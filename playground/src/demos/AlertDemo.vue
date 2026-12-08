@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Alert, AlertDescription, AlertTitle } from 'materia-vui'
+import { Alert, AlertDescription, AlertTitle } from '@joshbrowndev/materia-vui'
 </script>
 
 <template>

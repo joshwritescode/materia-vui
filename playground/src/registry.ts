@@ -13,7 +13,7 @@ export interface DocEntry {
 const demos = import.meta.glob<{ default: Component }>('./demos/*Demo.vue')
 const demo = (file: string) => defineAsyncComponent(demos[`./demos/${file}.vue`])
 
-const PKG = 'materia-vui'
+const PKG = '@joshbrowndev/materia-vui'
 const sfc = (imports: string, template: string, script = '') =>
   `<script setup lang="ts">
 import { ${imports} } from '${PKG}'${script ? `\n${script}` : ''}

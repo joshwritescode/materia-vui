@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, Window } from 'materia-vui'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, Window } from '@joshbrowndev/materia-vui'
 
 const rows = [
   ['Hi-Potion', 'Restores 500 HP', 52],

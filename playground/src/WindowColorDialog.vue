@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { Button, Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, Slider, Window, useSound } from 'materia-vui'
+import { Button, Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, Slider, Window, useSound } from '@joshbrowndev/materia-vui'
 import { cornersToCss, rgbToHex, type CornerColors, type CornerKey, type RgbColor } from './theme'
 
 const props = defineProps<{ open: boolean; corners: CornerColors }>()

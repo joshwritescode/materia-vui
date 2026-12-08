@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Input, Label, Window } from 'materia-vui'
+import { Input, Label, Window } from '@joshbrowndev/materia-vui'
 
 const name = ref('Cloud')
 </script>

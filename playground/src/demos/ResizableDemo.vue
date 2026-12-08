@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Command, CommandItem, ResizablePanelGroup } from 'materia-vui'
+import { Command, CommandItem, ResizablePanelGroup } from '@joshbrowndev/materia-vui'
 
 const details: Record<string, { stats: string; notes: string }> = {
   'Buster Sword': {

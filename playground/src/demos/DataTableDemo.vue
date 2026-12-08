@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { DataTable, type DataTableColumn } from 'materia-vui'
+import { DataTable, type DataTableColumn } from '@joshbrowndev/materia-vui'
 
 interface InventoryItem extends Record<string, unknown> {
   name: string

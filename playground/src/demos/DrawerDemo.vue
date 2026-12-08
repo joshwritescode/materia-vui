@@ -3,7 +3,7 @@ import { ref, type CSSProperties } from 'vue'
 import {
   Avatar, AvatarFallback, AvatarImage, Command, CommandItem, Drawer, DrawerClose, DrawerContent,
   DrawerDescription, DrawerTitle, DrawerTrigger, Gauge, Window,
-} from 'materia-vui'
+} from '@joshbrowndev/materia-vui'
 
 const DRAWER_PARTY = [
   { name: 'Cloud', fallback: 'CL', avatar: '/portraits/cloud.png', lv: 36, hp: 1756, maxHp: 1756, mp: 263, maxMp: 263, limit: 100 },

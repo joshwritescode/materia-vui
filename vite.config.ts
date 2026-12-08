@@ -35,7 +35,7 @@ export default defineConfig({
     // Tests use inline templates, which need Vue's runtime compiler build.
     alias: {
       vue: 'vue/dist/vue.esm-bundler.js',
-      'materia-vui': fileURLToPath(new URL('./src/index.ts', import.meta.url)),
+      '@joshbrowndev/materia-vui': fileURLToPath(new URL('./src/index.ts', import.meta.url)),
     },
   },
 })

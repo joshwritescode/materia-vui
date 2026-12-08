@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from 'materia-vui'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@joshbrowndev/materia-vui'
 </script>
 
 <template>

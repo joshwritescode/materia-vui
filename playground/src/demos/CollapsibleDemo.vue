@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from 'materia-vui'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@joshbrowndev/materia-vui'
 </script>
 
 <template>

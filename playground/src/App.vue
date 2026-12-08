@@ -5,7 +5,7 @@ import {
   Button, Command, CommandItem, Dialog, DialogContent, DialogDescription, DialogTitle, Input, Select,
   SelectContent, SelectItem, SelectTrigger, SelectValue, SoundProvider, Switch, Tab, Tabs, TabsList,
   TabsPanel, Toaster, Window, createToaster, playSound,
-} from 'materia-vui'
+} from '@joshbrowndev/materia-vui'
 import CodeBlock from './CodeBlock.vue'
 import WindowColorDialog from './WindowColorDialog.vue'
 import { DOCS } from './registry'
@@ -13,7 +13,7 @@ import {
   STORAGE_KEY, THEME_PRESETS, loadSavedCorners, rgbToHex, type CornerColors,
 } from './theme'
 
-const INSTALL_CMD = 'npm install materia-vui'
+const INSTALL_CMD = 'npm install @joshbrowndev/materia-vui'
 
 // ---- Active component (synced with ?c=) ----
 const initialId = (() => {

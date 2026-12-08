@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, FieldLabel, Input, InputGroup, InputGroupAddon, Window } from 'materia-vui'
+import { Button, FieldLabel, Input, InputGroup, InputGroupAddon, Window } from '@joshbrowndev/materia-vui'
 
 const amount = ref('1500')
 </script>

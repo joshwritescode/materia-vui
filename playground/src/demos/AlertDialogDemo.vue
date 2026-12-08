@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogTitle, AlertDialogTrigger,
-} from 'materia-vui'
+} from '@joshbrowndev/materia-vui'
 
 const result = ref('Waiting for action...')
 </script>

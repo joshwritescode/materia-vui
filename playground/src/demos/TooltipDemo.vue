@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Tooltip, TooltipContent, TooltipTrigger } from 'materia-vui'
+import { Button, Tooltip, TooltipContent, TooltipTrigger } from '@joshbrowndev/materia-vui'
 </script>
 
 <template>

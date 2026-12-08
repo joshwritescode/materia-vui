@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount } from 'vue'
-import { Button, Toaster, createToaster } from 'materia-vui'
+import { Button, Toaster, createToaster } from '@joshbrowndev/materia-vui'
 
 const toaster = createToaster()
 onBeforeUnmount(() => toaster.dismiss())

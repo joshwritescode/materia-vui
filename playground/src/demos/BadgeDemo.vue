@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Badge } from 'materia-vui'
+import { Badge } from '@joshbrowndev/materia-vui'
 </script>
 
 <template>

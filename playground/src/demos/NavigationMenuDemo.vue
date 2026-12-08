@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import {
   NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuTrigger,
-} from 'materia-vui'
+} from '@joshbrowndev/materia-vui'
 
 const dest = ref('Select a destination')
 const MENUS = [

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Calendar } from 'materia-vui'
+import { Calendar } from '@joshbrowndev/materia-vui'
 
 const date = ref<Date | null>(new Date())
 </script>

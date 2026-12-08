@@ -1,14 +1,11 @@
 # materia-vui
 
-A Vue 3 port of [materia-ui](https://github.com/bruceblay/materia-ui): a component library that recreates the 1997 PlayStation *Final Fantasy VII* menu system. It includes the same 45 components, pixel fonts, sprites, 6 window color themes and Web Audio menu sound effects, rebuilt with Vue 3, the Composition API (`<script setup>`), TypeScript and Vite.
-
-- **Styling** comes unchanged from the framework-free [`@bruceblay/materia-ui-css`](https://www.npmjs.com/package/@bruceblay/materia-ui-css) package. A small adapter stylesheet adds the few layout rules that the React version gets from its headless library.
-- **Accessibility primitives** (focus trapping, keyboard navigation, popper positioning) come from [Reka UI](https://reka-ui.com). The React version uses `@ui-sdk/react`, which has no Vue adapter.
+A Vue 3 port of [materia-ui](https://github.com/bruceblay/materia-ui): a component library that recreates the 1997 PlayStation *Final Fantasy VII* menu system, rebuilt with Vue 3, the Composition API (`<script setup>`), TypeScript and Vite.
 
 ## Install
 
 ```bash
-npm install materia-vui
+npm install @joshbrowndev/materia-vui
 ```
 
 `vue` (^3.5) is a peer dependency.
@@ -18,7 +15,7 @@ npm install materia-vui
 ```ts
 // main.ts
 import { createApp } from 'vue'
-import 'materia-vui/styles.css'
+import '@joshbrowndev/materia-vui/styles.css'
 import App from './App.vue'
 
 createApp(App).mount('#app')
@@ -27,7 +24,7 @@ createApp(App).mount('#app')
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
-import { SoundProvider, Window, Button, Command, CommandItem } from 'materia-vui'
+import { SoundProvider, Window, Button, Command, CommandItem } from '@joshbrowndev/materia-vui'
 
 const choice = ref<string | null>('item')
 </script>
@@ -48,33 +45,14 @@ const choice = ref<string | null>('item')
 
 Add `class="mako-root"` to `<body>` (or a wrapper element) to apply the base font and background.
 
-## Differences from the React API
+## Sound
 
-Component and export names match the React package (including the `Command` and `Sheet*` aliases). Props and events follow Vue conventions:
-
-| React | Vue |
-| --- | --- |
-| `value` / `defaultValue` / `onValueChange` | `v-model` (`modelValue`) / `default-value` / `@update:model-value` |
-| `checked` / `defaultChecked` / `onCheckedChange` (Checkbox, Switch) | `v-model` / `default-value` |
-| `pressed` / `defaultPressed` / `onPressedChange` (Toggle) | `v-model` / `default-value` |
-| `open` / `defaultOpen` / `onOpenChange` | `v-model:open` / `default-open` / `@update:open` |
-| `page` / `defaultPage` / `onPageChange` (Pagination) | `v-model:page` / `default-page` |
-| `selected` / `onSelect` (Calendar) | `v-model` / `@select` |
-| `onAction` (DropdownMenu, ContextMenu, MenubarMenu) | `@action` |
-| `onHighlight` (Command) | `@highlight` |
-| `onComplete` (InputOTP) | `@complete` |
-| `className`, `style`, `htmlFor` | `class`, `style`, `for` |
-| `render={<a/>}` on triggers | `as-child` with the element in the default slot |
-| ReactNode props (`label`, `icon`, `quantity`, `portrait`, `offLabel`…) | a string prop **or** a slot of the same name (`#label`, `#icon`, …) |
-| `DataTableColumn.render` | still supported, or use the `#cell-<key>="{ row }"` scoped slot |
-| `ResizablePanelGroup` with two children | two children in the default slot, or the `#first` / `#second` slots |
-
-`useSound()` returns a **reactive** object, so read `sound.enabled` directly instead of destructuring it.
+`<SoundProvider>` enables the menu sound effects for everything inside it. `useSound()` returns a **reactive** object, so read `sound.enabled` directly instead of destructuring it.
 
 ## Toasts
 
 ```ts
-import { createToaster } from 'materia-vui'
+import { createToaster } from '@joshbrowndev/materia-vui'
 
 const toaster = createToaster()
 toaster('Received "Sniper CR" !', { description: 'Added to inventory.' })

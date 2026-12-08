@@ -8,7 +8,7 @@ export default defineConfig({
   resolve: {
     alias: {
       // Develop against the library source, not dist.
-      'materia-vui': fileURLToPath(new URL('../src/index.ts', import.meta.url)),
+      '@joshbrowndev/materia-vui': fileURLToPath(new URL('../src/index.ts', import.meta.url)),
     },
   },
 })

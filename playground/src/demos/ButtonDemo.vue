@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button } from 'materia-vui'
+import { Button } from '@joshbrowndev/materia-vui'
 
 const clicks = ref(0)
 </script>

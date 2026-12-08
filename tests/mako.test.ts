@@ -10,7 +10,7 @@ function mount(template: string, setup: () => Record<string, unknown> = () => ({
   return render(Harness)
 }
 
-describe('materia-vui', () => {
+describe('@joshbrowndev/materia-vui', () => {
   it('renders Window with custom 4-corner gradient CSS variables', () => {
     const { container } = mount(
       `<Window :corners="['#400080', '#200060', '#100040', '#000010']">Custom Corner Window</Window>`,

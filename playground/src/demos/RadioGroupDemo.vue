@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { RadioGroup, RadioGroupItem, Separator, Window } from 'materia-vui'
+import { RadioGroup, RadioGroupItem, Separator, Window } from '@joshbrowndev/materia-vui'
 
 const atb = ref('recommended')
 const slot = ref('slot1')

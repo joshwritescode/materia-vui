@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from 'materia-vui'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@joshbrowndev/materia-vui'
 
 const sort = ref('field')
 const options = [

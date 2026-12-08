@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Avatar, AvatarFallback, AvatarImage } from 'materia-vui'
+import { Avatar, AvatarFallback, AvatarImage } from '@joshbrowndev/materia-vui'
 </script>
 
 <template>

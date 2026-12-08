@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, ButtonGroup, Chart, type ChartDatum } from 'materia-vui'
+import { Button, ButtonGroup, Chart, type ChartDatum } from '@joshbrowndev/materia-vui'
 
 const PARTY_CHART_DATA: ChartDatum[] = [
   { label: 'HP', value: 84, max: 100, variant: 'hp', valueText: '2345' },

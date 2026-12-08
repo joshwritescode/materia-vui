@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
   DropdownMenuSeparator, DropdownMenuTrigger,
-} from 'materia-vui'
+} from '@joshbrowndev/materia-vui'
 
 const last = ref('None')
 </script>

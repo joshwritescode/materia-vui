@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Label, Textarea, Window } from 'materia-vui'
+import { Label, Textarea, Window } from '@joshbrowndev/materia-vui'
 
 const note = ref('Sector 7 slums.\nMeet at Seventh Heaven.')
 </script>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Combobox, ComboboxContent, ComboboxInput, ComboboxItem, ComboboxLabel, Window } from 'materia-vui'
+import { Combobox, ComboboxContent, ComboboxInput, ComboboxItem, ComboboxLabel, Window } from '@joshbrowndev/materia-vui'
 
 const value = ref('Fire')
 const materia = ['Fire', 'Ice', 'Bolt', 'Restore', 'All', 'Enemy Skill', 'Bahamut']

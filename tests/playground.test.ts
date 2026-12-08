@@ -51,7 +51,7 @@ describe('playground component explorer', () => {
     await codeTab.trigger('focus')
     await nextTick()
     const code = wrapper.find('.docs-code-panel .docs-code').text()
-    expect(code).toContain("from 'materia-vui'")
+    expect(code).toContain("from '@joshbrowndev/materia-vui'")
     expect(code).toContain('v-model="speed"')
     wrapper.unmount()
   })

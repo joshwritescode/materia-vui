@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot, Window } from 'materia-vui'
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot, Window } from '@joshbrowndev/materia-vui'
 
 const code = ref('777')
 const status = ref('Enter 6-digit Shinra code')

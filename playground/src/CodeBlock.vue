@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Button } from 'materia-vui'
+import { Button } from '@joshbrowndev/materia-vui'
 
 type TokenKind = 'plain' | 'comment' | 'string' | 'keyword' | 'tag' | 'attr' | 'number' | 'punct'
 interface Token {
