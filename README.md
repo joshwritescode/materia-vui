@@ -72,13 +72,20 @@ Set `data-mako-theme` on `<html>` to `mako`, `crimson`, `amethyst`, `midnight` o
 
 ```bash
 npm install
-npm run dev        # playground at http://localhost:5173 (uses library source)
-npm test           # vitest + @testing-library/vue
-npm run typecheck  # vue-tsc
-npm run build      # dist/index.js, .d.ts files, dist/styles.css + fonts
+npx playwright install chromium  # once, for the browser tests
+npm run dev            # playground at http://localhost:5173 (uses library source)
+npm test               # all tests: jsdom unit tests and real-browser tests
+npm run test:unit      # jsdom only (tests/**, fast)
+npm run test:browser   # headless Chromium only (tests/browser/**)
+npm run test:coverage  # all tests with a coverage report in coverage/
+npm run lint           # oxlint
+npm run format         # oxfmt
+npm run typecheck      # vue-tsc
+npm run build          # dist/index.js, .d.ts files, dist/styles.css + fonts
 ```
 
-Requires Node 26 (see `.nvmrc`).
+Requires Node 26 (see `.nvmrc`). Browser tests cover what jsdom can't: layout, stacking,
+clipping and CSS transitions.
 
 ## Disclaimer
 

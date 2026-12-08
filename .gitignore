@@ -4,3 +4,6 @@ playground/dist
 .DS_Store
 *.log
 *.tsbuildinfo
+coverage
+tests/browser/__screenshots__
+.vitest-attachments
