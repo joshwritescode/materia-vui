@@ -70,6 +70,8 @@ export default defineConfig({
       include: ['src/**/*.{ts,vue}'],
       exclude: ['playground/**', 'tests/**'],
       reporter: ['text-summary', 'html', 'json-summary'],
+      // Just under current coverage, so it can't quietly drop. Raise these as tests are added.
+      thresholds: { statements: 85, branches: 68, functions: 87, lines: 86 },
     },
     // Tests use inline templates, which need Vue's runtime compiler build.
     alias: {
