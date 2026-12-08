@@ -118,9 +118,9 @@ function onThemeChange(id: string) {
   corners.value = preset.corners;
 }
 
-function onCornersChange(next: CornerColors) {
+function onCornersChange(value: CornerColors) {
   themeId.value = 'custom';
-  corners.value = next;
+  corners.value = value;
 }
 
 function resetCorners() {

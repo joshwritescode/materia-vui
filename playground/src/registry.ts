@@ -24,9 +24,18 @@ const demo = (name: string) => {
 };
 
 const PKG = '@joshbrowndev/materia-vui';
+// Long import lists are written one group per line and printed as a multi-line import.
+const importList = (imports: string) =>
+  imports.includes('\n')
+    ? `{\n${imports
+        .trim()
+        .split('\n')
+        .map((l) => `  ${l.trim()}`)
+        .join('\n')}\n}`
+    : `{ ${imports} }`;
 const sfc = (imports: string, template: string, script = '') =>
   `<script setup lang="ts">
-import { ${imports} } from '${PKG}'${script ? `\n${script}` : ''}
+import ${importList(imports)} from '${PKG}';${script ? `\n${script}` : ''}
 </script>
 
 <template>
@@ -167,7 +176,7 @@ const ENTRIES: DocEntry[] = [
     gettingStarted: sfc(
       'Calendar',
       `<Calendar v-model="date" />`,
-      `import { ref } from 'vue'\n\nconst date = ref<Date | null>(new Date())`,
+      `import { ref } from 'vue';\n\nconst date = ref<Date | null>(new Date());`,
     ),
   },
   {
@@ -214,7 +223,7 @@ const ENTRIES: DocEntry[] = [
     gettingStarted: sfc(
       'Checkbox',
       `<Checkbox v-model="linked">Link All Materia</Checkbox>`,
-      `import { ref } from 'vue'\n\nconst linked = ref(true)`,
+      `import { ref } from 'vue';\n\nconst linked = ref(true);`,
     ),
   },
   {
@@ -265,7 +274,7 @@ const ENTRIES: DocEntry[] = [
     <CommandItem value="save" disabled>Save</CommandItem>
   </Command>
 </Window>`,
-      `import { ref } from 'vue'\n\nconst choice = ref<string | null>('item')`,
+      `import { ref } from 'vue';\n\nconst choice = ref<string | null>('item');`,
     ),
   },
   {
@@ -315,7 +324,7 @@ const ENTRIES: DocEntry[] = [
     gettingStarted: sfc(
       'DatePicker',
       `<DatePicker v-model="date" />`,
-      `import { ref } from 'vue'\n\nconst date = ref<Date | null>(null)`,
+      `import { ref } from 'vue';\n\nconst date = ref<Date | null>(null);`,
     ),
   },
   {
@@ -405,7 +414,7 @@ const ENTRIES: DocEntry[] = [
       'Input, Label',
       `<Label for="hero-name">Please enter a name.</Label>
 <Input id="hero-name" v-model="name" />`,
-      `import { ref } from 'vue'\n\nconst name = ref('Cloud')`,
+      `import { ref } from 'vue';\n\nconst name = ref('Cloud');`,
     ),
   },
   {
@@ -489,7 +498,7 @@ const ENTRIES: DocEntry[] = [
     gettingStarted: sfc(
       'Pagination',
       `<Pagination v-model:page="page" :page-count="10" />`,
-      `import { ref } from 'vue'\n\nconst page = ref(1)`,
+      `import { ref } from 'vue';\n\nconst page = ref(1);`,
     ),
   },
   {
@@ -602,7 +611,7 @@ const ENTRIES: DocEntry[] = [
   min-label="Fast"
   max-label="Slow"
 />`,
-      `import { ref } from 'vue'\n\nconst speed = ref(52)`,
+      `import { ref } from 'vue';\n\nconst speed = ref(52);`,
     ),
   },
   {
@@ -626,7 +635,7 @@ const ENTRIES: DocEntry[] = [
   off-label="Mono"
   on-label="Stereo"
 />`,
-      `import { ref } from 'vue'\n\nconst stereo = ref(true)`,
+      `import { ref } from 'vue';\n\nconst stereo = ref(true);`,
     ),
   },
   {
@@ -678,7 +687,7 @@ const ENTRIES: DocEntry[] = [
       'Textarea, Label',
       `<Label for="note">Field Note</Label>
 <Textarea id="note" v-model="note" placeholder="Write a message..." />`,
-      `import { ref } from 'vue'\n\nconst note = ref('')`,
+      `import { ref } from 'vue';\n\nconst note = ref('');`,
     ),
   },
   {
@@ -690,7 +699,7 @@ const ENTRIES: DocEntry[] = [
       'Toaster, createToaster, Button',
       `<Button @click="toaster('Received &quot;Sniper CR&quot; !')">Show Toast</Button>
 <Toaster :toaster="toaster" />`,
-      `\nconst toaster = createToaster()`,
+      `\nconst toaster = createToaster();`,
     ),
   },
   {

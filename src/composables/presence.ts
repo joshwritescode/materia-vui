@@ -6,18 +6,20 @@ import { h, Transition, TransitionGroup, type FunctionalComponent } from 'vue';
  * reproduce that contract on top of Vue's <Transition>/<TransitionGroup>.
  */
 
+function toMs(s: string): number[] {
+  return s
+    .split(',')
+    .map((part) => {
+      const v = part.trim();
+      if (!v) return 0;
+      return v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000;
+    })
+    .filter((n) => !Number.isNaN(n));
+}
+
 function maxTransitionMs(el: Element): number {
   if (typeof getComputedStyle === 'undefined') return 0;
   const style = getComputedStyle(el);
-  const toMs = (s: string) =>
-    s
-      .split(',')
-      .map((part) => {
-        const v = part.trim();
-        if (!v) return 0;
-        return v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000;
-      })
-      .filter((n) => !Number.isNaN(n));
   const durations = toMs(style.transitionDuration || '');
   const delays = toMs(style.transitionDelay || '');
   let max = 0;

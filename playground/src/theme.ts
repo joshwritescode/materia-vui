@@ -79,11 +79,13 @@ export const THEME_PRESETS: readonly ThemePreset[] = [
   },
 ];
 
+function hex(n: number): string {
+  return Math.max(0, Math.min(255, Math.round(n)))
+    .toString(16)
+    .padStart(2, '0');
+}
+
 export function rgbToHex({ r, g, b }: RgbColor): string {
-  const hex = (n: number) =>
-    Math.max(0, Math.min(255, Math.round(n)))
-      .toString(16)
-      .padStart(2, '0');
   return `#${hex(r)}${hex(g)}${hex(b)}`;
 }
 

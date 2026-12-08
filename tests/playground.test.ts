@@ -5,6 +5,18 @@ import App from '../playground/src/App.vue';
 import { DOCS } from '../playground/src/registry';
 import { STORAGE_KEY } from '../playground/src/theme';
 
+async function openTab(wrapper: ReturnType<typeof mount>, name: string) {
+  const tab = wrapper.findAll('[role="tab"]').find((t) => t.text() === name)!;
+  await tab.trigger('mousedown', { button: 0 });
+  await tab.trigger('focus');
+  await flushPromises();
+  const panel = wrapper.findAll('[role="tabpanel"]').find((p) => p.isVisible() && p.find('.docs-code').exists())!;
+  return {
+    filename: panel.find('.docs-code-filename').text(),
+    code: panel.find('.docs-code').text(),
+  };
+}
+
 describe('playground component explorer', () => {
   let warn: ReturnType<typeof vi.spyOn>;
   let error: ReturnType<typeof vi.spyOn>;
@@ -36,23 +48,11 @@ describe('playground component explorer', () => {
       });
       expect(wrapper.find('.docs-title').text()).toBe(doc.name);
       // The first entry is already active on load, so clicking it doesn't touch the URL.
-      if (i > 0) expect(new URLSearchParams(window.location.search).get('c')).toBe(doc.id);
+      expect(new URLSearchParams(window.location.search).get('c')).toBe(i > 0 ? doc.id : null);
       expect(messages(), `while rendering ${doc.name}`).toEqual([]);
     }
     wrapper.unmount();
   });
-
-  async function openTab(wrapper: ReturnType<typeof mount>, name: string) {
-    const tab = wrapper.findAll('[role="tab"]').find((t) => t.text() === name)!;
-    await tab.trigger('mousedown', { button: 0 });
-    await tab.trigger('focus');
-    await flushPromises();
-    const panel = wrapper.findAll('[role="tabpanel"]').find((p) => p.isVisible() && p.find('.docs-code').exists())!;
-    return {
-      filename: panel.find('.docs-code-filename').text(),
-      code: panel.find('.docs-code').text(),
-    };
-  }
 
   it('shows the demo source on the Code tab and the short snippet on Getting Started', async () => {
     window.history.replaceState(null, '', '/?c=slider');
@@ -83,6 +83,17 @@ describe('playground component explorer', () => {
       expect(source, doc.file).toContain("from '@joshbrowndev/materia-vui'");
       // Playground-only styles wouldn't exist in someone else's app.
       expect(source, doc.file).not.toMatch(/docs-/);
+    }
+  });
+
+  it('writes Getting Started snippets in the project code style', () => {
+    for (const doc of DOCS) {
+      // Snippets are strings, so the formatter can't enforce semicolons in them.
+      const script = doc.gettingStarted.match(/<script setup lang="ts">\n([\s\S]*?)<\/script>/)![1];
+      const statements = script.split('\n').filter((line) => line.trim());
+      expect(statements.length, doc.id).toBeGreaterThan(0);
+      // Lines ending in { or , continue a multi-line import.
+      for (const line of statements) expect(line, doc.id).toMatch(/[;,{]$/);
     }
   });
 

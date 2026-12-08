@@ -35,6 +35,10 @@ export interface Toast<Content = ToastContent> extends Omit<ToastOptions<Content
 type Message<Content> = Content | ToastOptions<Content>;
 type PromiseMessage<Content, Value> = Message<Content> | ((value: Value) => Message<Content>);
 
+function resolveMsg<Content, V>(m: PromiseMessage<Content, V> | undefined, v: V): Message<Content> | undefined {
+  return typeof m === 'function' ? (m as (value: V) => Message<Content>)(v) : m;
+}
+
 export interface ToasterInstance<Content = ToastContent> {
   (message: Message<Content>, options?: ToastOptions<Content>): string;
   success: (message: Message<Content>, options?: ToastOptions<Content>) => string;
@@ -133,8 +137,6 @@ export function createToaster<Content = ToastContent>({
   toaster.promise = (promise, messages, options) => {
     const id = add('loading', messages.loading, options);
     const run = typeof promise === 'function' ? promise() : promise;
-    const resolveMsg = <V>(m: PromiseMessage<Content, V> | undefined, v: V) =>
-      typeof m === 'function' ? (m as (value: V) => Message<Content>)(v) : m;
     run.then(
       (value) => {
         const m = resolveMsg(messages.success, value);
