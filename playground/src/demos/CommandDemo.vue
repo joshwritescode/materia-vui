@@ -17,6 +17,6 @@ const picked = ref<string | null>('item')
         <CommandItem value="save" disabled>Save</CommandItem>
       </Command>
     </Window>
-    <div class="docs-state-readout">Selected: {{ picked ?? 'none' }} (use ↑ / ↓ + Enter)</div>
+    <div class="mako-muted">Selected: {{ picked ?? 'none' }} (use ↑ / ↓ + Enter)</div>
   </div>
 </template>

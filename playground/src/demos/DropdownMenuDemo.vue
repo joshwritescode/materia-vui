@@ -22,6 +22,6 @@ const last = ref('None')
         <DropdownMenuItem value="Least" disabled>Least</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
-    <div class="docs-state-readout">Last action: {{ last }}</div>
+    <div class="mako-muted">Last action: {{ last }}</div>
   </div>
 </template>

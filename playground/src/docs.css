@@ -493,8 +493,3 @@ body {
     padding: 12px;
   }
 }
-
-/* Readout lines under interactive demos. */
-.docs-state-readout {
-  color: var(--mako-ink-muted);
-}

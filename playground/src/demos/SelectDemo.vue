@@ -17,6 +17,6 @@ const options = [
         <SelectItem v-for="[value, label] in options" :key="value" :value="value">{{ label }}</SelectItem>
       </SelectContent>
     </Select>
-    <div class="docs-state-readout">Selected: {{ sort }}</div>
+    <div class="mako-muted">Selected: {{ sort }}</div>
   </div>
 </template>

@@ -21,11 +21,24 @@ const initialId = (() => {
   return DOCS.some((d) => d.id === c) ? (c as string) : DOCS[0].id
 })()
 const activeId = ref(initialId)
-const tab = ref<'preview' | 'code'>('preview')
+const tab = ref<'preview' | 'code' | 'getting-started'>('preview')
 const activeIndex = computed(() => Math.max(0, DOCS.findIndex((d) => d.id === activeId.value)))
 const active = computed(() => DOCS[activeIndex.value])
 const prev = computed(() => DOCS[activeIndex.value - 1])
 const next = computed(() => DOCS[activeIndex.value + 1])
+
+// Demo source for the Code tab, loaded the first time it's opened for each component.
+const sources = ref<Record<string, string>>({})
+const activeSource = computed(() => sources.value[active.value.id])
+watch(
+  [tab, active],
+  async ([t, doc]) => {
+    if (t !== 'code' || sources.value[doc.id] !== undefined) return
+    const text = await doc.loadSource()
+    sources.value = { ...sources.value, [doc.id]: text }
+  },
+  { immediate: true },
+)
 
 const mainEl = ref<HTMLElement | null>(null)
 
@@ -236,6 +249,7 @@ const swatchCorners = computed(
               <TabsList aria-label="Example view">
                 <Tab value="preview">Preview</Tab>
                 <Tab value="code">Code</Tab>
+                <Tab value="getting-started">Getting Started</Tab>
               </TabsList>
               <TabsPanel value="preview" class="docs-stage-panel">
                 <div class="docs-stage">
@@ -244,9 +258,18 @@ const swatchCorners = computed(
               </TabsPanel>
               <TabsPanel value="code" class="docs-code-panel">
                 <CodeBlock
-                  :code="active.code"
+                  v-if="activeSource !== undefined"
+                  :code="activeSource"
+                  :filename="active.file"
+                  @copy="copyText(activeSource, 'Code copied to clipboard')"
+                />
+                <div v-else class="mako-muted">Loading source...</div>
+              </TabsPanel>
+              <TabsPanel value="getting-started" class="docs-code-panel">
+                <CodeBlock
+                  :code="active.gettingStarted"
                   :filename="`${active.name.replace(/\s+/g, '')}Example.vue`"
-                  @copy="copyText(active.code, 'Code copied to clipboard')"
+                  @copy="copyText(active.gettingStarted, 'Code copied to clipboard')"
                 />
               </TabsPanel>
             </Tabs>

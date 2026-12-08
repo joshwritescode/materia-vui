@@ -18,6 +18,6 @@ const clicks = ref(0)
       <Button size="md" @click="clicks++">Default</Button>
       <Button size="lg" @click="clicks++">Large</Button>
     </div>
-    <div class="docs-state-readout">Clicks: {{ clicks }}</div>
+    <div class="mako-muted">Clicks: {{ clicks }}</div>
   </div>
 </template>

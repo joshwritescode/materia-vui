@@ -21,6 +21,6 @@ const result = ref('Waiting for action...')
         </div>
       </AlertDialogContent>
     </AlertDialog>
-    <div class="docs-state-readout">Status: {{ result }}</div>
+    <div class="mako-muted">Status: {{ result }}</div>
   </div>
 </template>

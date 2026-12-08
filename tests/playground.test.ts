@@ -42,18 +42,48 @@ describe('playground component explorer', () => {
     wrapper.unmount()
   })
 
-  it('shows the Vue code snippet on the Code tab', async () => {
+  async function openTab(wrapper: ReturnType<typeof mount>, name: string) {
+    const tab = wrapper.findAll('[role="tab"]').find((t) => t.text() === name)!
+    await tab.trigger('mousedown', { button: 0 })
+    await tab.trigger('focus')
+    await flushPromises()
+    const panel = wrapper.findAll('[role="tabpanel"]').find((p) => p.isVisible() && p.find('.docs-code').exists())!
+    return {
+      filename: panel.find('.docs-code-filename').text(),
+      code: panel.find('.docs-code').text(),
+    }
+  }
+
+  it('shows the demo source on the Code tab and the short snippet on Getting Started', async () => {
     window.history.replaceState(null, '', '/?c=slider')
     const wrapper = mount(App, { attachTo: document.body })
     expect(wrapper.find('.docs-title').text()).toBe('Slider')
-    const codeTab = wrapper.findAll('[role="tab"]').find((t) => t.text() === 'Code')!
-    await codeTab.trigger('mousedown', { button: 0 })
-    await codeTab.trigger('focus')
-    await nextTick()
-    const code = wrapper.find('.docs-code-panel .docs-code').text()
-    expect(code).toContain("from '@joshbrowndev/materia-vui'")
-    expect(code).toContain('v-model="speed"')
+    expect(wrapper.findAll('[role="tab"]').map((t) => t.text())).toEqual(['Preview', 'Code', 'Getting Started'])
+
+    const code = await vi.waitFor(async () => {
+      const result = await openTab(wrapper, 'Code')
+      expect(result.code).not.toBe('')
+      return result
+    })
+    expect(code.filename).toBe('SliderDemo.vue')
+    expect(code.code).toContain("from '@joshbrowndev/materia-vui'")
+    expect(code.code).toContain('v-model="battleSpeed"')
+
+    const start = await openTab(wrapper, 'Getting Started')
+    expect(start.filename).toBe('SliderExample.vue')
+    expect(start.code).toContain('v-model="speed"')
+    expect(start.code).not.toContain('battleSpeed')
     wrapper.unmount()
+  })
+
+  it('has demo sources that are ready to copy', async () => {
+    for (const doc of DOCS) {
+      const source = await doc.loadSource()
+      expect(source, doc.file).toMatch(/^<script setup lang="ts">/)
+      expect(source, doc.file).toContain("from '@joshbrowndev/materia-vui'")
+      // Playground-only styles wouldn't exist in someone else's app.
+      expect(source, doc.file).not.toMatch(/docs-/)
+    }
   })
 
   it('applies and persists window corner colors from the theme select', async () => {

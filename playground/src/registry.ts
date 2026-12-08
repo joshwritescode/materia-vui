@@ -4,14 +4,24 @@ export interface DocEntry {
   id: string
   name: string
   description: string
-  /** Vue usage snippet shown on the Code tab. */
-  code: string
+  /** Minimal usage snippet shown on the Getting Started tab. */
+  gettingStarted: string
+  /** The live demo shown on the Preview tab. */
   Preview: Component
+  /** File name of the demo component, e.g. 'SliderDemo.vue'. */
+  file: string
+  /** Loads the demo's .vue source, shown on the Code tab. */
+  loadSource: () => Promise<string>
 }
 
-// Each demo is its own chunk, loaded when its page is opened.
+// Each demo (and its source text) is its own chunk, loaded when first needed.
 const demos = import.meta.glob<{ default: Component }>('./demos/*Demo.vue')
-const demo = (file: string) => defineAsyncComponent(demos[`./demos/${file}.vue`])
+const sources = import.meta.glob<string>('./demos/*Demo.vue', { query: '?raw', import: 'default' })
+const demo = (name: string) => {
+  const path = `./demos/${name}.vue`
+  if (!demos[path] || !sources[path]) throw new Error(`Missing demo: ${path}`)
+  return { Preview: defineAsyncComponent(demos[path]), file: `${name}.vue`, loadSource: sources[path] }
+}
 
 const PKG = '@joshbrowndev/materia-vui'
 const sfc = (imports: string, template: string, script = '') =>
@@ -32,8 +42,8 @@ const ENTRIES: DocEntry[] = [
     id: 'accordion',
     name: 'Accordion',
     description: 'Stacked collapsible bevel panels powered by the Reka UI accordion.',
-    Preview: demo('AccordionDemo'),
-    code: sfc(
+    ...demo('AccordionDemo'),
+    gettingStarted: sfc(
       'Accordion, AccordionItem, AccordionTrigger, AccordionContent',
       `<Accordion :default-value="['wep']">
   <AccordionItem value="wep">
@@ -47,8 +57,8 @@ const ENTRIES: DocEntry[] = [
     id: 'alert',
     name: 'Alert',
     description: 'Field notification banner with default, warning (yellow), and destructive (red) variants.',
-    Preview: demo('AlertDemo'),
-    code: sfc(
+    ...demo('AlertDemo'),
+    gettingStarted: sfc(
       'Alert, AlertTitle, AlertDescription',
       `<Alert>
   <AlertTitle>Item Acquired</AlertTitle>
@@ -60,8 +70,8 @@ const ENTRIES: DocEntry[] = [
     id: 'alert-dialog',
     name: 'Alert Dialog',
     description: 'Modal confirmation dialog with focus trapping and Yes/No hand-cursor actions.',
-    Preview: demo('AlertDialogDemo'),
-    code: sfc(
+    ...demo('AlertDialogDemo'),
+    gettingStarted: sfc(
       `
   AlertDialog, AlertDialogTrigger, AlertDialogContent,
   AlertDialogTitle, AlertDialogDescription,
@@ -82,8 +92,8 @@ const ENTRIES: DocEntry[] = [
     id: 'avatar',
     name: 'Avatar',
     description: 'Framed portrait box with crisp pixelated rendering and fallback initials.',
-    Preview: demo('AvatarDemo'),
-    code: sfc(
+    ...demo('AvatarDemo'),
+    gettingStarted: sfc(
       'Avatar, AvatarImage, AvatarFallback',
       `<Avatar>
   <AvatarImage src="/portraits/cloud.png" alt="Cloud" />
@@ -95,8 +105,8 @@ const ENTRIES: DocEntry[] = [
     id: 'badge',
     name: 'Badge',
     description: 'Compact bevelled status plaque inspired by FF7 corner screen titles and FILE labels.',
-    Preview: demo('BadgeDemo'),
-    code: sfc(
+    ...demo('BadgeDemo'),
+    gettingStarted: sfc(
       'Badge',
       `<Badge>Status</Badge>
 <Badge variant="cyan">FILE 01</Badge>
@@ -108,8 +118,8 @@ const ENTRIES: DocEntry[] = [
     id: 'breadcrumb',
     name: 'Breadcrumb',
     description: 'Inline navigation trail with cyan chevron separators.',
-    Preview: demo('BreadcrumbDemo'),
-    code: sfc(
+    ...demo('BreadcrumbDemo'),
+    gettingStarted: sfc(
       'Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator',
       `<Breadcrumb>
   <BreadcrumbList>
@@ -124,8 +134,8 @@ const ENTRIES: DocEntry[] = [
     id: 'button',
     name: 'Button',
     description: 'Framed bevel button and ghost command action with the pixel-extracted FF7 gloved cursor on hover and focus.',
-    Preview: demo('ButtonDemo'),
-    code: sfc(
+    ...demo('ButtonDemo'),
+    gettingStarted: sfc(
       'Button',
       `<Button @click="confirm">Confirm</Button>
 <Button variant="ghost">Ghost Action</Button>
@@ -137,8 +147,8 @@ const ENTRIES: DocEntry[] = [
     id: 'button-group',
     name: 'Button Group',
     description: 'Joined horizontal or vertical FF7 bevel button group with shared metallic borders.',
-    Preview: demo('ButtonGroupDemo'),
-    code: sfc(
+    ...demo('ButtonGroupDemo'),
+    gettingStarted: sfc(
       'Button, ButtonGroup',
       `<ButtonGroup>
   <Button>Attack</Button>
@@ -151,15 +161,15 @@ const ENTRIES: DocEntry[] = [
     id: 'calendar',
     name: 'Calendar',
     description: 'FF7 month grid calendar with pixel-crisp month navigation, Silkscreen weekday headers, cyan today underline, and SFX.',
-    Preview: demo('CalendarDemo'),
-    code: sfc('Calendar', `<Calendar v-model="date" />`, `import { ref } from 'vue'\n\nconst date = ref<Date | null>(new Date())`),
+    ...demo('CalendarDemo'),
+    gettingStarted: sfc('Calendar', `<Calendar v-model="date" />`, `import { ref } from 'vue'\n\nconst date = ref<Date | null>(new Date())`),
   },
   {
     id: 'card',
     name: 'Card',
     description: 'Composable full-bleed cylindrical bevel window with Header, Title, Description, Content, and Footer.',
-    Preview: demo('CardDemo'),
-    code: sfc(
+    ...demo('CardDemo'),
+    gettingStarted: sfc(
       'Card, CardHeader, CardTitle, CardContent, CardFooter, Separator',
       `<Card>
   <CardHeader>
@@ -175,8 +185,8 @@ const ENTRIES: DocEntry[] = [
     id: 'chart',
     name: 'Chart',
     description: 'Vertical bar chart reusing FF7 metallic-bevel gauges (HP, MP, EXP, pulsing Limit, ATB) with tabular value readouts.',
-    Preview: demo('ChartDemo'),
-    code: sfc(
+    ...demo('ChartDemo'),
+    gettingStarted: sfc(
       'Chart',
       `<Chart
   title="Cloud · Battle Gauges"
@@ -192,15 +202,15 @@ const ENTRIES: DocEntry[] = [
     id: 'checkbox',
     name: 'Checkbox',
     description: 'Accessible checkbox rendered as a pixel-extracted empty Materia socket that slots in a glowing orb when checked.',
-    Preview: demo('CheckboxDemo'),
-    code: sfc('Checkbox', `<Checkbox v-model="linked">Link All Materia</Checkbox>`, `import { ref } from 'vue'\n\nconst linked = ref(true)`),
+    ...demo('CheckboxDemo'),
+    gettingStarted: sfc('Checkbox', `<Checkbox v-model="linked">Link All Materia</Checkbox>`, `import { ref } from 'vue'\n\nconst linked = ref(true)`),
   },
   {
     id: 'collapsible',
     name: 'Collapsible',
     description: 'Single expandable/collapsible section with FF7 pixel triangle caret and sliding panel.',
-    Preview: demo('CollapsibleDemo'),
-    code: sfc(
+    ...demo('CollapsibleDemo'),
+    gettingStarted: sfc(
       'Collapsible, CollapsibleTrigger, CollapsibleContent',
       `<Collapsible default-open>
   <CollapsibleTrigger>Equipment Details</CollapsibleTrigger>
@@ -214,8 +224,8 @@ const ENTRIES: DocEntry[] = [
     id: 'combobox',
     name: 'Combobox',
     description: 'Searchable autocomplete picker pairing the Name Entry input with a floating FF7 command popup.',
-    Preview: demo('ComboboxDemo'),
-    code: sfc(
+    ...demo('ComboboxDemo'),
+    gettingStarted: sfc(
       'Combobox, ComboboxLabel, ComboboxInput, ComboboxContent, ComboboxItem',
       `<Combobox default-value="Fire">
   <ComboboxLabel>Equip Materia</ComboboxLabel>
@@ -232,8 +242,8 @@ const ENTRIES: DocEntry[] = [
     id: 'command',
     name: 'Command',
     description: 'Keyboard-first command menu with overlapping gloved hand cursor, looping arrow keys, and grid layouts.',
-    Preview: demo('CommandDemo'),
-    code: sfc(
+    ...demo('CommandDemo'),
+    gettingStarted: sfc(
       'Window, Command, CommandItem',
       `<Window compact>
   <Command v-model="choice" aria-label="Main Menu">
@@ -249,8 +259,8 @@ const ENTRIES: DocEntry[] = [
     id: 'context-menu',
     name: 'Context Menu',
     description: 'Right-click command popup with straddling pixel hand cursor and keyboard navigation.',
-    Preview: demo('ContextMenuDemo'),
-    code: sfc(
+    ...demo('ContextMenuDemo'),
+    gettingStarted: sfc(
       'ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuSeparator',
       `<ContextMenu @action="console.log">
   <ContextMenuTrigger>Right-click me</ContextMenuTrigger>
@@ -267,8 +277,8 @@ const ENTRIES: DocEntry[] = [
     id: 'data-table',
     name: 'Data Table',
     description: 'Sortable, searchable, paginated FF7 data table composing Window, Input, Table, and Pagination.',
-    Preview: demo('DataTableDemo'),
-    code: sfc(
+    ...demo('DataTableDemo'),
+    gettingStarted: sfc(
       'DataTable',
       `<DataTable
   :columns="[
@@ -288,15 +298,15 @@ const ENTRIES: DocEntry[] = [
     id: 'date-picker',
     name: 'Date Picker',
     description: 'Popover date picker pairing an FF7 trigger button with the Calendar grid and sound effects.',
-    Preview: demo('DatePickerDemo'),
-    code: sfc('DatePicker', `<DatePicker v-model="date" />`, `import { ref } from 'vue'\n\nconst date = ref<Date | null>(null)`),
+    ...demo('DatePickerDemo'),
+    gettingStarted: sfc('DatePicker', `<DatePicker v-model="date" />`, `import { ref } from 'vue'\n\nconst date = ref<Date | null>(null)`),
   },
   {
     id: 'dialog',
     name: 'Dialog',
     description: 'Modal dialog plus inline typewriter DialogBox for RPG field speech.',
-    Preview: demo('DialogDemo'),
-    code: sfc(
+    ...demo('DialogDemo'),
+    gettingStarted: sfc(
       'DialogBox',
       `<DialogBox
   speaker="Innkeeper"
@@ -309,8 +319,8 @@ const ENTRIES: DocEntry[] = [
     id: 'drawer',
     name: 'Drawer',
     description: 'Edge-anchored slide-over FF7 bevel window supporting right, left, top, and bottom sides.',
-    Preview: demo('DrawerDemo'),
-    code: sfc(
+    ...demo('DrawerDemo'),
+    gettingStarted: sfc(
       'Drawer, DrawerTrigger, DrawerContent, DrawerTitle, DrawerDescription, DrawerClose',
       `<Drawer side="right">
   <DrawerTrigger>Party Status</DrawerTrigger>
@@ -326,8 +336,8 @@ const ENTRIES: DocEntry[] = [
     id: 'dropdown-menu',
     name: 'Dropdown Menu',
     description: 'Floating overlapping FF7 action menu with keyboard navigation.',
-    Preview: demo('DropdownMenuDemo'),
-    code: sfc(
+    ...demo('DropdownMenuDemo'),
+    gettingStarted: sfc(
       'DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem',
       `<DropdownMenu @action="console.log">
   <DropdownMenuTrigger>Arrange</DropdownMenuTrigger>
@@ -342,8 +352,8 @@ const ENTRIES: DocEntry[] = [
     id: 'field',
     name: 'Field',
     description: 'Accessible form field wrapper combining FieldLabel, control, FieldDescription, and FF7 red FieldError alerts.',
-    Preview: demo('FieldDemo'),
-    code: sfc(
+    ...demo('FieldDemo'),
+    gettingStarted: sfc(
       'Field, FieldLabel, FieldDescription, FieldError, Input',
       `<Field>
   <FieldLabel for="name">Character Name</FieldLabel>
@@ -356,8 +366,8 @@ const ENTRIES: DocEntry[] = [
     id: 'hover-card',
     name: 'Hover Card',
     description: 'Preview popup that opens an overlapping FF7 inspection window on link hover or focus.',
-    Preview: demo('HoverCardDemo'),
-    code: sfc(
+    ...demo('HoverCardDemo'),
+    gettingStarted: sfc(
       'HoverCard, HoverCardTrigger, HoverCardContent',
       `<HoverCard>
   <HoverCardTrigger href="#buster-sword">Buster Sword</HoverCardTrigger>
@@ -371,8 +381,8 @@ const ENTRIES: DocEntry[] = [
     id: 'input',
     name: 'Input',
     description: 'Mirrors FF7 Name Entry: transparent field directly on the window gradient with segmented periwinkle underline dashes.',
-    Preview: demo('InputDemo'),
-    code: sfc(
+    ...demo('InputDemo'),
+    gettingStarted: sfc(
       'Input, Label',
       `<Label for="hero-name">Please enter a name.</Label>
 <Input id="hero-name" v-model="name" />`,
@@ -383,8 +393,8 @@ const ENTRIES: DocEntry[] = [
     id: 'input-group',
     name: 'Input Group',
     description: 'Name Entry underline input paired with prefix/suffix text addons and action buttons.',
-    Preview: demo('InputGroupDemo'),
-    code: sfc(
+    ...demo('InputGroupDemo'),
+    gettingStarted: sfc(
       'InputGroup, InputGroupAddon, Input, Button',
       `<InputGroup>
   <InputGroupAddon>GIL</InputGroupAddon>
@@ -397,8 +407,8 @@ const ENTRIES: DocEntry[] = [
     id: 'input-otp',
     name: 'Input OTP',
     description: 'Segmented verification code input styled after FF7 Name Entry periwinkle character dashes.',
-    Preview: demo('InputOTPDemo'),
-    code: sfc(
+    ...demo('InputOTPDemo'),
+    gettingStarted: sfc(
       'InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator',
       `<InputOTP :max-length="6" pattern="digits" aria-label="Code" @complete="submit">
   <InputOTPGroup>
@@ -419,8 +429,8 @@ const ENTRIES: DocEntry[] = [
     id: 'menubar',
     name: 'Menubar',
     description: 'Horizontal top command bar with keyboard-linked dropdown menus and FF7 hand selection.',
-    Preview: demo('MenubarDemo'),
-    code: sfc(
+    ...demo('MenubarDemo'),
+    gettingStarted: sfc(
       'Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarSeparator',
       `<Menubar>
   <MenubarMenu @action="console.log">
@@ -438,8 +448,8 @@ const ENTRIES: DocEntry[] = [
     id: 'navigation-menu',
     name: 'Navigation Menu',
     description: 'Top FF7 command navigation bar with rich dropdown panels, straddling pixel hand cursors, and Escape dismiss.',
-    Preview: demo('NavigationMenuDemo'),
-    code: sfc(
+    ...demo('NavigationMenuDemo'),
+    gettingStarted: sfc(
       'NavigationMenu, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink',
       `<NavigationMenu>
   <NavigationMenuItem value="party">
@@ -455,15 +465,15 @@ const ENTRIES: DocEntry[] = [
     id: 'pagination',
     name: 'Pagination',
     description: 'Page navigator with pixel-crisp Prev/Next arrows, ellipsis collapsing, and active cyan highlight.',
-    Preview: demo('PaginationDemo'),
-    code: sfc('Pagination', `<Pagination v-model:page="page" :page-count="10" />`, `import { ref } from 'vue'\n\nconst page = ref(1)`),
+    ...demo('PaginationDemo'),
+    gettingStarted: sfc('Pagination', `<Pagination v-model:page="page" :page-count="10" />`, `import { ref } from 'vue'\n\nconst page = ref(1)`),
   },
   {
     id: 'popover',
     name: 'Popover',
     description: 'Anchored overlapping bevel window with focus management and outside-click dismiss.',
-    Preview: demo('PopoverDemo'),
-    code: sfc(
+    ...demo('PopoverDemo'),
+    gettingStarted: sfc(
       'Popover, PopoverTrigger, PopoverContent, PopoverTitle, PopoverDescription, PopoverClose',
       `<Popover>
   <PopoverTrigger>Inspect Item</PopoverTrigger>
@@ -479,8 +489,8 @@ const ENTRIES: DocEntry[] = [
     id: 'progress',
     name: 'Progress',
     description: 'FF7 HP/MP glowing underlines and 3px metallic-cased EXP, Limit, and ATB progress bars.',
-    Preview: demo('ProgressDemo'),
-    code: sfc(
+    ...demo('ProgressDemo'),
+    gettingStarted: sfc(
       'Progress, Gauge',
       `<Gauge variant="hp" label="HP" :value="2345" :max="2345" />
 <Progress variant="exp" label="next level" :value="68" />
@@ -491,8 +501,8 @@ const ENTRIES: DocEntry[] = [
     id: 'radio-group',
     name: 'Radio Group',
     description: 'Vertical or horizontal choice list with the gloved hand cursor marking the selected choice.',
-    Preview: demo('RadioGroupDemo'),
-    code: sfc(
+    ...demo('RadioGroupDemo'),
+    gettingStarted: sfc(
       'RadioGroup, RadioGroupItem',
       `<RadioGroup orientation="horizontal" default-value="recommended">
   <RadioGroupItem value="active">Active</RadioGroupItem>
@@ -505,8 +515,8 @@ const ENTRIES: DocEntry[] = [
     id: 'resizable',
     name: 'Resizable',
     description: 'Flush two-pane FF7 window layout with a draggable 10px double-ridge metallic seam and keyboard arrow resizing.',
-    Preview: demo('ResizableDemo'),
-    code: sfc(
+    ...demo('ResizableDemo'),
+    gettingStarted: sfc(
       'ResizablePanelGroup',
       `<ResizablePanelGroup :default-split="42">
   <div>Left pane</div>
@@ -518,8 +528,8 @@ const ENTRIES: DocEntry[] = [
     id: 'select',
     name: 'Select',
     description: 'Floating overlapping popup menu modeled on FF7 Item Arrange.',
-    Preview: demo('SelectDemo'),
-    code: sfc(
+    ...demo('SelectDemo'),
+    gettingStarted: sfc(
       'Select, SelectTrigger, SelectValue, SelectContent, SelectItem',
       `<Select default-value="field">
   <SelectTrigger aria-label="Arrange">
@@ -537,15 +547,15 @@ const ENTRIES: DocEntry[] = [
     id: 'separator',
     name: 'Separator',
     description: 'Horizontal or vertical metallic silver bevel divider.',
-    Preview: demo('SeparatorDemo'),
-    code: sfc('Separator', `<Separator />\n<Separator orientation="vertical" />`),
+    ...demo('SeparatorDemo'),
+    gettingStarted: sfc('Separator', `<Separator />\n<Separator orientation="vertical" />`),
   },
   {
     id: 'skeleton',
     name: 'Skeleton',
     description: 'Recessed blue-trough loading placeholder with subtle Mako shimmer for pending portraits, stats, and list rows.',
-    Preview: demo('SkeletonDemo'),
-    code: sfc(
+    ...demo('SkeletonDemo'),
+    gettingStarted: sfc(
       'Skeleton, Window',
       `<Window>
   <Skeleton :width="94" :height="104" />
@@ -557,8 +567,8 @@ const ENTRIES: DocEntry[] = [
     id: 'slider',
     name: 'Slider',
     description: 'Config-accurate translucent slate rail with pixel-extracted flush metallic block thumb.',
-    Preview: demo('SliderDemo'),
-    code: sfc(
+    ...demo('SliderDemo'),
+    gettingStarted: sfc(
       'Slider',
       `<Slider
   v-model="speed"
@@ -573,15 +583,15 @@ const ENTRIES: DocEntry[] = [
     id: 'spinner',
     name: 'Spinner',
     description: 'Stepped 3-orb Materia loading indicator with accessible status role for pending actions and save operations.',
-    Preview: demo('SpinnerDemo'),
-    code: sfc('Spinner', `<Spinner label="Loading save data" />`),
+    ...demo('SpinnerDemo'),
+    gettingStarted: sfc('Spinner', `<Spinner label="Loading save data" />`),
   },
   {
     id: 'switch',
     name: 'Switch',
     description: 'Config-style binary toggle (Mono / Stereo, Initial / Memory).',
-    Preview: demo('SwitchDemo'),
-    code: sfc(
+    ...demo('SwitchDemo'),
+    gettingStarted: sfc(
       'Switch',
       `<Switch
   v-model="stereo"
@@ -596,8 +606,8 @@ const ENTRIES: DocEntry[] = [
     id: 'table',
     name: 'Table',
     description: 'Inventory and stat table with cyan headers, Reactor7 labels, and tabular bitmap numeric columns.',
-    Preview: demo('TableDemo'),
-    code: sfc(
+    ...demo('TableDemo'),
+    gettingStarted: sfc(
       'Table, TableHeader, TableBody, TableRow, TableHead, TableCell',
       `<Table>
   <TableHeader>
@@ -619,8 +629,8 @@ const ENTRIES: DocEntry[] = [
     id: 'tabs',
     name: 'Tabs',
     description: 'Tabbed header bar and panel modeled on FF7 Item / Use / Key Items.',
-    Preview: demo('TabsDemo'),
-    code: sfc(
+    ...demo('TabsDemo'),
+    gettingStarted: sfc(
       'Tabs, TabsList, Tab, TabsPanel',
       `<Tabs default-value="use">
   <TabsList aria-label="Item tabs">
@@ -636,8 +646,8 @@ const ENTRIES: DocEntry[] = [
     id: 'textarea',
     name: 'Textarea',
     description: 'Multi-line text input with Name Entry ruled periwinkle lines.',
-    Preview: demo('TextareaDemo'),
-    code: sfc(
+    ...demo('TextareaDemo'),
+    gettingStarted: sfc(
       'Textarea, Label',
       `<Label for="note">Field Note</Label>
 <Textarea id="note" v-model="note" placeholder="Write a message..." />`,
@@ -648,8 +658,8 @@ const ENTRIES: DocEntry[] = [
     id: 'toast',
     name: 'Toast',
     description: 'Timed floating field notification banner with optional action, pause-on-hover, and promise helpers.',
-    Preview: demo('ToastDemo'),
-    code: sfc(
+    ...demo('ToastDemo'),
+    gettingStarted: sfc(
       'Toaster, createToaster, Button',
       `<Button @click="toaster('Received &quot;Sniper CR&quot; !')">Show Toast</Button>
 <Toaster :toaster="toaster" />`,
@@ -660,8 +670,8 @@ const ENTRIES: DocEntry[] = [
     id: 'toggle',
     name: 'Toggle',
     description: 'Selectable inline toggle and ToggleGroup with gloved cursor indicator.',
-    Preview: demo('ToggleDemo'),
-    code: sfc(
+    ...demo('ToggleDemo'),
+    gettingStarted: sfc(
       'Toggle, ToggleGroup',
       `<ToggleGroup multiple :default-value="['restore']">
   <Toggle value="restore">restore</Toggle>
@@ -673,8 +683,8 @@ const ENTRIES: DocEntry[] = [
     id: 'tooltip',
     name: 'Tooltip',
     description: 'Compact floating hint window on hover and focus.',
-    Preview: demo('TooltipDemo'),
-    code: sfc(
+    ...demo('TooltipDemo'),
+    gettingStarted: sfc(
       'Tooltip, TooltipTrigger, TooltipContent, Button',
       `<Tooltip>
   <TooltipTrigger as-child>

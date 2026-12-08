@@ -15,6 +15,6 @@ const modes = ref(['restore'])
         <Toggle value="indirect">indirect</Toggle>
       </ToggleGroup>
     </div>
-    <div class="docs-state-readout">Active: {{ modes.join(', ') || 'none' }}</div>
+    <div class="mako-muted">Active: {{ modes.join(', ') || 'none' }}</div>
   </Window>
 </template>

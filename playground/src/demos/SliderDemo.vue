@@ -16,6 +16,6 @@ const msgSpeed = ref(70)
       <span class="mako-label--regular">Field message</span>
       <Slider v-model="msgSpeed" aria-label="Field message speed" min-label="Fast" max-label="Slow" />
     </div>
-    <div class="docs-state-readout">Battle: {{ battleSpeed }} · Field message: {{ msgSpeed }}</div>
+    <div class="mako-muted">Battle: {{ battleSpeed }} · Field message: {{ msgSpeed }}</div>
   </Window>
 </template>
