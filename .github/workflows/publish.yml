@@ -1,0 +1,45 @@
+name: Publish to npm
+
+# Push a version tag (e.g. `npm version patch` then `git push --follow-tags`) to stage
+# that version on npm. A maintainer then approves it on npmjs.com (Staged Packages tab)
+# or with `npm stage approve <id>`, which needs 2FA.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  id-token: write # npm trusted publishing (OIDC); no npm token is stored in the repo
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - name: Check the tag matches package.json
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          if [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match package.json version ${version}"
+            exit 1
+          fi
+
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+
+      # The same checks as prepublishOnly, run as separate steps for readable logs.
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+      # Already checked and built above, so skip prepublishOnly. Provenance is added
+      # automatically for trusted publishing from a public repo.
+      - run: npm stage publish --ignore-scripts
