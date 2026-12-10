@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, useId, watch, type CSSProperties } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, useId, watch, type CSSProperties } from 'vue';
 import { playSound } from '../composables/sound';
 import { cx, useControllable } from '../composables/utils';
 import { provideCommand } from './command-context';
@@ -50,21 +50,46 @@ function enabledOptions(): HTMLElement[] {
   return options().filter((el) => el.getAttribute('aria-disabled') !== 'true');
 }
 
-// The roving tab stop: highlighted, else selected, else first enabled item.
-const firstEnabled = ref<string | null>(null);
-const tabStop = computed(() => highlighted.value ?? selected.value ?? firstEnabled.value);
-function refreshFirst() {
-  firstEnabled.value = enabledOptions()[0]?.dataset.value ?? null;
+// The roving tab stop: the highlighted item, else the selected one, else the first
+// enabled item. It must always be an enabled item that's in the list, or keyboard users
+// can't Tab into it.
+const tabStop = ref<string | null>(null);
+function refreshTabStop() {
+  const enabled = enabledOptions().map((el) => el.dataset.value);
+  const preferred = [highlighted.value, selected.value].find((v) => v != null && enabled.includes(v));
+  tabStop.value = preferred ?? enabled[0] ?? null;
 }
-onMounted(refreshFirst);
-watch(selected, refreshFirst, { flush: 'post' });
+watch([highlighted, selected], refreshTabStop, { flush: 'post' });
 
-function highlight(value: string, focus = false) {
+// Items can be added, removed or disabled without this component re-rendering
+// (async data, a v-for that fills in later), so watch the DOM.
+let observer: MutationObserver | undefined;
+onMounted(() => {
+  refreshTabStop();
+  if (typeof MutationObserver === 'undefined' || !root.value) return;
+  observer = new MutationObserver(refreshTabStop);
+  observer.observe(root.value, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['aria-disabled', 'data-value'],
+  });
+});
+onBeforeUnmount(() => observer?.disconnect());
+
+/**
+ * Move the cursor to an item. `focus` also moves keyboard focus to it; `select: false`
+ * skips automatic activation's selection (a click selects through `select()` itself).
+ */
+function highlight(
+  value: string,
+  { focus = false, select: autoSelect = true }: { focus?: boolean; select?: boolean } = {},
+) {
   if (highlighted.value !== value) {
     highlighted.value = value;
     playSound('cursor');
     emit('highlight', value);
-    if (props.activation === 'automatic') selected.value = value;
+    if (autoSelect && props.activation === 'automatic') selected.value = value;
   }
   if (focus) {
     const el = options().find((o) => o.dataset.value === value);
@@ -96,13 +121,13 @@ function move(delta: number) {
     if (all[idx].getAttribute('aria-disabled') !== 'true') break;
   }
   const value = all[idx]?.dataset.value;
-  if (value != null) highlight(value, true);
+  if (value != null) highlight(value, { focus: true });
 }
 
 function edge(first: boolean) {
   const items = enabledOptions();
   const el = first ? items[0] : items[items.length - 1];
-  if (el?.dataset.value != null) highlight(el.dataset.value, true);
+  if (el?.dataset.value != null) highlight(el.dataset.value, { focus: true });
 }
 
 function onKeydown(e: KeyboardEvent) {
