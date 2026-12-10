@@ -282,7 +282,12 @@ export const SoundProvider = defineComponent({
         play('cursor');
       };
       const handleLeave = (e: Event) => {
-        if (lastTarget && e.target === lastTarget) lastTarget = null;
+        // Forget the item only when the pointer leaves it. pointerout also fires when the
+        // pointer moves between the item and its own children (an icon, a label).
+        if (!lastTarget || !(e.target instanceof Node) || !lastTarget.contains(e.target)) return;
+        const next = (e as PointerEvent).relatedTarget;
+        if (next instanceof Node && lastTarget.contains(next)) return;
+        lastTarget = null;
       };
 
       document.addEventListener('pointerover', handlePointerOver, true);

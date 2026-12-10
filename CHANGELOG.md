@@ -20,6 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the title.
 - A toast no longer closes while the pointer is on it after the pointer and focus
   both left and the pointer came back.
+- The automatic cursor sound no longer replays when the pointer moves onto an item's
+  icon or label, and plays again when the pointer leaves an item from one of them and
+  comes back.
 
 ## [0.1.0] - 2026-12-08
 
