@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- Toasts from `toaster.promise()` now close after their duration. Previously the
+  success or error toast stayed on screen.
+- `toaster.update()` now gives a toast the default duration and priority of its new
+  type, keeping any duration or priority you set yourself.
+- A toast dismissed while its promise is pending no longer reappears when the promise
+  settles.
+- `toaster.update(id, { duration })` and other updates that only set `duration`,
+  `priority`, `data` or `onDismiss` are now applied as options, instead of replacing
+  the title.
+- A toast no longer closes while the pointer is on it after the pointer and focus
+  both left and the pointer came back.
+
 ## [0.1.0] - 2026-12-08
 
 ### Added
