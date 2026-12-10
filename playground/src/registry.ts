@@ -698,8 +698,9 @@ const ENTRIES: DocEntry[] = [
     gettingStarted: sfc(
       'Toaster, createToaster, Button',
       `<Button @click="toaster('Received &quot;Sniper CR&quot; !')">Show Toast</Button>
+<Button @click="toaster.promise(load(), { loading: 'Loading...', success: 'Loaded!' })">Promise Toast</Button>
 <Toaster :toaster="toaster" />`,
-      `\nconst toaster = createToaster();`,
+      `\nconst toaster = createToaster();\nconst load = () => new Promise((resolve) => setTimeout(resolve, 2000));`,
     ),
   },
   {
