@@ -58,7 +58,11 @@ describe('llms.txt', () => {
     expect(names('alert')).not.toContain('AlertDialog');
     expect(names('tabs')).toContain('Tab');
     expect(names('dialog')).not.toContain('DialogBox');
-    expect(other.map((c) => c.name)).toEqual(expect.arrayContaining(['Window', 'DialogBox', 'SoundProvider']));
+    expect(names('dialog-box')).toEqual(['DialogBox']);
+    expect(names('sound')).toEqual(['SoundProvider']);
+    // Every component has a playground page, so nothing is left for "Other components".
+    expect(other).toEqual([]);
+    expect(files.has('components/other.md')).toBe(false);
     // Aliases are listed with the component they point to, not as separate entries.
     expect(components.find((c) => c.name === 'Drawer')!.aliases).toContain('Sheet');
   });
@@ -67,7 +71,7 @@ describe('llms.txt', () => {
     const button = files.get('components/button.md')!;
     expect(button).toContain("| `variant` | `'window' \\| 'ghost' \\| 'destructive'` | `\"window\"` |");
     expect(button).toContain('Override click sound effect');
-    expect(files.get('components/other.md')).toContain('`readonly [tl: string, tr: string, bl: string, br: string]`');
+    expect(files.get('components/window.md')).toContain('`readonly [tl: string, tr: string, bl: string, br: string]`');
     expect(files.get('llms-full.txt')).not.toContain('| `undefined` |');
   });
 
