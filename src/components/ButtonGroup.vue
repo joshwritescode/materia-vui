@@ -1,5 +1,6 @@
 <script setup lang="ts">
 export interface ButtonGroupProps {
+  /** Lay the buttons out in a row or a column. */
   orientation?: 'horizontal' | 'vertical';
 }
 

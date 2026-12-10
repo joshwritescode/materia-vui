@@ -2,6 +2,7 @@
 import { SelectContent, SelectPortal, SelectViewport } from 'reka-ui';
 
 export interface SelectContentProps {
+  /** Distance in pixels between the trigger and the list. */
   sideOffset?: number;
 }
 

@@ -5,6 +5,7 @@ import Window, { type WindowProps } from './Window.vue';
 
 export type AlertVariant = 'default' | 'warning' | 'destructive';
 export interface AlertProps extends WindowProps {
+  /** Color scheme: `warning` is yellow, `destructive` is red. */
   variant?: AlertVariant;
 }
 

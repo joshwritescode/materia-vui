@@ -7,10 +7,13 @@ export interface CheckboxProps {
   modelValue?: boolean;
   /** Uncontrolled initial checked state. */
   defaultValue?: boolean;
+  /** Disable the checkbox. */
   disabled?: boolean;
   /** Accessible name when no label slot is given. */
   ariaLabel?: string;
+  /** Form field name, so the value is submitted with a native form. */
   name?: string;
+  /** Value submitted with the form when checked. */
   value?: string;
 }
 

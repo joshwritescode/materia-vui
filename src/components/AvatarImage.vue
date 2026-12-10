@@ -1,7 +1,12 @@
 <script setup lang="ts">
 import { AvatarImage as RekaAvatarImage } from 'reka-ui';
 
-defineProps<{ src: string; alt?: string }>();
+defineProps<{
+  /** Image URL. */
+  src: string;
+  /** Alternative text for the image. */
+  alt?: string;
+}>();
 </script>
 
 <template>

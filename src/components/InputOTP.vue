@@ -5,6 +5,7 @@ import { useControllable } from '../composables/utils';
 import { provideOTP } from './otp-context';
 
 export interface InputOTPProps {
+  /** Number of characters (and slots) in the code. */
   maxLength?: number;
   /** Controlled value (use with `v-model`). */
   modelValue?: string;
@@ -12,8 +13,11 @@ export interface InputOTPProps {
   defaultValue?: string;
   /** Allowed characters: digits (default), alphanumeric, or a per-character RegExp. */
   pattern?: 'digits' | 'alphanumeric' | RegExp;
+  /** Disable the input. */
   disabled?: boolean;
+  /** Accessible name for the code input. */
   ariaLabel?: string;
+  /** Form field name, so the value is submitted with a native form. */
   name?: string;
 }
 

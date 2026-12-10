@@ -2,6 +2,7 @@
 import { Separator as RekaSeparator } from 'reka-ui';
 
 export interface SeparatorProps {
+  /** Draw a horizontal or vertical rule. */
   orientation?: 'horizontal' | 'vertical';
   /** Purely visual separators are hidden from assistive technology. */
   decorative?: boolean;

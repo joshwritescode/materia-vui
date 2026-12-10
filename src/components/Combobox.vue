@@ -9,6 +9,7 @@ export interface ComboboxProps {
   modelValue?: string;
   /** Uncontrolled initial value. */
   defaultValue?: string;
+  /** Disable the combobox. */
   disabled?: boolean;
 }
 

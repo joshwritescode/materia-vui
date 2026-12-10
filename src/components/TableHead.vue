@@ -1,5 +1,8 @@
 <script setup lang="ts">
-defineProps<{ numeric?: boolean }>();
+defineProps<{
+  /** Right-align the header to match numeric cells. */
+  numeric?: boolean;
+}>();
 </script>
 
 <template>

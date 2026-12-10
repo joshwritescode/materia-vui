@@ -2,6 +2,7 @@
 import { TabsContent } from 'reka-ui';
 
 export interface TabsPanelProps {
+  /** Value of the tab that shows this panel. */
   value: string;
 }
 

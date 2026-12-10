@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { provideNavItem } from './navmenu-context';
 
-const props = defineProps<{ value: string }>();
+const props = defineProps<{
+  /** Unique value identifying this item. */
+  value: string;
+}>();
 provideNavItem(props.value);
 </script>
 

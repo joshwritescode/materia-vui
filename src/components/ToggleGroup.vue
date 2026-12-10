@@ -10,7 +10,9 @@ export interface ToggleGroupProps {
   modelValue?: string[];
   /** Uncontrolled initial pressed values. */
   defaultValue?: string[];
+  /** Allow several toggles to be on at once. Otherwise turning one on turns the others off. */
   multiple?: boolean;
+  /** Disable every toggle in the group. */
   disabled?: boolean;
 }
 

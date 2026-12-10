@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { SelectValue } from 'reka-ui';
 
-defineProps<{ placeholder?: string }>();
+defineProps<{
+  /** Text shown when nothing is selected. */
+  placeholder?: string;
+}>();
 </script>
 
 <template>

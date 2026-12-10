@@ -2,7 +2,9 @@
 import { MenubarContent, MenubarPortal } from 'reka-ui';
 
 export interface MenubarContentProps {
+  /** Alignment against the trigger along the chosen side. */
   align?: 'start' | 'center' | 'end';
+  /** Distance in pixels between the trigger and the content. */
   sideOffset?: number;
 }
 

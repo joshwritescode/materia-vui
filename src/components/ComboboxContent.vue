@@ -2,6 +2,7 @@
 import { ComboboxContent, ComboboxEmpty, ComboboxPortal, ComboboxViewport } from 'reka-ui';
 
 export interface ComboboxContentProps {
+  /** Distance in pixels between the input and the list. */
   sideOffset?: number;
   /** Text shown when the filter matches nothing. Also available as the `empty` slot. */
   emptyText?: string;

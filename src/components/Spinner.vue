@@ -1,5 +1,6 @@
 <script setup lang="ts">
 export interface SpinnerProps {
+  /** Accessible name announced to screen readers. */
   label?: string;
 }
 

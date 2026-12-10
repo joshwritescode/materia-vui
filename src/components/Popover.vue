@@ -5,6 +5,7 @@ import { playSound } from '../composables/sound';
 export interface PopoverProps {
   /** Controlled open state (use with `v-model:open`). */
   open?: boolean;
+  /** Uncontrolled initial open state. */
   defaultOpen?: boolean;
 }
 

@@ -5,7 +5,10 @@ export interface StatRow {
   delta?: number;
 }
 
-defineProps<{ rows: readonly StatRow[] }>();
+defineProps<{
+  /** Stats to show: `label` and `value`, plus an optional `delta` shown in yellow (+) or red (-). */
+  rows: readonly StatRow[];
+}>();
 </script>
 
 <template>

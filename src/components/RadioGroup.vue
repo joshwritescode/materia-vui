@@ -7,8 +7,11 @@ export interface RadioGroupProps {
   modelValue?: string;
   /** Uncontrolled initial value. */
   defaultValue?: string;
+  /** Arrow-key direction and layout of the options. */
   orientation?: 'vertical' | 'horizontal';
+  /** Disable every option. */
   disabled?: boolean;
+  /** Form field name, so the value is submitted with a native form. */
   name?: string;
 }
 

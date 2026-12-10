@@ -3,6 +3,7 @@ import { cx } from '../composables/utils';
 
 export type BadgeVariant = 'default' | 'cyan' | 'yellow' | 'destructive';
 export interface BadgeProps {
+  /** Color scheme for the plaque. */
   variant?: BadgeVariant;
 }
 

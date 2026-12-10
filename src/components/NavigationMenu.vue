@@ -3,7 +3,13 @@ import { ref, watchEffect } from 'vue';
 import { playSound } from '../composables/sound';
 import { provideNav } from './navmenu-context';
 
-withDefaults(defineProps<{ ariaLabel?: string }>(), { ariaLabel: 'Main navigation' });
+withDefaults(
+  defineProps<{
+    /** Accessible name for the navigation landmark. */
+    ariaLabel?: string;
+  }>(),
+  { ariaLabel: 'Main navigation' },
+);
 
 const openId = ref<string | null>(null);
 const nav = ref<HTMLElement>();

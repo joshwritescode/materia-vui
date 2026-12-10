@@ -2,7 +2,9 @@
 import { MenubarRoot } from 'reka-ui';
 
 export interface MenubarProps {
+  /** Accessible name for the menu bar. */
   ariaLabel?: string;
+  /** Wrap keyboard navigation from the last menu to the first. */
   loop?: boolean;
 }
 

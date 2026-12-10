@@ -6,9 +6,13 @@ export type ButtonVariant = 'window' | 'ghost' | 'destructive';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 export interface ButtonProps {
+  /** `window` is the framed bevel button, `ghost` a borderless command, and `destructive` has red text and plays the error sound. */
   variant?: ButtonVariant;
+  /** Button size. */
   size?: ButtonSize;
+  /** Disable the button. It can’t be clicked or focused and plays no sound. */
   disabled?: boolean;
+  /** Native button type, for use in forms. */
   type?: 'button' | 'submit' | 'reset';
   /** Override click sound effect, or pass `false` to silence. */
   sound?: SoundName | false;

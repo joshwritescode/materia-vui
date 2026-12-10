@@ -11,6 +11,7 @@ export interface AccordionProps {
   defaultValue?: string[];
   /** Allow several items open at once. */
   multiple?: boolean;
+  /** Disable every item. */
   disabled?: boolean;
 }
 

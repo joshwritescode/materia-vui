@@ -11,8 +11,11 @@ export interface DatePickerProps {
   modelValue?: Date | null;
   /** Uncontrolled initial date. */
   defaultValue?: Date | null;
+  /** Text shown on the trigger when no date is selected. */
   placeholder?: string;
+  /** Format the selected date for the trigger. Defaults to e.g. "Jun 15, 2026". */
   formatDate?: (date: Date) => string;
+  /** Return `true` for dates that can’t be picked. */
   disabledDate?: (date: Date) => boolean;
 }
 

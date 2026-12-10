@@ -5,7 +5,9 @@ import { playSound } from '../composables/sound';
 export interface DialogProps {
   /** Controlled open state (use with `v-model:open`). */
   open?: boolean;
+  /** Uncontrolled initial open state. */
   defaultOpen?: boolean;
+  /** Trap focus inside the dialog and make the rest of the page inert while it’s open. */
   modal?: boolean;
 }
 

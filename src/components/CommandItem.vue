@@ -4,14 +4,22 @@ import { dataAttr } from '../composables/utils';
 import { injectCommand } from './command-context';
 
 export interface CommandItemProps {
+  /** Unique value identifying this command, used by `v-model`. */
   value: string;
+  /** Disable this item: it can’t be chosen and keyboard navigation skips it. */
   disabled?: boolean;
   /** Optional right-aligned quantity or cost (e.g. ': 52'). Also available as the `quantity` slot. */
   quantity?: string | number;
 }
 
 const props = defineProps<CommandItemProps>();
-defineSlots<{ default?: () => unknown; icon?: () => unknown; quantity?: () => unknown }>();
+defineSlots<{
+  default?: () => unknown;
+  /** Content before the label, e.g. an item or materia icon. */
+  icon?: () => unknown;
+  /** Right-aligned quantity or cost. Overrides the `quantity` prop. */
+  quantity?: () => unknown;
+}>();
 const ctx = injectCommand();
 
 const isSelected = computed(() => ctx.selected.value === props.value);

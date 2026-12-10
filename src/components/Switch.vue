@@ -8,12 +8,15 @@ export interface SwitchProps {
   modelValue?: boolean;
   /** Uncontrolled initial checked state. */
   defaultValue?: boolean;
+  /** Disable the switch. */
   disabled?: boolean;
+  /** Accessible name when there’s no associated label. */
   ariaLabel?: string;
   /** Label shown when unchecked (e.g. 'Mono'). Also available as the `off` slot. */
   offLabel?: string;
   /** Label shown when checked (e.g. 'Stereo'). Also available as the `on` slot. */
   onLabel?: string;
+  /** Form field name, so the value is submitted with a native form. */
   name?: string;
 }
 

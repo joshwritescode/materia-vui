@@ -4,12 +4,15 @@ import { playSound } from '../composables/sound';
 import { useControllable } from '../composables/utils';
 
 export interface ResizablePanelGroupProps {
+  /** Place the panels side by side (`horizontal`) or stacked (`vertical`). */
   direction?: 'horizontal' | 'vertical';
   /** Controlled percentage of the first panel (use with `v-model:split`). */
   split?: number;
   /** Uncontrolled initial percentage of the first panel (default: 45). */
   defaultSplit?: number;
+  /** Smallest percentage the first panel can shrink to. */
   minSplit?: number;
+  /** Largest percentage the first panel can grow to. */
   maxSplit?: number;
   /** Omit the Window bevel on the first pane (useful when nesting). */
   bareFirst?: boolean;
@@ -30,7 +33,9 @@ const emit = defineEmits<{ 'update:split': [split: number] }>();
 const slots = defineSlots<{
   /** Either pass exactly two children, or use the `first` / `second` slots. */
   default?: () => VNode[];
+  /** Content of the first panel. */
   first?: () => unknown;
+  /** Content of the second panel. */
   second?: () => unknown;
 }>();
 

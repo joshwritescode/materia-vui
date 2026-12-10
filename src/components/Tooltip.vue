@@ -4,6 +4,7 @@ import { TooltipProvider, TooltipRoot } from 'reka-ui';
 export interface TooltipProps {
   /** Controlled open state (use with `v-model:open`). */
   open?: boolean;
+  /** Uncontrolled initial open state. */
   defaultOpen?: boolean;
   /** Hover delay before opening, in ms. */
   delayDuration?: number;

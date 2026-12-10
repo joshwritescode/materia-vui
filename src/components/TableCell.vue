@@ -1,5 +1,8 @@
 <script setup lang="ts">
-defineProps<{ numeric?: boolean }>();
+defineProps<{
+  /** Right-align the cell in the tabular number font. */
+  numeric?: boolean;
+}>();
 </script>
 
 <template>

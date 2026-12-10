@@ -3,6 +3,7 @@ import { DialogContent, DialogOverlay, DialogPortal, injectDialogRootContext } f
 import { MakoTransition } from '../composables/presence';
 
 export interface DialogContentProps {
+  /** Dim the page behind the dialog. */
   showBackdrop?: boolean;
 }
 

@@ -12,6 +12,7 @@ export interface ToggleProps {
   modelValue?: boolean;
   /** Uncontrolled initial pressed state for a standalone toggle. */
   defaultValue?: boolean;
+  /** Disable the toggle. */
   disabled?: boolean;
 }
 

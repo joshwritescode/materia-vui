@@ -1,7 +1,12 @@
 <script setup lang="ts">
 import { AccordionItem } from 'reka-ui';
 
-defineProps<{ value: string; disabled?: boolean }>();
+defineProps<{
+  /** Unique value identifying this item, used by `v-model`. */
+  value: string;
+  /** Disable this item so it can’t be opened or closed. */
+  disabled?: boolean;
+}>();
 </script>
 
 <template>

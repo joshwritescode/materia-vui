@@ -2,8 +2,11 @@
 import { DropdownMenuContent, DropdownMenuPortal } from 'reka-ui';
 
 export interface DropdownMenuContentProps {
+  /** Preferred side of the trigger to place the content on. Flips when there isn't room. */
   side?: 'top' | 'right' | 'bottom' | 'left';
+  /** Alignment against the trigger along the chosen side. */
   align?: 'start' | 'center' | 'end';
+  /** Distance in pixels between the trigger and the content. */
   sideOffset?: number;
 }
 

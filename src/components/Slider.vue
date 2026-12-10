@@ -9,9 +9,13 @@ export interface SliderProps {
   modelValue?: number;
   /** Uncontrolled initial value (default: 50). */
   defaultValue?: number;
+  /** Smallest value. */
   min?: number;
+  /** Largest value. */
   max?: number;
+  /** Amount each arrow key press changes the value by. */
   step?: number;
+  /** Disable the slider. */
   disabled?: boolean;
   /** Accessible name for the slider thumb. */
   ariaLabel?: string;

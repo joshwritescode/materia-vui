@@ -3,7 +3,10 @@ import { MenubarMenu } from 'reka-ui';
 import { provideMenuAction } from '../composables/menu-action';
 import { playSound } from '../composables/sound';
 
-defineProps<{ value?: string }>();
+defineProps<{
+  /** Unique value identifying this menu. */
+  value?: string;
+}>();
 const emit = defineEmits<{
   /** Fires with the `value` of the chosen item. */
   action: [value: string];

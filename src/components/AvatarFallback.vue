@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { AvatarFallback as RekaAvatarFallback } from 'reka-ui';
 
-defineProps<{ delayMs?: number }>();
+defineProps<{
+  /** Wait this many milliseconds before showing the fallback, so it doesn’t flash while the image loads. */
+  delayMs?: number;
+}>();
 </script>
 
 <template>

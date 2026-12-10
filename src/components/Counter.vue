@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import Window, { type WindowProps } from './Window.vue';
 
 export interface CounterProps extends WindowProps {
+  /** Rows to show, each with a `label` and a `value`. */
   items: ReadonlyArray<{ label: string; value: string | number }>;
 }
 
