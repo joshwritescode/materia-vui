@@ -52,7 +52,9 @@ describe('playground component explorer', () => {
       expect(messages(), `while rendering ${doc.name}`).toEqual([]);
     }
     wrapper.unmount();
-  });
+    // Renders all 45 demos one after another: about 4s on CI with coverage, so the
+    // default 5s timeout made it flaky.
+  }, 20_000);
 
   it('shows the demo source on the Code tab and the short snippet on Getting Started', async () => {
     window.history.replaceState(null, '', '/?c=slider');
