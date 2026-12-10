@@ -7,7 +7,9 @@ export interface SelectProps {
   modelValue?: string;
   /** Uncontrolled initial value. */
   defaultValue?: string;
+  /** Disable the select. */
   disabled?: boolean;
+  /** Form field name, so the value is submitted with a native form. */
   name?: string;
 }
 

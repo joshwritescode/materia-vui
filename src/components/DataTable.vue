@@ -23,11 +23,15 @@ export interface DataTableColumn<Row> {
 
 const props = withDefaults(
   defineProps<{
+    /** Columns to show: `key` and `header`, plus optional `sortable`, `align` and `render`. */
     columns: readonly DataTableColumn<T>[];
+    /** Rows to show. */
     data: readonly T[];
     /** Key used for search filtering (defaults to the first column). */
     filterKey?: keyof T & string;
+    /** Placeholder for the filter input. */
     filterPlaceholder?: string;
+    /** Rows per page. */
     pageSize?: number;
   }>(),
   { filterPlaceholder: 'Filter...', pageSize: 5 },

@@ -4,8 +4,11 @@ import { HoverCardRoot } from 'reka-ui';
 export interface HoverCardProps {
   /** Controlled open state (use with `v-model:open`). */
   open?: boolean;
+  /** Uncontrolled initial open state. */
   defaultOpen?: boolean;
+  /** Milliseconds the pointer must rest on the trigger before the card opens. */
   openDelay?: number;
+  /** Milliseconds before the card closes after the pointer leaves. */
   closeDelay?: number;
 }
 

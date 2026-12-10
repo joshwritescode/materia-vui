@@ -5,7 +5,9 @@ import ToastItem from './ToastItem.vue';
 
 export interface ToasterProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  /** The queue to render, from `createToaster()`. */
   toaster: ToasterInstance<any>;
+  /** Accessible name for the notification region. */
   ariaLabel?: string;
 }
 

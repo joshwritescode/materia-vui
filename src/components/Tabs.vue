@@ -7,6 +7,7 @@ export interface TabsProps {
   modelValue?: string;
   /** Uncontrolled initial active tab. */
   defaultValue?: string;
+  /** Arrow-key direction for moving between tabs. */
   orientation?: 'horizontal' | 'vertical';
 }
 

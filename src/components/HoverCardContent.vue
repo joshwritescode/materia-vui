@@ -3,7 +3,9 @@ import { HoverCardContent, HoverCardPortal, injectHoverCardRootContext } from 'r
 import { MakoTransition } from '../composables/presence';
 
 export interface HoverCardContentProps {
+  /** Preferred side of the trigger to place the content on. Flips when there isn't room. */
   side?: 'top' | 'right' | 'bottom' | 'left';
+  /** Distance in pixels between the trigger and the content. */
   sideOffset?: number;
 }
 

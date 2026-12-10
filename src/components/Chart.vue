@@ -11,7 +11,9 @@ export interface ChartDatum {
 }
 
 export interface ChartProps {
+  /** Heading shown above the chart. Also available as the `title` slot. */
   title?: string;
+  /** Bars to draw: `label` and `value`, plus optional `max`, `variant` (gauge color) and `valueText`. */
   data: readonly ChartDatum[];
   /** Shared maximum scale across bars (defaults to the highest value in data). */
   max?: number;

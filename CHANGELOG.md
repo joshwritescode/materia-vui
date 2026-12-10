@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   component with usage, an API reference generated from the components' types, and an
   example, and [`llms-full.txt`](https://joshwritescode.github.io/materia-vui/llms-full.txt)
   with everything in one file.
+- Descriptions for every component prop and named slot, shown in editor tooltips and in
+  the generated API reference.
 
 ## [0.1.1] - 2026-12-09
 

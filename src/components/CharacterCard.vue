@@ -2,16 +2,23 @@
 import Gauge from './Gauge.vue';
 
 export interface CharacterCardProps {
+  /** Character name. Shown in red when HP is 0. */
   name: string;
+  /** Character level. */
   level: number;
+  /** Current HP. At 25% of `maxHp` or below it shows in yellow, at 0 in red. */
   hp: number;
+  /** Maximum HP. */
   maxHp: number;
+  /** Current MP. */
   mp: number;
+  /** Maximum MP. */
   maxMp: number;
   /** EXP progress 0..100 for the 'next level' bar. */
   expPercent?: number;
   /** Limit gauge 0..100. */
   limitPercent?: number;
+  /** Limit level shown next to the Limit gauge. */
   limitLevel?: number;
   /** Portrait image URL. For custom markup use the `portrait` slot. */
   portrait?: string;

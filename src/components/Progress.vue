@@ -4,16 +4,23 @@ import { computed, useId } from 'vue';
 export type ProgressVariant = 'exp' | 'limit' | 'atb' | 'hp' | 'mp';
 
 export interface ProgressProps {
+  /** Current value. */
   value: number;
+  /** Value at which the bar is full. */
   max?: number;
+  /** Bar type, which sets its color: EXP, Limit, ATB, HP or MP. */
   variant?: ProgressVariant;
   /** Visible label. Also available as the `label` slot. */
   label?: string;
+  /** Accessible name when there’s no visible label. */
   ariaLabel?: string;
 }
 
 const props = withDefaults(defineProps<ProgressProps>(), { max: 100, variant: 'exp' });
-const slots = defineSlots<{ label?: () => unknown }>();
+const slots = defineSlots<{
+  /** Visible label. Overrides the `label` prop. */
+  label?: () => unknown;
+}>();
 const labelId = useId();
 
 const hasLabel = computed(() => Boolean(props.label || slots.label));

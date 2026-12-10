@@ -5,7 +5,9 @@ import { playSound } from '../composables/sound';
 export interface CollapsibleProps {
   /** Controlled open state (use with `v-model:open`). */
   open?: boolean;
+  /** Uncontrolled initial open state. */
   defaultOpen?: boolean;
+  /** Disable the trigger so the content can’t be opened or closed. */
   disabled?: boolean;
 }
 

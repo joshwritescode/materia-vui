@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { PopoverClose } from 'reka-ui';
 
-defineProps<{ asChild?: boolean }>();
+defineProps<{
+  /** Render the child element as the close control instead of a wrapping button, merging its props and behavior onto it. */
+  asChild?: boolean;
+}>();
 </script>
 
 <template>

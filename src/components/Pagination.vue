@@ -12,12 +12,15 @@ import { dataAttr, useControllable } from '../composables/utils';
 import { ArrowLeft, ArrowRight } from './icons';
 
 export interface PaginationProps {
+  /** Total number of pages. */
   pageCount: number;
   /** Controlled current page, 1-based (use with `v-model:page`). */
   page?: number;
   /** Uncontrolled initial page (default: 1). */
   defaultPage?: number;
+  /** Page buttons shown on each side of the current page before the rest collapse into an ellipsis. */
   siblingCount?: number;
+  /** Accessible name for the pagination landmark. */
   ariaLabel?: string;
 }
 

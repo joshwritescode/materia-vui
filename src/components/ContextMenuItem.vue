@@ -3,7 +3,9 @@ import { ContextMenuItem } from 'reka-ui';
 import { injectMenuAction } from '../composables/menu-action';
 
 export interface MenuItemProps {
+  /** Value passed to the menu’s `action` event when this item is chosen. */
   value: string;
+  /** Disable this item: it can’t be chosen and keyboard navigation skips it. */
   disabled?: boolean;
 }
 

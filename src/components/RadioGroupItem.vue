@@ -2,7 +2,9 @@
 import { RadioGroupIndicator, RadioGroupItem } from 'reka-ui';
 
 export interface RadioGroupItemProps {
+  /** Value selected when this option is chosen. */
   value: string;
+  /** Disable this option. */
   disabled?: boolean;
 }
 

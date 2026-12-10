@@ -7,7 +7,9 @@ import { provideDrawerSide, type DrawerSide } from './drawer-context';
 export interface DrawerProps {
   /** Controlled open state (use with `v-model:open`). */
   open?: boolean;
+  /** Uncontrolled initial open state. */
   defaultOpen?: boolean;
+  /** Screen edge the drawer slides in from. */
   side?: DrawerSide;
 }
 

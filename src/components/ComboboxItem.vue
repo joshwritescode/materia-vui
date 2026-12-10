@@ -4,7 +4,9 @@ import { computed } from 'vue';
 import { dataAttr } from '../composables/utils';
 
 export interface ComboboxItemProps {
+  /** Unique value identifying this item. */
   value: string;
+  /** Disable this item: it can’t be chosen and keyboard navigation skips it. */
   disabled?: boolean;
 }
 

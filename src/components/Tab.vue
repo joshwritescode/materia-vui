@@ -4,7 +4,9 @@ import { computed } from 'vue';
 import { dataAttr } from '../composables/utils';
 
 export interface TabProps {
+  /** Value of the panel this tab shows. */
   value: string;
+  /** Disable this tab. */
   disabled?: boolean;
 }
 

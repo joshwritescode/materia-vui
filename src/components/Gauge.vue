@@ -5,9 +5,13 @@ import { cx } from '../composables/utils';
 export type GaugeVariant = 'hp' | 'mp' | 'exp' | 'limit' | 'atb';
 
 export interface GaugeProps {
+  /** Gauge type, which sets its color and style: thin HP and MP bars, or EXP, Limit and ATB bars. */
   variant: GaugeVariant;
+  /** Current value. */
   value: number;
+  /** Value at which the gauge is full. */
   max?: number;
+  /** Value at which the gauge is empty. */
   min?: number;
   /** Visible label (e.g. 'HP', 'next level'). Also available as the `label` slot. */
   label?: string;
@@ -27,7 +31,10 @@ const props = withDefaults(defineProps<GaugeProps>(), {
   showValues: undefined,
   full: undefined,
 });
-const slots = defineSlots<{ label?: () => unknown }>();
+const slots = defineSlots<{
+  /** Visible label. Overrides the `label` prop. */
+  label?: () => unknown;
+}>();
 const labelId = useId();
 
 const hasLabel = computed(() => Boolean(props.label || slots.label));
