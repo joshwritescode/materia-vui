@@ -23,6 +23,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The automatic cursor sound no longer replays when the pointer moves onto an item's
   icon or label, and plays again when the pointer leaves an item from one of them and
   comes back.
+- `ResizablePanelGroup` now supports `v-model:split`: changing the bound value moves
+  the panels. Previously only changes made by dragging or the keyboard were applied.
+- `ResizablePanelGroup` drags now end when the browser cancels the pointer (common
+  with touch), and no listeners are left behind if the component is removed
+  mid-drag.
 
 ## [0.1.0] - 2026-12-08
 

@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import { Comment, Fragment, computed, ref, Text, type VNode } from 'vue';
 import { playSound } from '../composables/sound';
+import { useControllable } from '../composables/utils';
 
 export interface ResizablePanelGroupProps {
   direction?: 'horizontal' | 'vertical';
-  /** Initial percentage of the first panel (default: 45). */
+  /** Controlled percentage of the first panel (use with `v-model:split`). */
+  split?: number;
+  /** Uncontrolled initial percentage of the first panel (default: 45). */
   defaultSplit?: number;
   minSplit?: number;
   maxSplit?: number;
@@ -16,6 +19,7 @@ export interface ResizablePanelGroupProps {
 
 const props = withDefaults(defineProps<ResizablePanelGroupProps>(), {
   direction: 'horizontal',
+  split: undefined,
   defaultSplit: 45,
   minSplit: 20,
   maxSplit: 80,
@@ -30,7 +34,11 @@ const slots = defineSlots<{
   second?: () => unknown;
 }>();
 
-const split = ref(props.defaultSplit);
+const split = useControllable(
+  () => props.split,
+  props.defaultSplit,
+  (v) => emit('update:split', v),
+);
 const container = ref<HTMLElement>();
 
 const clamp = (v: number) => Math.max(props.minSplit, Math.min(props.maxSplit, v));
@@ -38,7 +46,6 @@ function setSplit(v: number) {
   const next = clamp(v);
   if (next !== split.value) {
     split.value = next;
-    emit('update:split', next);
   }
 }
 
@@ -56,8 +63,12 @@ const defaultChildren = computed(() => (slots.default ? flatten(slots.default())
 function startDrag(e: PointerEvent) {
   e.preventDefault();
   const el = container.value;
+  const handle = e.currentTarget as HTMLElement;
   if (!el) return;
   const rect = el.getBoundingClientRect();
+  // Capture the pointer so moves outside the handle still reach it. Listening on the
+  // handle (not window) means nothing is left behind if the component unmounts mid-drag.
+  handle.setPointerCapture?.(e.pointerId);
   const onMove = (ev: PointerEvent) => {
     const ratio =
       props.direction === 'horizontal'
@@ -65,12 +76,14 @@ function startDrag(e: PointerEvent) {
         : ((ev.clientY - rect.top) / rect.height) * 100;
     setSplit(Math.round(ratio));
   };
-  const onUp = () => {
-    window.removeEventListener('pointermove', onMove);
-    window.removeEventListener('pointerup', onUp);
+  // A touch gesture the browser takes over ends in pointercancel, not pointerup.
+  const ends = ['pointerup', 'pointercancel', 'lostpointercapture'] as const;
+  const onEnd = () => {
+    handle.removeEventListener('pointermove', onMove);
+    ends.forEach((type) => handle.removeEventListener(type, onEnd));
   };
-  window.addEventListener('pointermove', onMove);
-  window.addEventListener('pointerup', onUp);
+  handle.addEventListener('pointermove', onMove);
+  ends.forEach((type) => handle.addEventListener(type, onEnd));
 }
 
 function onKeydown(e: KeyboardEvent) {
