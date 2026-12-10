@@ -731,6 +731,118 @@ const ENTRIES: DocEntry[] = [
 </Tooltip>`,
     ),
   },
+  {
+    id: 'window',
+    name: 'Window',
+    description:
+      'The signature FF7 menu window: blue four-corner gradient with a metallic bevel border, plus compact, flush, badge, and custom-color options.',
+    ...demo('WindowDemo'),
+    gettingStarted: sfc(
+      'Window',
+      `<Window>Cloud has learned a new Limit Break.</Window>
+<Window badge>Status</Window>
+<Window :corners="['#400080', '#200060', '#100040', '#000010']">Custom colors</Window>`,
+    ),
+  },
+  {
+    id: 'banner',
+    name: 'Banner',
+    description: 'Centered field message window for location names and item pickups, announced to screen readers.',
+    ...demo('BannerDemo'),
+    gettingStarted: sfc('Banner', `<Banner>Sector 7 Slums</Banner>`),
+  },
+  {
+    id: 'character-card',
+    name: 'Character Card',
+    description:
+      'Party member row with portrait, level, HP and MP gauges, and optional EXP and Limit bars, like the main menu.',
+    ...demo('CharacterCardDemo'),
+    gettingStarted: sfc(
+      'CharacterCard',
+      `<CharacterCard
+  name="Cloud"
+  :level="36"
+  :hp="1756"
+  :max-hp="1756"
+  :mp="263"
+  :max-mp="263"
+  :limit-percent="100"
+  portrait="/portraits/cloud.png"
+/>`,
+    ),
+  },
+  {
+    id: 'counter',
+    name: 'Counter',
+    description: 'Compact Time and Gil style readout window with labelled, tabular numeric values.',
+    ...demo('CounterDemo'),
+    gettingStarted: sfc(
+      'Counter',
+      `<Counter :items="[{ label: 'Time', value: '30:30' }, { label: 'Gil', value: 47957 }]" />`,
+    ),
+  },
+  {
+    id: 'cursor',
+    name: 'Cursor',
+    description: 'The pixel-extracted FF7 gloved hand cursor, with an optional stepped bob, for custom menus.',
+    ...demo('CursorDemo'),
+    gettingStarted: sfc('Cursor', `<span><Cursor /> Item</span>`),
+  },
+  {
+    id: 'dialog-box',
+    name: 'Dialog Box',
+    description: 'Field dialogue window with a speaker name and optional typewriter text reveal.',
+    ...demo('DialogBoxDemo'),
+    gettingStarted: sfc('DialogBox', `<DialogBox speaker="Tifa" text="Cloud, you made it!" typewriter />`),
+  },
+  {
+    id: 'gauge',
+    name: 'Gauge',
+    description:
+      'HP, MP, EXP, Limit, and ATB gauges with numeric readouts, low-HP warning colors, and full-gauge shimmer.',
+    ...demo('GaugeDemo'),
+    gettingStarted: sfc(
+      'Gauge',
+      `<Gauge variant="hp" label="HP" :value="1756" :max="2345" />
+<Gauge variant="limit" label="LIMIT" :value="100" />`,
+    ),
+  },
+  {
+    id: 'label',
+    name: 'Label',
+    description: 'Cyan form label that names a control by id, used with Input, Textarea, Switch, and others.',
+    ...demo('LabelDemo'),
+    gettingStarted: sfc(
+      'Label, Input',
+      `<Label for="name">Name</Label>
+<Input id="name" v-model="name" />`,
+      `import { ref } from 'vue';\n\nconst name = ref('Cloud');`,
+    ),
+  },
+  {
+    id: 'stat-table',
+    name: 'Stat Table',
+    description: 'Status screen stat list with tabular values and yellow or red change indicators.',
+    ...demo('StatTableDemo'),
+    gettingStarted: sfc(
+      'StatTable',
+      `<StatTable :rows="[{ label: 'Strength', value: 63, delta: 5 }, { label: 'Vitality', value: 48, delta: -2 }]" />`,
+    ),
+  },
+  {
+    id: 'sound',
+    name: 'Sound',
+    description:
+      'Menu sound effects: SoundProvider enables them for its children, useSound() toggles them, and playSound() plays one.',
+    ...demo('SoundDemo'),
+    gettingStarted: sfc(
+      'SoundProvider, Button, playSound',
+      `<SoundProvider>
+  <Button>Confirm</Button>
+  <Button :sound="false" @click="playSound('save')">Save</Button>
+</SoundProvider>`,
+    ),
+  },
 ];
 
 export const DOCS: DocEntry[] = [...ENTRIES].sort((a, b) => a.name.localeCompare(b.name));
