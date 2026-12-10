@@ -1,6 +1,6 @@
 {
   "name": "@joshbrowndev/materia-vui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Fan-made Vue 3 component library recreating 1997 PlayStation Final Fantasy VII menus with accessible keyboard behavior and bundled SFX. A Vue port of @bruceblay/materia-ui.",
   "keywords": [
     "components",
