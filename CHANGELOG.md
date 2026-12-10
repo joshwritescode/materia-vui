@@ -33,6 +33,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   unable to Tab into the list.
 - With `activation="automatic"`, clicking a `CommandItem` reports the selection once
   instead of twice.
+- Popup enter and exit animations now wait for the longest transitioned property, so
+  custom styles with different durations per property are no longer cut short.
 
 ## [0.1.0] - 2026-12-08
 
