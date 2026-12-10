@@ -6,7 +6,7 @@ export interface CommandContext {
   /** Value that owns the roving tab stop. */
   tabStop: Ref<string | null>;
   idFor: (value: string) => string;
-  highlight: (value: string, focus?: boolean) => void;
+  highlight: (value: string, options?: { focus?: boolean; select?: boolean }) => void;
   select: (value: string) => void;
 }
 

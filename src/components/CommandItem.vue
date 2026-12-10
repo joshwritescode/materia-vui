@@ -17,13 +17,21 @@ const ctx = injectCommand();
 const isSelected = computed(() => ctx.selected.value === props.value);
 const isHighlighted = computed(() => ctx.highlighted.value === props.value);
 
+// A mouse press focuses the item before the click. That focus only moves the cursor:
+// the click does the selecting, so it's reported once even with automatic activation.
+let pressed = false;
+function onPointerDown() {
+  pressed = true;
+}
 function onClick() {
+  pressed = false;
   if (props.disabled) return;
-  ctx.highlight(props.value);
+  ctx.highlight(props.value, { select: false });
   ctx.select(props.value);
 }
 function onFocus() {
-  if (!props.disabled) ctx.highlight(props.value);
+  if (!props.disabled) ctx.highlight(props.value, { select: !pressed });
+  pressed = false;
 }
 </script>
 
@@ -39,6 +47,7 @@ function onFocus() {
     :data-selected="dataAttr(isSelected)"
     :data-highlighted="dataAttr(isHighlighted)"
     class="mako-list-item"
+    @pointerdown="onPointerDown"
     @click="onClick"
     @focus="onFocus"
   >

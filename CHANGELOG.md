@@ -28,6 +28,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `ResizablePanelGroup` drags now end when the browser cancels the pointer (common
   with touch), and no listeners are left behind if the component is removed
   mid-drag.
+- `CommandList` keeps one enabled item reachable with Tab when items load after it
+  mounts, are removed, or become disabled. Previously keyboard users could be left
+  unable to Tab into the list.
+- With `activation="automatic"`, clicking a `CommandItem` reports the selection once
+  instead of twice.
 
 ## [0.1.0] - 2026-12-08
 
