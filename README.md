@@ -4,6 +4,8 @@ A Vue 3 port of [materia-ui](https://github.com/bruceblay/materia-ui): a compone
 
 **[Try the playground](https://joshwritescode.github.io/materia-vui/)**: every component, live, with code samples.
 
+**For AI assistants:** [`llms.txt`](https://joshwritescode.github.io/materia-vui/llms.txt) indexes Markdown docs for every component (usage, props, events, slots and an example), and [`llms-full.txt`](https://joshwritescode.github.io/materia-vui/llms-full.txt) has them all in one file. Both are generated from the source on every deploy.
+
 ## Install
 
 ```bash
