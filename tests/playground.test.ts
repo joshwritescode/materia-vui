@@ -38,7 +38,7 @@ describe('playground component explorer', () => {
     const wrapper = mount(App, { attachTo: document.body });
     const items = wrapper.findAll('.docs-nav-item');
     expect(items.map((i) => i.text())).toEqual(DOCS.map((d) => d.name));
-    expect(DOCS).toHaveLength(45);
+    expect(DOCS).toHaveLength(55);
 
     for (const [i, doc] of DOCS.entries()) {
       await items[i].trigger('click');

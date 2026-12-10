@@ -10,7 +10,7 @@ export const SITE_URL = 'https://joshwritescode.github.io/materia-vui/';
 const PKG = '@joshbrowndev/materia-vui';
 
 /** Components whose page can't be found from the name alone (null: no page). */
-const PAGE_OVERRIDES = { Tab: 'Tabs', DialogBox: null };
+const PAGE_OVERRIDES = { Tab: 'Tabs' };
 
 /** Components defined in .ts files rather than .vue files: [export name, file]. */
 const TS_COMPONENTS = [['SoundProvider', 'src/composables/sound.ts']];
@@ -175,12 +175,15 @@ export function renderLlms({ docs, sources, components, getMeta, aliases, guide,
     files.set(`components/${doc.id}.md`, `${body.join('\n\n')}\n`);
   }
 
-  const otherBody = [
-    '# Other components',
-    `> Components and providers in ${PKG} that don't have their own playground page.`,
-    ...other.map((c) => renderApi(c, getMeta(c), { level: 2, aliases })),
-  ];
-  files.set('components/other.md', `${otherBody.join('\n\n')}\n`);
+  // Components without a playground page of their own, if any.
+  if (other.length) {
+    const otherBody = [
+      '# Other components',
+      `> Components and providers in ${PKG} that don't have their own playground page.`,
+      ...other.map((c) => renderApi(c, getMeta(c), { level: 2, aliases })),
+    ];
+    files.set('components/other.md', `${otherBody.join('\n\n')}\n`);
+  }
 
   files.set('guide.md', `# Getting started with ${PKG}\n\n${guide}\n`);
 
@@ -199,7 +202,9 @@ export function renderLlms({ docs, sources, components, getMeta, aliases, guide,
     '## Components',
     [
       ...docs.map((d) => `- [${d.name}](${url(`components/${d.id}.md`)}): ${d.description}`),
-      `- [Other components](${url('components/other.md')}): ${other.map((c) => c.name).join(', ')}`,
+      ...(other.length
+        ? [`- [Other components](${url('components/other.md')}): ${other.map((c) => c.name).join(', ')}`]
+        : []),
     ].join('\n'),
     '## Optional',
     [
@@ -213,7 +218,7 @@ export function renderLlms({ docs, sources, components, getMeta, aliases, guide,
   const full = [
     files.get('guide.md'),
     ...docs.map((d) => files.get(`components/${d.id}.md`)),
-    files.get('components/other.md'),
+    ...(files.has('components/other.md') ? [files.get('components/other.md')] : []),
   ];
   files.set('llms-full.txt', full.join('\n---\n\n'));
   return files;
