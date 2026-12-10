@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-09
+
 ### Fixed
 
 - Toasts from `toaster.promise()` now close after their duration. Previously the
@@ -70,5 +72,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   pixel fonts.
 - TypeScript type definitions for all components and helpers.
 
-[unreleased]: https://github.com/joshwritescode/materia-vui/compare/v0.1.0...HEAD
+[unreleased]: https://github.com/joshwritescode/materia-vui/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/joshwritescode/materia-vui/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/joshwritescode/materia-vui/releases/tag/v0.1.0
