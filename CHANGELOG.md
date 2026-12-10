@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Documentation for AI assistants, following [llmstxt.org](https://llmstxt.org):
+  [`llms.txt`](https://joshwritescode.github.io/materia-vui/llms.txt), a Markdown page per
+  component with usage, an API reference generated from the components' types, and an
+  example, and [`llms-full.txt`](https://joshwritescode.github.io/materia-vui/llms-full.txt)
+  with everything in one file.
+
 ## [0.1.1] - 2026-12-09
 
 ### Fixed
