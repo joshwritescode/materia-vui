@@ -36,6 +36,7 @@ function whenTransitionEnds(el: Element, done: () => void) {
     return;
   }
   let finished = false;
+  const startedAt = performance.now();
   const finish = () => {
     if (finished) return;
     finished = true;
@@ -44,7 +45,9 @@ function whenTransitionEnds(el: Element, done: () => void) {
     done();
   };
   const onEnd = (e: Event) => {
-    if (e.target === el) finish();
+    // transitionend fires once per property. When properties have different durations,
+    // wait for the longest one (with a frame of slack) instead of the first to finish.
+    if (e.target === el && performance.now() - startedAt >= ms - 16) finish();
   };
   el.addEventListener('transitionend', onEnd);
   const timer = setTimeout(finish, ms + 50);

@@ -62,6 +62,28 @@ describe('popup open and close transitions', () => {
     await waitFor(() => expect(pop.isConnected).toBe(false));
   });
 
+  it('waits for the longest property when transitions have different durations', async () => {
+    mount(`
+      <Popover>
+        <PopoverTrigger>Materia</PopoverTrigger>
+        <PopoverContent data-testid="pop" style="transition: opacity 100ms, transform 300ms">Fire</PopoverContent>
+      </Popover>`);
+    await userEvent.click(screen.getByRole('button', { name: 'Materia' }));
+    const pop = await screen.findByTestId('pop');
+    await waitFor(() => expect(pop.hasAttribute('data-starting-style')).toBe(false), { timeout: 1000 });
+    // Let the 300ms enter transition finish before closing.
+    await new Promise((resolve) => setTimeout(resolve, 350));
+
+    const started = performance.now();
+    await userEvent.keyboard('{Escape}');
+    // Opacity finishes at 100ms; the popover must stay until transform finishes at 300ms.
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    expect(pop.isConnected).toBe(true);
+
+    await waitFor(() => expect(pop.isConnected).toBe(false), { timeout: 1000 });
+    expect(performance.now() - started).toBeGreaterThanOrEqual(280);
+  });
+
   it('removes content right away when there is no transition', async () => {
     const open = ref(true);
     mount(
