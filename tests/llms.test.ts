@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vite-plus/test';
 import { fileURLToPath } from 'node:url';
 import { DOCS } from '../playground/src/registry';
 import {

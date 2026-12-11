@@ -1,20 +1,61 @@
-/// <reference types="vitest/config" />
-import { defineConfig } from 'vite';
+import { defineConfig, lazyPlugins } from 'vite-plus';
 import vue from '@vitejs/plugin-vue';
 import dts from 'vite-plugin-dts';
-import { playwright } from '@vitest/browser-playwright';
+import { playwright } from 'vite-plus/test/browser-playwright';
 import { fileURLToPath } from 'node:url';
 
 export default defineConfig({
-  plugins: [
+  staged: {
+    '*': 'vp check --fix',
+  },
+  fmt: {
+    printWidth: 120,
+    singleQuote: true,
+    ignorePatterns: ['CHANGELOG.md'],
+  },
+  lint: {
+    plugins: ['typescript', 'unicorn', 'oxc', 'vue', 'vitest'],
+    categories: {
+      correctness: 'error',
+      suspicious: 'warn',
+    },
+    rules: {
+      'vitest/valid-expect': [
+        'error',
+        {
+          maxArgs: 2,
+        },
+      ],
+      'vitest/require-mock-type-parameters': 'off',
+      'unicorn/no-array-sort': 'off',
+      'vite-plus/prefer-vite-plus-imports': 'error',
+    },
+    env: {
+      builtin: true,
+      browser: true,
+    },
+    ignorePatterns: ['dist', 'playground/dist'],
+    options: {
+      typeAware: true,
+      // tsrs can't read Vue SFCs, so it rejects the named type exports from .vue files in
+      // src/index.ts. vue-tsc (`npm run typecheck`) stays the type checker.
+      typeCheck: false,
+    },
+    jsPlugins: [
+      {
+        name: 'vite-plus',
+        specifier: 'vite-plus/oxlint-plugin',
+      },
+    ],
+  },
+  plugins: lazyPlugins(() => [
     // In tests there's no public dir, so leave /portraits/... URLs as plain strings.
     vue(process.env.VITEST ? { template: { transformAssetUrls: false } } : {}),
     dts({
       tsconfigPath: './tsconfig.build.json',
       entryRoot: 'src',
-      rollupTypes: false,
     }),
-  ],
+  ]),
   build: {
     lib: {
       entry: fileURLToPath(new URL('./src/index.ts', import.meta.url)),

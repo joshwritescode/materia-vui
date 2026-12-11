@@ -17,6 +17,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Descriptions for every component prop and named slot, shown in editor tooltips and in
   the generated API reference.
 
+### Changed
+
+- The package is now built with Vite 8 (Rolldown) through [Vite+](https://viteplus.dev).
+  `dist/index.js` is smaller; exports, type declarations and `styles.css` are unchanged.
+
 ## [0.1.1] - 2026-12-09
 
 ### Fixed

@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vite-plus/test';
 import { cleanup, screen } from '@testing-library/vue';
 import { nextTick, ref } from 'vue';
 import { playSound } from '../../src/composables/sound';

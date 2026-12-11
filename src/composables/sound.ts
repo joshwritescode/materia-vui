@@ -187,7 +187,7 @@ export const SoundProvider = defineComponent({
         const cached = bufferCache.get(sound);
         if (cached) playBuffer(cached);
         else
-          loadBuffer(ctx, sound).then((buf) => {
+          void loadBuffer(ctx, sound).then((buf) => {
             if (buf && isEnabled()) playBuffer(buf);
           });
       };
@@ -236,7 +236,7 @@ export const SoundProvider = defineComponent({
       const ctx = getAudioContext();
       if (ctx) {
         (Object.keys(SOUND_MP3_BASE64) as SoundName[]).forEach((name) => {
-          loadBuffer(ctx, name);
+          void loadBuffer(ctx, name);
         });
       }
       const events = ['click', 'pointerdown', 'keydown'] as const;
