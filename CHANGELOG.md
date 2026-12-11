@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-10
+
 ### Added
 
 - Documentation for AI assistants, following [llmstxt.org](https://llmstxt.org):
@@ -95,6 +97,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   pixel fonts.
 - TypeScript type definitions for all components and helpers.
 
-[unreleased]: https://github.com/joshwritescode/materia-vui/compare/v0.1.1...HEAD
+[unreleased]: https://github.com/joshwritescode/materia-vui/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/joshwritescode/materia-vui/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/joshwritescode/materia-vui/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/joshwritescode/materia-vui/releases/tag/v0.1.0
