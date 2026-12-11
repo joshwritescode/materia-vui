@@ -19,8 +19,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The package is now built with Vite 8 (Rolldown) through [Vite+](https://viteplus.dev).
-  `dist/index.js` is smaller; exports, type declarations and `styles.css` are unchanged.
+- The package is now built with [tsdown](https://tsdown.dev) through
+  [Vite+](https://viteplus.dev) (`vp pack`). Type declarations are bundled into a single
+  `dist/index.d.ts`, and `dist/index.js` is no longer minified.
+  Exports and `styles.css` are unchanged.
+
+### Fixed
+
+- Component types in TypeScript projects using `"moduleResolution": "node16"` or
+  `"nodenext"`. The declarations imported `./components/*.vue` files, which those modes
+  can't resolve, so components lost their prop types.
 
 ## [0.1.1] - 2026-12-09
 

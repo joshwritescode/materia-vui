@@ -1,5 +1,6 @@
 // Writes llms.txt, llms-full.txt and per-component Markdown into the playground build,
-// so GitHub Pages serves them next to the playground. Run after `vite build`.
+// so GitHub Pages serves them next to the playground. Run after the playground build
+// (`vp build --config playground/vite.config.ts`).
 // The registry uses import.meta.glob, so it's loaded through Vite's SSR module loader.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';

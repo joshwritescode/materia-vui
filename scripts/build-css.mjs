@@ -1,5 +1,6 @@
 // Bundles the framework-agnostic materia-ui CSS (fonts + sprites) together with
-// the small Vue-adapter stylesheet into dist/styles.css.
+// the small Vue-adapter stylesheet into dist/styles.css. `vp pack` runs it from the
+// build:prepare hook in vite.config.ts.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';

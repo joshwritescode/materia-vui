@@ -1,7 +1,9 @@
 import { defineConfig, lazyPlugins } from 'vite-plus';
 import vue from '@vitejs/plugin-vue';
-import dts from 'vite-plugin-dts';
+import unpluginVue from 'unplugin-vue/rolldown';
 import { playwright } from 'vite-plus/test/browser-playwright';
+import { execFileSync } from 'node:child_process';
+import { rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 export default defineConfig({
@@ -51,23 +53,31 @@ export default defineConfig({
   plugins: lazyPlugins(() => [
     // In tests there's no public dir, so leave /portraits/... URLs as plain strings.
     vue(process.env.VITEST ? { template: { transformAssetUrls: false } } : {}),
-    dts({
-      tsconfigPath: './tsconfig.build.json',
-      entryRoot: 'src',
-    }),
   ]),
-  build: {
-    lib: {
-      entry: fileURLToPath(new URL('./src/index.ts', import.meta.url)),
-      formats: ['es'],
-      fileName: () => 'index.js',
-    },
+  // The library build (`vp pack`, tsdown). dependencies and peerDependencies (reka-ui, vue)
+  // stay external by default.
+  pack: {
+    entry: ['./src/index.ts'],
+    format: 'esm',
+    platform: 'neutral',
     sourcemap: true,
-    cssCodeSplit: false,
-    rollupOptions: {
-      external: ['vue', 'reka-ui', /^reka-ui\//, /^@vueuse\//],
-      output: { preserveModules: false },
+    tsconfig: './tsconfig.build.json',
+    plugins: [unpluginVue({ isProduction: true })],
+    // Declarations for .vue files come from vue-tsc, which needs the tsc generator.
+    dts: { generator: 'tsc', tsc: { vue: true } },
+    // The build:prepare hook cleans dist itself, since tsdown would delete the stylesheet.
+    clean: false,
+    hooks: {
+      // Write dist/styles.css and its fonts first, so publint and attw check the whole package.
+      'build:prepare': () => {
+        rmSync('dist', { recursive: true, force: true });
+        execFileSync(process.execPath, ['scripts/build-css.mjs'], { stdio: 'inherit' });
+      },
     },
+    publint: { level: 'error' },
+    // The package is ESM-only, so skip the CommonJS and node10 checks of the strict profile.
+    // styles.css can't have types, so attw only checks the JS entry.
+    attw: { profile: 'esm-only', level: 'error', excludeEntrypoints: ['./styles.css'] },
   },
   test: {
     globals: true,
