@@ -15,6 +15,10 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+env:
+  # npm ci runs `prepare` (vp config); there are no commits in CI, so skip installing git hooks.
+  VP_GIT_HOOKS: 0
+
 jobs:
   build:
     runs-on: ubuntu-latest

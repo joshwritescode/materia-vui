@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { userEvent } from 'vitest/browser';
+import { describe, expect, it } from 'vite-plus/test';
+import { userEvent } from 'vite-plus/test/browser';
 import { screen, waitFor } from '@testing-library/vue';
 import { nextTick, ref } from 'vue';
 import { mount } from './helpers';
