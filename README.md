@@ -82,14 +82,19 @@ npm test               # all tests: jsdom unit tests and real-browser tests
 npm run test:unit      # jsdom only (tests/**, fast)
 npm run test:browser   # headless Chromium only (tests/browser/**)
 npm run test:coverage  # all tests with a coverage report in coverage/
-npm run lint           # oxlint
-npm run format         # oxfmt
+npx vp check           # format check and lint in one pass
+npm run lint           # lint (Oxlint, via vp lint)
+npm run format         # format (Oxfmt, via vp fmt); format:check only checks
 npm run typecheck      # vue-tsc
-npm run build          # dist/index.js, .d.ts files, dist/styles.css + fonts
+npm run build          # vp pack: dist/index.js, index.d.ts, styles.css + fonts,
+                       # then checks the package with publint and attw
 ```
 
 Requires Node 26 (see `.nvmrc`). Browser tests cover what jsdom can't: layout, stacking,
 clipping and CSS transitions.
+
+The toolchain is [Vite+](https://viteplus.dev) (`vp`). `npm install` sets up a pre-commit
+hook that runs `vp check --fix` on staged files.
 
 ## Disclaimer
 
